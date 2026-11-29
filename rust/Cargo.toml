@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/commons-sdk"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "AGPL-3.0-or-later"
+authors = ["OpenIE / The Commons <david@electrome.bio>"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+ureq = { version = "3", features = ["json", "platform-verifier"] }

@@ -1,0 +1,123 @@
+// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.48.0 (macOS / iOS / visionOS / Linux)
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+
+public struct CommonsScholarClient: Sendable {
+    public static let sdkVersion = "0.55.0"
+    public let baseURL: URL
+    public let bearerToken: String?
+
+    public init(baseURLString: String = "https://scholar.askdavidc.ai", bearerToken: String? = nil) {
+        let trimmed = baseURLString.trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
+        self.baseURL = URL(string: trimmed.isEmpty ? "https://scholar.askdavidc.ai" : trimmed)!
+        self.bearerToken = bearerToken
+    }
+
+    public func buildURL(route: String, queryItems: [URLQueryItem] = []) -> URL {
+        let clean = route.hasPrefix("/") ? route : "/" + route
+        var comps = URLComponents(url: baseURL.appendingPathComponent(String(clean.dropFirst())), resolvingAgainstBaseURL: false)!
+        let nonEmpty = queryItems.filter { ($0.value ?? "").isEmpty == false }
+        if !nonEmpty.isEmpty {
+            comps.queryItems = nonEmpty
+        }
+        return comps.url!
+    }
+
+    public func getJSON(route: String, queryItems: [URLQueryItem] = []) async throws -> [String: Any] {
+        var req = URLRequest(url: buildURL(route: route, queryItems: queryItems))
+        req.httpMethod = "GET"
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        req.setValue("commons-scholar-swift/0.55.0", forHTTPHeaderField: "User-Agent")
+        if let tok = bearerToken {
+            req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
+        }
+        let (data, _) = try await URLSession.shared.data(for: req)
+        return (try JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+    }
+
+    public func postJSON(route: String, payload: [String: Any]) async throws -> [String: Any] {
+        var req = URLRequest(url: buildURL(route: route))
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue("commons-scholar-swift/0.55.0", forHTTPHeaderField: "User-Agent")
+        if let tok = bearerToken {
+            req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
+        }
+        req.httpBody = try JSONSerialization.data(withJSONObject: payload)
+        let (data, _) = try await URLSession.shared.data(for: req)
+        return (try JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+    }
+
+    public func ask(_ query: String, top: Int = 6) async throws -> [String: Any] {
+        try await getJSON(route: "/api/ask", queryItems: [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "top", value: String(top)),
+        ])
+    }
+
+    public func chatCompletions(_ prompt: String, model: String = "scholar-grounded") async throws -> [String: Any] {
+        try await postJSON(route: "/v1/chat/completions", payload: [
+            "model": model,
+            "messages": [["role": "user", "content": prompt]],
+            "stream": false,
+        ])
+    }
+
+    public func a2aSend(_ text: String, skillID: String = "commons_ask") async throws -> [String: Any] {
+        try await postJSON(route: "/a2a", payload: [
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "message/send",
+            "params": [
+                "skillId": skillID,
+                "message": ["role": "user", "parts": [["kind": "text", "text": text]]],
+            ],
+        ])
+    }
+
+    public func reference(_ slug: String, query: String = "", payload: [String: Any]? = nil) async throws -> [String: Any] {
+        let cleanSlug = slug.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let route = "/api/reference/\(cleanSlug)"
+        if let body = payload {
+            return try await postJSON(route: route, payload: body)
+        }
+        return try await getJSON(route: route, queryItems: [URLQueryItem(name: "q", value: query)])
+    }
+
+    public func scholarBench(query: String = "", leaderboard: Bool = false) async throws -> [String: Any] {
+        if leaderboard {
+            return try await getJSON(route: "/api/reference/scholar-bench", queryItems: [
+                URLQueryItem(name: "mode", value: "leaderboard"),
+                URLQueryItem(name: "q", value: query),
+            ])
+        }
+        return try await reference("scholar-bench", query: query)
+    }
+
+    public func waldenLineage(query: String = "") async throws -> [String: Any] {
+        try await reference("walden-lineage", query: query)
+    }
+
+    public func tufazipCodec(query: String = "") async throws -> [String: Any] {
+        try await reference("tufazip-codec", query: query)
+    }
+
+    public func wai1TufaArchive(query: String = "") async throws -> [String: Any] {
+        try await reference("wai1-tufa-archive", query: query)
+    }
+
+    public func multimodalMdlScheduler(query: String = "") async throws -> [String: Any] {
+        try await reference("multimodal-mdl-scheduler", query: query)
+    }
+
+    public func trainingCommons(query: String = "") async throws -> [String: Any] {
+        try await reference("training-commons", query: query)
+    }
+
+    public func sdkRegistry() async throws -> [String: Any] {
+        try await reference("sdk-registry")
+    }
+}

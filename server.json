@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.openie.scholar/commons-scholar",
+  "title": "Commons Scholar — Spoken-Source Search, Prior Art & Reference Auditor",
+  "description": "Zero-auth remote MCP server for timestamped spoken-evidence search across talks, lectures, podcasts, and hearings, spoken prior-art timelines, cross-speaker disagreements, and truth.lock reference-list retraction screening (73,969 Retraction Watch records).",
+  "version": "0.55.0",
+  "websiteUrl": "https://scholar.askdavidc.ai/docs",
+  "repository": {
+    "url": "https://scholar.askdavidc.ai/forge/default.git",
+    "source": "git"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://scholar.askdavidc.ai/pypi/simple",
+      "identifier": "commons-scholar",
+      "version": "0.55.0"
+    },
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://scholar.askdavidc.ai/npm",
+      "identifier": "commons-scholar",
+      "version": "0.55.0"
+    },
+    {
+      "registryType": "cargo",
+      "registryBaseUrl": "https://scholar.askdavidc.ai/cargo/index/",
+      "identifier": "commons-scholar",
+      "version": "0.55.0"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://scholar.askdavidc.ai/mcp/core"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://scholar.askdavidc.ai/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://scholar-cloud.askdavidc.ai/mcp"
+    }
+  ]
+}

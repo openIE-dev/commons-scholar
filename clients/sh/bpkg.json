@@ -1,0 +1,10 @@
+{
+  "name": "commons-scholar-sh",
+  "version": "0.55.0",
+  "description": "Zero-dependency POSIX Shell CLI & SDK for Commons Scholar",
+  "scripts": [
+    "scholar.sh"
+  ],
+  "install": "make install",
+  "license": "AGPL-3.0-or-later"
+}

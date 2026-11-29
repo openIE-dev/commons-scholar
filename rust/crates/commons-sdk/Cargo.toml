@@ -1,0 +1,20 @@
+[package]
+name = "commons-scholar"
+version = "0.55.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native Rust SDK for Commons Scholar (7-Axis Ask, L0 Competence, OpenAI /v1, MCP, A2A 1.0, ACP, ScholarBench-2026, OpenAlex Walden Lineage, Tufazip & Croissant 1.1)"
+homepage = "https://scholar.askdavidc.ai"
+documentation = "https://scholar.askdavidc.ai/docs"
+repository = "https://github.com/openIE-dev/commons-scholar.git"
+readme = "README.md"
+keywords = ["scholar", "mcp", "a2a", "provenance", "croissant"]
+categories = ["api-bindings", "science"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ureq.workspace = true

@@ -1,0 +1,220 @@
+/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.48.0)
+ * Zero external dependencies (pure POSIX TCP sockets; compiles cleanly as C11 and C++20).
+ * Supports /api/ask, /api/ecosystem/agent-context, /v1/chat/completions, /a2a, /acp/runs,
+ * /api/reference/scholar-bench, /api/reference/walden-lineage, /api/reference/tufazip-codec, and /api/reference/training-commons.
+ */
+#ifndef COMMONS_SCHOLAR_H
+#define COMMONS_SCHOLAR_H
+
+#define COMMONS_SCHOLAR_SDK_VERSION "0.55.0"
+
+#include <ctype.h>
+#include <netdb.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#if defined(__GNUC__) || defined(__clang__)
+#define SCHOLAR_API static inline __attribute__((unused))
+#else
+#define SCHOLAR_API static inline
+#endif
+
+SCHOLAR_API size_t scholar_url_encode(const char *src, char *dst, size_t dst_cap) {
+    static const char hex[] = "0123456789ABCDEF";
+    size_t w = 0;
+    for (size_t i = 0; src[i] != '\0'; ++i) {
+        unsigned char c = (unsigned char)src[i];
+        if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') {
+            if (w + 1 >= dst_cap) break;
+            dst[w++] = (char)c;
+        } else {
+            if (w + 3 >= dst_cap) break;
+            dst[w++] = '%';
+            dst[w++] = hex[(c >> 4) & 0x0F];
+            dst[w++] = hex[c & 0x0F];
+        }
+    }
+    if (dst_cap > 0) dst[w] = '\0';
+    return w;
+}
+
+/* Perform a plain HTTP/1.1 GET or POST over TCP (ideal for local/VPC `commons serve`).
+ * Caller owns returned heap `char*` (free with `free()`). Returns NULL on connection error. */
+SCHOLAR_API char *scholar_http_request(
+    const char *host,
+    const char *port_str,
+    const char *method,
+    const char *path_and_query,
+    const char *json_body,
+    int *out_status
+) {
+    struct addrinfo hints, *res = NULL;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_UNSPEC;
+    hints.ai_socktype = SOCK_STREAM;
+    if (getaddrinfo(host, port_str, &hints, &res) != 0 || !res) return NULL;
+
+    int fd = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
+    if (fd < 0) {
+        freeaddrinfo(res);
+        return NULL;
+    }
+    if (connect(fd, res->ai_addr, res->ai_addrlen) != 0) {
+        close(fd);
+        freeaddrinfo(res);
+        return NULL;
+    }
+    freeaddrinfo(res);
+
+    size_t body_len = json_body ? strlen(json_body) : 0;
+    size_t req_cap = strlen(method) + strlen(path_and_query) + strlen(host) + body_len + 256;
+    char *req = (char *)malloc(req_cap);
+    if (!req) {
+        close(fd);
+        return NULL;
+    }
+    int n = snprintf(
+        req,
+        req_cap,
+        "%s %s HTTP/1.1\r\nHost: %s\r\nAccept: application/json\r\nUser-Agent: commons-scholar-c/0.55.0\r\n%sContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
+        method,
+        path_and_query,
+        host,
+        body_len > 0 ? "Content-Type: application/json\r\n" : "",
+        body_len,
+        json_body ? json_body : ""
+    );
+    (void)send(fd, req, (size_t)n, 0);
+    free(req);
+
+    size_t cap = 8192, len = 0;
+    char *buf = (char *)malloc(cap);
+    if (!buf) {
+        close(fd);
+        return NULL;
+    }
+    for (;;) {
+        if (len + 4096 >= cap) {
+            cap *= 2;
+            char *nb = (char *)realloc(buf, cap);
+            if (!nb) {
+                free(buf);
+                close(fd);
+                return NULL;
+            }
+            buf = nb;
+        }
+        ssize_t r = recv(fd, buf + len, 4096, 0);
+        if (r <= 0) break;
+        len += (size_t)r;
+    }
+    buf[len] = '\0';
+    close(fd);
+
+    if (out_status) {
+        *out_status = 0;
+        const char *sp = strchr(buf, ' ');
+        if (sp) *out_status = atoi(sp + 1);
+    }
+    char *sep = strstr(buf, "\r\n\r\n");
+    if (!sep) return buf;
+    char *payload = strdup(sep + 4);
+    free(buf);
+    return payload;
+}
+
+SCHOLAR_API char *scholar_reference_get(
+    const char *host,
+    const char *port_str,
+    const char *slug,
+    const char *query,
+    int *out_status
+) {
+    char q_enc[512];
+    char path[768];
+    scholar_url_encode(query ? query : "", q_enc, sizeof(q_enc));
+    snprintf(path, sizeof(path), "/api/reference/%s?q=%s", slug, q_enc);
+    return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_bench_get(const char *host, const char *port_str, int leaderboard, int *out_status) {
+    const char *p = leaderboard ? "/api/reference/scholar-bench?mode=leaderboard" : "/api/reference/scholar-bench?live_eval=1";
+    return scholar_http_request(host, port_str, "GET", p, NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_walden_lineage_get(const char *host, const char *port_str, const char *query, int *out_status) {
+    return scholar_reference_get(host, port_str, "walden-lineage", query, out_status);
+}
+
+SCHOLAR_API char *scholar_tufazip_codec_get(const char *host, const char *port_str, const char *query, int *out_status) {
+    return scholar_reference_get(host, port_str, "tufazip-codec", query, out_status);
+}
+
+#ifdef __cplusplus
+} /* extern "C" */
+
+#include <string>
+
+namespace scholar {
+class Client {
+public:
+    std::string host;
+    std::string port;
+    explicit Client(std::string h = "127.0.0.1", std::string p = "8788")
+        : host(std::move(h)), port(std::move(p)) {}
+
+    std::string get(const std::string &path_and_query, int *status = nullptr) const {
+        char *raw = scholar_http_request(host.c_str(), port.c_str(), "GET", path_and_query.c_str(), nullptr, status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string post_json(const std::string &path, const std::string &json_body, int *status = nullptr) const {
+        char *raw = scholar_http_request(host.c_str(), port.c_str(), "POST", path.c_str(), json_body.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string reference(const std::string &slug, const std::string &query = "", int *status = nullptr) const {
+        char *raw = scholar_reference_get(host.c_str(), port.c_str(), slug.c_str(), query.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string scholar_bench(bool leaderboard = false, int *status = nullptr) const {
+        char *raw = scholar_bench_get(host.c_str(), port.c_str(), leaderboard ? 1 : 0, status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string walden_lineage(const std::string &query = "", int *status = nullptr) const {
+        return reference("walden-lineage", query, status);
+    }
+
+    std::string tufazip_codec(const std::string &query = "", int *status = nullptr) const {
+        return reference("tufazip-codec", query, status);
+    }
+
+    std::string training_commons(const std::string &query = "", int *status = nullptr) const {
+        return reference("training-commons", query, status);
+    }
+};
+} /* namespace scholar */
+#endif
+
+#endif /* COMMONS_SCHOLAR_H */

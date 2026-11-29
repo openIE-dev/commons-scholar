@@ -1,0 +1,52 @@
+{
+  "name": "commons-scholar",
+  "version": "0.55.0",
+  "description": "Zero-dependency TypeScript/JavaScript SDK for Commons Scholar — 7-Axis Ask, L0 Competence, OpenAI /v1, MCP, A2A 1.0, ACP, ScholarBench-2026, OpenAlex Walden Lineage, Tufazip & Croissant 1.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build",
+    "prepare": "npm run build",
+    "example": "npm run build && node examples/ask.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://scholar.askdavidc.ai/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openIE-dev/commons-scholar.git",
+    "directory": "clients/typescript"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "media-scholar",
+    "commons-scholar",
+    "scholarbench",
+    "walden-lineage",
+    "croissant",
+    "mcp",
+    "a2a",
+    "acp",
+    "sse",
+    "provenance"
+  ],
+  "sideEffects": false
+}

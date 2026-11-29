@@ -1,0 +1,32 @@
+name: truth.lock Reference & Retraction Audit
+
+on:
+  push:
+    paths:
+      - "**/*.bib"
+      - "**/*.ris"
+      - "action.yml"
+      - "scripts/truth-lock-check.sh"
+      - ".github/workflows/truth-lock-ci.yml"
+  pull_request:
+    paths:
+      - "**/*.bib"
+      - "**/*.ris"
+      - "action.yml"
+      - "scripts/truth-lock-check.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-citations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit active DOI & verify zero retractions via local truth.lock action
+        uses: ./
+        with:
+          files: "10.1147/rd.53.0183"
+          fail-on-retracted: "true"
+          artifact-name: "commons-ci-self-check-truth.lock"

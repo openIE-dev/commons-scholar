@@ -1,0 +1,156 @@
+//! Commons Scholar — Native Zig SDK (`commons_scholar.zig`, v0.55.0, Zig 0.14–0.17+).
+//! Zero external dependencies; allocator-explicit URL, JSON-RPC, A2A, ACP, OpenAI /v1,
+//! ScholarBench-2026 Leaderboard, OpenAlex Walden Lineage, Tufazip & Training Commons builders.
+
+const std = @import("std");
+
+pub const SdkVersion = "0.55.0";
+pub const DefaultBaseUrl = "https://scholar.askdavidc.ai";
+
+pub const ScholarClient = struct {
+    allocator: std.mem.Allocator,
+    base_url: []const u8,
+    bearer_token: ?[]const u8 = null,
+
+    pub fn init(allocator: std.mem.Allocator, base_url: []const u8) ScholarClient {
+        const trimmed = std.mem.trimEnd(u8, base_url, "/");
+        return .{
+            .allocator = allocator,
+            .base_url = if (trimmed.len == 0) DefaultBaseUrl else trimmed,
+            .bearer_token = null,
+        };
+    }
+
+    pub fn buildAskUrl(self: ScholarClient, query: []const u8, top: usize) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/ask?q=");
+        try appendPercentEncoded(self.allocator, &list, query);
+        var buf: [32]u8 = undefined;
+        const top_str = try std.fmt.bufPrint(&buf, "&top={d}", .{top});
+        try list.appendSlice(self.allocator, top_str);
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildOpenAiChatBody(self: ScholarClient, model: []const u8, prompt: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        const eff_model = if (model.len == 0) "scholar-grounded" else model;
+        try list.appendSlice(self.allocator, "{\"model\":\"");
+        try appendJsonEscaped(self.allocator, &list, eff_model);
+        try list.appendSlice(self.allocator, "\",\"messages\":[{\"role\":\"user\",\"content\":\"");
+        try appendJsonEscaped(self.allocator, &list, prompt);
+        try list.appendSlice(self.allocator, "\"}],\"stream\":false}");
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildA2aSendBody(self: ScholarClient, skill_id: []const u8, text: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        const eff_skill = if (skill_id.len == 0) "commons_ask" else skill_id;
+        try list.appendSlice(self.allocator, "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"message/send\",\"params\":{\"skillId\":\"");
+        try appendJsonEscaped(self.allocator, &list, eff_skill);
+        try list.appendSlice(self.allocator, "\",\"message\":{\"role\":\"user\",\"parts\":[{\"kind\":\"text\",\"text\":\"");
+        try appendJsonEscaped(self.allocator, &list, text);
+        try list.appendSlice(self.allocator, "\"}]}}}");
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildReferenceUrl(self: ScholarClient, slug: []const u8, query: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/reference/");
+        try list.appendSlice(self.allocator, std.mem.trim(u8, slug, "/"));
+        if (query.len > 0) {
+            try list.appendSlice(self.allocator, "?q=");
+            try appendPercentEncoded(self.allocator, &list, query);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildScholarBenchUrl(self: ScholarClient, query: []const u8, leaderboard: bool) ![]u8 {
+        if (!leaderboard) return self.buildReferenceUrl("scholar-bench", query);
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/reference/scholar-bench?mode=leaderboard");
+        if (query.len > 0) {
+            try list.appendSlice(self.allocator, "&q=");
+            try appendPercentEncoded(self.allocator, &list, query);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildWaldenLineageUrl(self: ScholarClient, query: []const u8) ![]u8 {
+        return self.buildReferenceUrl("walden-lineage", query);
+    }
+
+    pub fn buildTufazipCodecUrl(self: ScholarClient, query: []const u8) ![]u8 {
+        return self.buildReferenceUrl("tufazip-codec", query);
+    }
+
+    pub fn buildWai1TufaArchiveUrl(self: ScholarClient, query: []const u8) ![]u8 {
+        return self.buildReferenceUrl("wai1-tufa-archive", query);
+    }
+
+    pub fn buildMultimodalMdlUrl(self: ScholarClient, query: []const u8) ![]u8 {
+        return self.buildReferenceUrl("multimodal-mdl-scheduler", query);
+    }
+
+    pub fn buildTrainingCommonsUrl(self: ScholarClient, query: []const u8) ![]u8 {
+        return self.buildReferenceUrl("training-commons", query);
+    }
+
+    pub fn buildSdkRegistryUrl(self: ScholarClient) ![]u8 {
+        return self.buildReferenceUrl("sdk-registry", "");
+    }
+};
+
+fn isUnreserved(b: u8) bool {
+    return (b >= 'a' and b <= 'z') or
+        (b >= 'A' and b <= 'Z') or
+        (b >= '0' and b <= '9') or
+        b == '-' or b == '_' or b == '.' or b == '~';
+}
+
+fn appendPercentEncoded(allocator: std.mem.Allocator, list: *std.ArrayListUnmanaged(u8), s: []const u8) !void {
+    const hex = "0123456789ABCDEF";
+    for (s) |b| {
+        if (isUnreserved(b)) {
+            try list.append(allocator, b);
+        } else {
+            try list.appendSlice(allocator, &[_]u8{ '%', hex[b >> 4], hex[b & 0x0F] });
+        }
+    }
+}
+
+fn appendJsonEscaped(allocator: std.mem.Allocator, list: *std.ArrayListUnmanaged(u8), s: []const u8) !void {
+    for (s) |b| {
+        switch (b) {
+            '"' => try list.appendSlice(allocator, "\\\""),
+            '\\' => try list.appendSlice(allocator, "\\\\"),
+            '\n' => try list.appendSlice(allocator, "\\n"),
+            '\r' => try list.appendSlice(allocator, "\\r"),
+            '\t' => try list.appendSlice(allocator, "\\t"),
+            else => try list.append(allocator, b),
+        }
+    }
+}
+
+test "ScholarClient v0.48.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden Lineage URLs" {
+    const client = ScholarClient.init(std.testing.allocator, "https://scholar.askdavidc.ai/");
+
+    const ask_url = try client.buildAskUrl("40 nm RRAM", 6);
+    defer std.testing.allocator.free(ask_url);
+    try std.testing.expectEqualStrings("https://scholar.askdavidc.ai/api/ask?q=40%20nm%20RRAM&top=6", ask_url);
+
+    const sb_url = try client.buildScholarBenchUrl("Landauer", true);
+    defer std.testing.allocator.free(sb_url);
+    try std.testing.expectEqualStrings("https://scholar.askdavidc.ai/api/reference/scholar-bench?mode=leaderboard&q=Landauer", sb_url);
+
+    const wl_url = try client.buildWaldenLineageUrl("nature10872");
+    defer std.testing.allocator.free(wl_url);
+    try std.testing.expectEqualStrings("https://scholar.askdavidc.ai/api/reference/walden-lineage?q=nature10872", wl_url);
+}

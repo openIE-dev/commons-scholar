@@ -1,0 +1,7 @@
+- id: truth-lock
+  name: Commons Scholar truth.lock Citation & Retraction Audit
+  description: Screen .bib, .ris, .tex, .qmd, .typ, and .md references against 73,969 Retraction Watch records.
+  entry: scripts/truth-lock-check.sh
+  language: script
+  files: \.(bib|ris|tex|qmd|typ)$
+  pass_filenames: true

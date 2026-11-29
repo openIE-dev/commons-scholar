@@ -1,0 +1,10 @@
+node_modules/
+target/
+dist/*.tsbuildinfo
+.zig-cache/
+zig-out/
+bin/
+obj/
+.build/
+__pycache__/
+.DS_Store

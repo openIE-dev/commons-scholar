@@ -1,0 +1,9 @@
+{
+  "$comment": "Standard MCP host config for Claude Desktop, Claude Code, Cursor, Windsurf, and Atom Eve. Defaults to the zero-install 8-tool remote spoken-evidence router (/mcp/core); swap in the stdio `commons mcp --db ...` entry below for 100% offline local operation.",
+  "mcpServers": {
+    "scholar": {
+      "type": "http",
+      "url": "https://scholar.askdavidc.ai/mcp/core"
+    }
+  }
+}

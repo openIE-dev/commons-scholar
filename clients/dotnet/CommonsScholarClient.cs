@@ -1,0 +1,110 @@
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.48.0)
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+
+namespace CommonsScholar;
+
+public sealed class CommonsScholarClient
+{
+    public const string SdkVersion = "0.55.0";
+    private readonly HttpClient _http;
+    public string BaseUrl { get; }
+
+    public CommonsScholarClient(string baseUrl = "https://scholar.askdavidc.ai", string? bearerToken = null, HttpClient? httpClient = null)
+    {
+        BaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? "https://scholar.askdavidc.ai" : baseUrl.TrimEnd('/');
+        _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+        _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.55.0");
+        if (!string.IsNullOrWhiteSpace(bearerToken))
+        {
+            _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
+        }
+    }
+
+    public string BuildUrl(string route, IDictionary<string, string>? query = null)
+    {
+        var path = route.StartsWith('/') ? route : "/" + route;
+        if (query is null || query.Count == 0) return BaseUrl + path;
+        var pairs = query
+            .Where(kv => !string.IsNullOrEmpty(kv.Value))
+            .Select(kv => $"{Uri.EscapeDataString(kv.Key)}={Uri.EscapeDataString(kv.Value)}")
+            .ToArray();
+        return pairs.Length == 0 ? BaseUrl + path : $"{BaseUrl}{path}?{string.Join("&", pairs)}";
+    }
+
+    public async Task<JsonDocument> GetJsonAsync(string route, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        using var resp = await _http.GetAsync(BuildUrl(route, query), ct).ConfigureAwait(false);
+        resp.EnsureSuccessStatusCode();
+        var stream = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+        return await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
+    }
+
+    public async Task<JsonDocument> PostJsonAsync(string route, object payload, CancellationToken ct = default)
+    {
+        var raw = JsonSerializer.Serialize(payload);
+        using var content = new StringContent(raw, Encoding.UTF8, "application/json");
+        using var resp = await _http.PostAsync(BuildUrl(route), content, ct).ConfigureAwait(false);
+        resp.EnsureSuccessStatusCode();
+        var stream = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+        return await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
+    }
+
+    public Task<JsonDocument> AskAsync(string query, int top = 6, CancellationToken ct = default) =>
+        GetJsonAsync("/api/ask", new Dictionary<string, string> { ["q"] = query, ["top"] = top.ToString() }, ct);
+
+    public Task<JsonDocument> ChatCompletionsAsync(string prompt, string model = "scholar-grounded", CancellationToken ct = default) =>
+        PostJsonAsync("/v1/chat/completions", new
+        {
+            model,
+            messages = new[] { new { role = "user", content = prompt } },
+            stream = false
+        }, ct);
+
+    public Task<JsonDocument> A2ASendAsync(string text, string skillId = "commons_ask", CancellationToken ct = default) =>
+        PostJsonAsync("/a2a", new
+        {
+            jsonrpc = "2.0",
+            id = 1,
+            method = "message/send",
+            @params = new
+            {
+                skillId,
+                message = new { role = "user", parts = new[] { new { kind = "text", text } } }
+            }
+        }, ct);
+
+    public Task<JsonDocument> ReferenceAsync(string slug, string query = "", object? customBody = null, CancellationToken ct = default)
+    {
+        var route = "/api/reference/" + slug.Trim('/');
+        return customBody is not null
+            ? PostJsonAsync(route, customBody, ct)
+            : GetJsonAsync(route, new Dictionary<string, string> { ["q"] = query }, ct);
+    }
+
+    public Task<JsonDocument> ScholarBenchAsync(string query = "", object? customBody = null, CancellationToken ct = default) =>
+        ReferenceAsync("scholar-bench", query, customBody, ct);
+
+    public Task<JsonDocument> ScholarBenchLeaderboardAsync(string query = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/reference/scholar-bench", new Dictionary<string, string> { ["mode"] = "leaderboard", ["q"] = query }, ct);
+
+    public Task<JsonDocument> WaldenLineageAsync(string query = "", object? customBody = null, CancellationToken ct = default) =>
+        ReferenceAsync("walden-lineage", query, customBody, ct);
+
+    public Task<JsonDocument> TufazipCodecAsync(string query = "", object? customBody = null, CancellationToken ct = default) =>
+        ReferenceAsync("tufazip-codec", query, customBody, ct);
+
+    public Task<JsonDocument> Wai1TufaArchiveAsync(string query = "", object? customBody = null, CancellationToken ct = default) =>
+        ReferenceAsync("wai1-tufa-archive", query, customBody, ct);
+
+    public Task<JsonDocument> MultimodalMdlSchedulerAsync(string query = "", object? customBody = null, CancellationToken ct = default) =>
+        ReferenceAsync("multimodal-mdl-scheduler", query, customBody, ct);
+
+    public Task<JsonDocument> TrainingCommonsAsync(string query = "", object? customBody = null, CancellationToken ct = default) =>
+        ReferenceAsync("training-commons", query, customBody, ct);
+
+    public Task<JsonDocument> SdkRegistryAsync(CancellationToken ct = default) =>
+        ReferenceAsync("sdk-registry", "", null, ct);
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commons-scholar"
+version = "0.55.0"
+description = "Zero-dependency Python SDK for Commons Scholar (7-Axis Ask, L0 Competence, OpenAI /v1, MCP, A2A 1.0, ACP, ScholarBench-2026, OpenAlex Walden Lineage, Tufazip & Croissant 1.1 Training Commons)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+keywords = ["scholar", "mcp", "a2a", "acp", "provenance", "croissant", "scholarbench", "walden"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://scholar.askdavidc.ai"
+Documentation = "https://scholar.askdavidc.ai/docs"
+OpenAPI = "https://scholar.askdavidc.ai/openapi.yaml"
+Repository = "https://github.com/openIE-dev/commons-scholar.git"
+
+[tool.setuptools.packages.find]
+include = ["commons_scholar*"]

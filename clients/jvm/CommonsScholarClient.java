@@ -1,0 +1,96 @@
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.48.0
+package ai.openie.scholar;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+
+public final class CommonsScholarClient {
+    public static final String SDK_VERSION = "0.55.0";
+    private final String baseUrl;
+    private final HttpClient http;
+
+    public CommonsScholarClient(String baseUrl) {
+        String clean = (baseUrl == null || baseUrl.isBlank()) ? "https://scholar.askdavidc.ai" : baseUrl.trim();
+        while (clean.endsWith("/")) clean = clean.substring(0, clean.length() - 1);
+        this.baseUrl = clean;
+        this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
+    }
+
+    public String getRaw(String routeWithQuery) throws IOException, InterruptedException {
+        String p = routeWithQuery.startsWith("/") ? routeWithQuery : "/" + routeWithQuery;
+        HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
+            .header("Accept", "application/json")
+            .header("User-Agent", "commons-scholar-jvm/0.55.0")
+            .GET()
+            .build();
+        HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
+        if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+            throw new IOException("Commons Scholar HTTP " + resp.statusCode() + ": " + resp.body());
+        }
+        return resp.body();
+    }
+
+    public String postRaw(String route, String jsonBody) throws IOException, InterruptedException {
+        String p = route.startsWith("/") ? route : "/" + route;
+        HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
+            .header("Accept", "application/json")
+            .header("Content-Type", "application/json")
+            .header("User-Agent", "commons-scholar-jvm/0.55.0")
+            .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
+            .build();
+        HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
+        if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+            throw new IOException("Commons Scholar HTTP " + resp.statusCode() + ": " + resp.body());
+        }
+        return resp.body();
+    }
+
+    public String askRaw(String query, int top) throws IOException, InterruptedException {
+        String q = URLEncoder.encode(query, StandardCharsets.UTF_8);
+        return getRaw("/api/ask?q=" + q + "&top=" + top);
+    }
+
+    public String referenceRaw(String slug, String query) throws IOException, InterruptedException {
+        String cleanSlug = slug.replaceAll("^/+|/+$", "");
+        String q = URLEncoder.encode(query == null ? "" : query, StandardCharsets.UTF_8);
+        return getRaw("/api/reference/" + cleanSlug + "?q=" + q);
+    }
+
+    public String scholarBenchRaw(String query, boolean leaderboard) throws IOException, InterruptedException {
+        String q = URLEncoder.encode(query == null ? "" : query, StandardCharsets.UTF_8);
+        if (leaderboard) {
+            return getRaw("/api/reference/scholar-bench?mode=leaderboard&q=" + q);
+        }
+        return referenceRaw("scholar-bench", query);
+    }
+
+    public String waldenLineageRaw(String query) throws IOException, InterruptedException {
+        return referenceRaw("walden-lineage", query);
+    }
+
+    public String tufazipCodecRaw(String query) throws IOException, InterruptedException {
+        return referenceRaw("tufazip-codec", query);
+    }
+
+    public String wai1TufaArchiveRaw(String query) throws IOException, InterruptedException {
+        return referenceRaw("wai1-tufa-archive", query);
+    }
+
+    public String multimodalMdlSchedulerRaw(String query) throws IOException, InterruptedException {
+        return referenceRaw("multimodal-mdl-scheduler", query);
+    }
+
+    public String trainingCommonsRaw(String query) throws IOException, InterruptedException {
+        return referenceRaw("training-commons", query);
+    }
+
+    public String sdkRegistryRaw() throws IOException, InterruptedException {
+        return referenceRaw("sdk-registry", "");
+    }
+}

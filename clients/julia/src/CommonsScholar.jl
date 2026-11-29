@@ -1,0 +1,121 @@
+"""
+CommonsScholar — Zero-External-Dependency Native Julia SDK (`CommonsScholar.jl`, v0.48.0)
+Uses only Julia stdlib `Downloads` + `IOBuffer` for grounded 7-Axis `ask`, `l0_context`,
+OpenAI `/v1/chat/completions`, `A2A 1.0`, `ACP`, `ScholarBench-2026` Leaderboard (`Brier` + `ECE`),
+`OpenAlex Walden` Lineage (`DataCite 4.5`), `Tufa-Micro`, `WAI1-TUFA`, and `Croissant 1.1` Training Commons.
+"""
+module CommonsScholar
+
+using Downloads
+
+export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask_raw, l0_context_raw,
+       chat_completions_raw, a2a_send_raw, acp_run_raw, reference_raw,
+       scholar_bench_raw, scholar_bench_leaderboard_raw, walden_lineage_raw,
+       tufazip_codec_raw, wai1_tufa_archive_raw, multimodal_mdl_scheduler_raw, training_commons_raw,
+       sdk_registry_raw
+
+const SDK_VERSION = "0.55.0"
+
+Base.@kwdef struct ScholarClient
+    base_url::String = "https://scholar.askdavidc.ai"
+    bearer_token::Union{Nothing,String} = nothing
+    timeout_s::Float64 = 30.0
+end
+
+function _percent_encode(s::AbstractString)::String
+    io = IOBuffer()
+    for b in codeunits(String(s))
+        if (b >= UInt8('a') && b <= UInt8('z')) ||
+           (b >= UInt8('A') && b <= UInt8('Z')) ||
+           (b >= UInt8('0') && b <= UInt8('9')) ||
+           b == UInt8('-') || b == UInt8('_') || b == UInt8('.') || b == UInt8('~')
+            write(io, b)
+        else
+            write(io, '%', uppercase(string(b, base=16, pad=2)))
+        end
+    end
+    return String(take!(io))
+end
+
+function _json_escape(s::AbstractString)::String
+    replace(String(s), "\\" => "\\\\", "\"" => "\\\"", "\n" => "\\n", "\r" => "\\r", "\t" => "\\t")
+end
+
+function build_url(client::ScholarClient, route::AbstractString; params::Vector{Pair{String,String}}=Pair{String,String}[])
+    root = rstrip(client.base_url, '/')
+    clean = startswith(route, "/") ? route : "/" * route
+    kept = [string(_percent_encode(k), "=", _percent_encode(v)) for (k, v) in params if !isempty(v)]
+    isempty(kept) ? string(root, clean) : string(root, clean, "?", join(kept, "&"))
+end
+
+function _headers(client::ScholarClient; json_body::Bool=false)
+    h = Pair{String,String}[
+        "Accept" => "application/json",
+        "User-Agent" => "commons-scholar-julia/0.55.0",
+    ]
+    json_body && push!(h, "Content-Type" => "application/json")
+    if client.bearer_token !== nothing && !isempty(client.bearer_token)
+        push!(h, "Authorization" => "Bearer " * client.bearer_token)
+    end
+    return h
+end
+
+function get_raw(client::ScholarClient, route::AbstractString; params::Vector{Pair{String,String}}=Pair{String,String}[])::String
+    buf = IOBuffer()
+    Downloads.request(build_url(client, route; params=params); method="GET", headers=_headers(client), output=buf, timeout=client.timeout_s)
+    return String(take!(buf))
+end
+
+function post_raw(client::ScholarClient, route::AbstractString, json_payload::AbstractString)::String
+    out = IOBuffer()
+    inp = IOBuffer(String(json_payload))
+    Downloads.request(build_url(client, route); method="POST", headers=_headers(client; json_body=true), input=inp, output=out, timeout=client.timeout_s)
+    return String(take!(out))
+end
+
+ask_raw(c::ScholarClient, q::AbstractString; top::Int=6) =
+    get_raw(c, "/api/ask"; params=["q" => String(q), "top" => string(top)])
+
+l0_context_raw(c::ScholarClient, task::AbstractString) =
+    get_raw(c, "/api/ecosystem/agent-context"; params=["task" => String(task)])
+
+chat_completions_raw(c::ScholarClient, prompt::AbstractString; model::AbstractString="scholar-grounded") =
+    post_raw(c, "/v1/chat/completions",
+        "{\"model\":\"$(_json_escape(model))\",\"messages\":[{\"role\":\"user\",\"content\":\"$(_json_escape(prompt))\"}],\"stream\":false}")
+
+a2a_send_raw(c::ScholarClient, text::AbstractString; skill_id::AbstractString="commons_ask") =
+    post_raw(c, "/a2a",
+        "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"message/send\",\"params\":{\"skillId\":\"$(_json_escape(skill_id))\",\"message\":{\"role\":\"user\",\"parts\":[{\"kind\":\"text\",\"text\":\"$(_json_escape(text))\"}]}}}")
+
+acp_run_raw(c::ScholarClient, prompt::AbstractString) =
+    post_raw(c, "/acp/runs",
+        "{\"agent_name\":\"commons-scholar\",\"input\":[{\"role\":\"user\",\"parts\":[{\"content_type\":\"text/plain\",\"content\":\"$(_json_escape(prompt))\"}]}]}")
+
+reference_raw(c::ScholarClient, slug::AbstractString; q::AbstractString="") =
+    get_raw(c, "/api/reference/" * strip(String(slug), '/'); params=["q" => String(q)])
+
+scholar_bench_raw(c::ScholarClient; q::AbstractString="", live_eval::Bool=false) =
+    get_raw(c, "/api/reference/scholar-bench"; params=["q" => String(q), "live_eval" => (live_eval ? "1" : "")])
+
+scholar_bench_leaderboard_raw(c::ScholarClient; q::AbstractString="") =
+    get_raw(c, "/api/reference/scholar-bench"; params=["mode" => "leaderboard", "q" => String(q)])
+
+walden_lineage_raw(c::ScholarClient; q::AbstractString="") =
+    reference_raw(c, "walden-lineage"; q=q)
+
+tufazip_codec_raw(c::ScholarClient; q::AbstractString="") =
+    reference_raw(c, "tufazip-codec"; q=q)
+
+wai1_tufa_archive_raw(c::ScholarClient; q::AbstractString="") =
+    reference_raw(c, "wai1-tufa-archive"; q=q)
+
+multimodal_mdl_scheduler_raw(c::ScholarClient; q::AbstractString="") =
+    reference_raw(c, "multimodal-mdl-scheduler"; q=q)
+
+training_commons_raw(c::ScholarClient; q::AbstractString="") =
+    reference_raw(c, "training-commons"; q=q)
+
+sdk_registry_raw(c::ScholarClient) =
+    reference_raw(c, "sdk-registry")
+
+end # module

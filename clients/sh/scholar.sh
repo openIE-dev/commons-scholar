@@ -1,0 +1,163 @@
+#!/bin/sh
+# Commons Scholar — Zero-Dependency POSIX Shell SDK & CLI v0.55.0 (`scholar.sh`)
+# Usage:
+#   ./scholar.sh ask "Landauer limit"
+#   ./scholar.sh l0 "checked subtraction"
+#   ./scholar.sh scholar-bench
+#   ./scholar.sh scholar-bench-leaderboard
+#   ./scholar.sh walden-lineage "nature10872"
+#   ./scholar.sh tufazip-codec "tufazip"
+#   ./scholar.sh training-commons "thermodynamic"
+
+set -eu
+SCHOLAR_SDK_VERSION="0.55.0"
+SCHOLAR_URL="${COMMONS_SCHOLAR_URL:-https://scholar.askdavidc.ai}"
+SCHOLAR_URL="${SCHOLAR_URL%/}"
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+  version)
+    printf "%s\n" "${SCHOLAR_SDK_VERSION}"
+    ;;
+  stats)
+    curl -fsSL "${SCHOLAR_URL}/api/stats"
+    ;;
+  ask)
+    q="${1:?query required}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/ask"
+    ;;
+  prior-art)
+    q="${1:?query required}"
+    fmt="${2:-json}"
+    if [ "$fmt" = "md" ] || [ "$fmt" = "markdown" ]; then
+      curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/prior-art.md"
+    else
+      curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/prior-art"
+    fi
+    ;;
+  truth-lock)
+    if [ "$#" -eq 0 ]; then
+      echo "Usage: $0 truth-lock <file.bib|file.ris|DOI...>" >&2
+      exit 1
+    fi
+    tmp_tl="$(mktemp "${TMPDIR:-/tmp}/scholar-tl.XXXXXX")"
+    trap 'rm -f "$tmp_tl"' EXIT INT TERM
+    for item in "$@"; do
+      if [ -f "$item" ]; then
+        cat "$item" >> "$tmp_tl"
+        printf "\n" >> "$tmp_tl"
+      else
+        printf "%s\n" "$item" >> "$tmp_tl"
+      fi
+    done
+    curl -fsSL -X POST "${SCHOLAR_URL}/api/truth-lock/audit" \
+      -H "Content-Type: text/plain; charset=utf-8" \
+      --data-binary "@${tmp_tl}"
+    ;;
+  l0)
+    task="${1:?task required}"
+    curl -fsSL --get --data-urlencode "task=${task}" "${SCHOLAR_URL}/api/ecosystem/agent-context"
+    ;;
+  chat)
+    prompt="${1:?prompt required}"
+    esc_p=$(printf '%s' "$prompt" | sed 's/\\/\\\\/g; s/"/\\"/g')
+    curl -fsSL -X POST "${SCHOLAR_URL}/v1/chat/completions" \
+      -H "Content-Type: application/json" \
+      -d "{\"model\":\"scholar-grounded\",\"messages\":[{\"role\":\"user\",\"content\":\"${esc_p}\"}]}"
+    ;;
+  a2a)
+    msg="${1:?message required}"
+    esc_m=$(printf '%s' "$msg" | sed 's/\\/\\\\/g; s/"/\\"/g')
+    curl -fsSL -X POST "${SCHOLAR_URL}/a2a" \
+      -H "Content-Type: application/json" \
+      -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"message/send\",\"params\":{\"message\":{\"role\":\"user\",\"parts\":[{\"kind\":\"text\",\"text\":\"${esc_m}\"}]}}}"
+    ;;
+  acp)
+    msg="${1:?prompt required}"
+    esc_m=$(printf '%s' "$msg" | sed 's/\\/\\\\/g; s/"/\\"/g')
+    curl -fsSL -X POST "${SCHOLAR_URL}/acp/runs" \
+      -H "Content-Type: application/json" \
+      -d "{\"agent_name\":\"commons-scholar\",\"input\":[{\"role\":\"user\",\"parts\":[{\"content_type\":\"text/plain\",\"content\":\"${esc_m}\"}]}]}"
+    ;;
+  scholar-bench)
+    q="${1:-}"
+    curl -fsSL --get --data-urlencode "live_eval=1" --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/scholar-bench"
+    ;;
+  scholar-bench-leaderboard)
+    q="${1:-}"
+    curl -fsSL --get --data-urlencode "mode=leaderboard" --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/scholar-bench"
+    ;;
+  walden-lineage)
+    q="${1:-}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/walden-lineage"
+    ;;
+  tufazip-codec)
+    q="${1:-}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/tufazip-codec"
+    ;;
+  wai1-tufa-archive)
+    q="${1:-}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/wai1-tufa-archive"
+    ;;
+  multimodal-mdl-scheduler)
+    q="${1:-}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/multimodal-mdl-scheduler"
+    ;;
+  training-commons)
+    q="${1:-}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/training-commons"
+    ;;
+  sdk-registry)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/sdk-registry"
+    ;;
+  slsa-provenance)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/slsa-provenance"
+    ;;
+  tufa-delta-sync)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/tufa-delta-sync"
+    ;;
+  pq-dual-attest)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/pq-dual-attest"
+    ;;
+  opfs-delta-patcher)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/opfs-delta-patcher"
+    ;;
+  rekor-tlog)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/rekor-tlog"
+    ;;
+  cross-domain-triangulation)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/cross-domain-triangulation"
+    ;;
+  witness-quorum)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/witness-quorum"
+    ;;
+  retraction-cascade)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/retraction-cascade"
+    ;;
+  oidc-trusted-publish)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/oidc-trusted-publish"
+    ;;
+  architecture-360)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/architecture-360"
+    ;;
+  tlog-witness-protocol)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/tlog-witness-protocol"
+    ;;
+  retraction-autoremediate)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/retraction-autoremediate"
+    ;;
+  rabitq-r2-shard)
+    curl -fsSL "${SCHOLAR_URL}/api/reference/rabitq-r2-shard"
+    ;;
+  ref)
+    slug="${1:?reference slug required}"
+    q="${2:-}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/${slug#/}"
+    ;;
+  *)
+    printf "Usage: %s {version|stats|ask|prior-art|truth-lock|l0|chat|a2a|acp|scholar-bench|scholar-bench-leaderboard|walden-lineage|tufazip-codec|wai1-tufa-archive|multimodal-mdl-scheduler|training-commons|ref} [args...]\n" "$0" >&2
+    exit 1
+    ;;
+esac

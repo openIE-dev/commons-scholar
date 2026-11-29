@@ -1,0 +1,80 @@
+# Commons Scholar — Native R SDK v0.48.0 (`https://scholar.askdavidc.ai`)
+# Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
+
+SCHOLAR_SDK_VERSION <- "0.55.0"
+
+scholar_base_url <- function() {
+  Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
+}
+
+scholar_get_raw <- function(route, query = list()) {
+  base <- sub("/+$", "", scholar_base_url())
+  path <- if (startsWith(route, "/")) route else paste0("/", route)
+  qs <- ""
+  if (length(query) > 0) {
+    parts <- vapply(names(query), function(k) {
+      val <- query[[k]]
+      if (is.null(val) || identical(val, "")) return("")
+      paste0(utils::URLencode(k, reserved = TRUE), "=", utils::URLencode(as.character(val), reserved = TRUE))
+    }, character(1))
+    parts <- parts[nzchar(parts)]
+    if (length(parts) > 0) qs <- paste0("?", paste(parts, collapse = "&"))
+  }
+  con <- url(paste0(base, path, qs), open = "rb")
+  on.exit(close(con), add = TRUE)
+  paste(readLines(con, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+}
+
+scholar_parse <- function(raw_json) {
+  if (requireNamespace("jsonlite", quietly = TRUE)) {
+    jsonlite::fromJSON(raw_json, simplifyVector = TRUE)
+  } else {
+    raw_json
+  }
+}
+
+scholar_ask <- function(q, top = 6L) {
+  scholar_parse(scholar_get_raw("/api/ask", list(q = q, top = as.integer(top))))
+}
+
+scholar_handbook_df <- function(q = "", domain = "") {
+  raw_csv <- scholar_get_raw("/api/reference/handbook", list(q = q, domain = domain, format = "csv"))
+  utils::read.csv(text = raw_csv, stringsAsFactors = FALSE)
+}
+
+scholar_reference <- function(slug, q = "") {
+  clean <- sub("^/+", "", slug)
+  scholar_parse(scholar_get_raw(paste0("/api/reference/", clean), list(q = q)))
+}
+
+scholar_bench <- function(q = "", leaderboard = FALSE, live_eval = FALSE) {
+  if (isTRUE(leaderboard)) {
+    scholar_parse(scholar_get_raw("/api/reference/scholar-bench", list(mode = "leaderboard", q = q)))
+  } else {
+    scholar_parse(scholar_get_raw("/api/reference/scholar-bench", list(q = q, live_eval = if (isTRUE(live_eval)) "1" else "")))
+  }
+}
+
+scholar_walden_lineage <- function(q = "") {
+  scholar_reference("walden-lineage", q = q)
+}
+
+scholar_tufazip_codec <- function(q = "") {
+  scholar_reference("tufazip-codec", q = q)
+}
+
+scholar_wai1_tufa_archive <- function(q = "") {
+  scholar_reference("wai1-tufa-archive", q = q)
+}
+
+scholar_multimodal_mdl_scheduler <- function(q = "") {
+  scholar_reference("multimodal-mdl-scheduler", q = q)
+}
+
+scholar_training_commons <- function(q = "") {
+  scholar_reference("training-commons", q = q)
+}
+
+scholar_sdk_registry <- function() {
+  scholar_reference("sdk-registry", q = "")
+}

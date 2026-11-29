@@ -1,0 +1,48 @@
+name: "Commons Scholar truth.lock Citation & Retraction Audit"
+description: "Screen .bib, .ris, .tex, .qmd, .typ, and .md bibliographies against 73,969 Retraction Watch records and GRIM/Statcheck consistency."
+author: "OpenIE / The Commons (https://scholar.askdavidc.ai)"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  paths:
+    description: "Space-separated file paths, directories, or DOIs to audit (leave empty to auto-discover *.bib, *.ris, *.tex, *.qmd, *.typ)."
+    required: false
+    default: ""
+  files:
+    description: "Alias for paths: space-separated file paths, directories, or DOIs to audit."
+    required: false
+    default: ""
+  fail-on-retracted:
+    description: "Fail the workflow step (exit 1) when a retracted citation or broken dependency is detected."
+    required: false
+    default: "true"
+  artifact-name:
+    description: "Logical lockfile identifier recorded in the BLAKE3 audit receipt."
+    required: false
+    default: "github-actions-truth.lock"
+  endpoint:
+    description: "Commons Scholar origin URL."
+    required: false
+    default: "https://scholar.askdavidc.ai"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Commons Scholar truth.lock Reference Audit
+      shell: bash
+      env:
+        COMMONS_SCHOLAR_URL: ${{ inputs.endpoint }}
+        TRUTH_LOCK_FAIL_ON_RET: ${{ inputs.fail-on-retracted }}
+        TRUTH_LOCK_ARTIFACT_NAME: ${{ inputs.artifact-name }}
+        INPUT_FILES: ${{ inputs.paths != '' && inputs.paths || inputs.files }}
+      run: |
+        set -euo pipefail
+        chmod +x "${{ github.action_path }}/scripts/truth-lock-check.sh"
+        if [[ -n "${INPUT_FILES// /}" ]]; then
+          # shellcheck disable=SC2086
+          "${{ github.action_path }}/scripts/truth-lock-check.sh" ${INPUT_FILES}
+        else
+          "${{ github.action_path }}/scripts/truth-lock-check.sh"
+        fi

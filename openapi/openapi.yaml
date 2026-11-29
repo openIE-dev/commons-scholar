@@ -1,0 +1,3411 @@
+openapi: 3.1.0
+info:
+  title: The Commons (Commons Scholar) — Spoken-Evidence, Prior-Art, Reference Audit & Ecosystem API
+  description: |
+    Timestamped spoken-source search across lectures, talks, podcasts, and parliamentary hearings,
+    spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
+    retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
+
+    Agent & SDK Ecosystem (`commons-scholar` `v0.55.0`): focused 8-tool MCP (`/mcp/core`), full MCP (`/mcp`),
+    OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
+    portable `/SKILL.md`, toolpacks (`/api/tools/*.json`), and 9 hosted package registries (`/api/registries`:
+    `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.55.0/index.js`, `/cargo/index/`, `/goproxy`,
+    `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
+  version: 0.55.0
+  license:
+    name: AGPL-3.0
+servers:
+  - url: https://scholar.askdavidc.ai
+    description: Live Primary Observatory & Compiled L0 Substrate
+  - url: https://scholar-cloud.askdavidc.ai
+    description: Multi-Region Cloud Run Read Replica (`us-east1` + `europe-west1`)
+  - url: http://localhost:8788
+    description: Local `commons serve` (default port)
+tags:
+  - name: ask
+  - name: graph
+  - name: meta
+  - name: pages
+    description: Shareable HTML surfaces on commons serve
+paths:
+  /api/truth-lock/audit:
+    get:
+      tags: [meta]
+      summary: Screen DOIs, BibTeX, or topic queries against 73,969 Retraction Watch records and truth.lock pins
+      operationId: getTruthLockAudit
+      parameters:
+        - name: refs
+          in: query
+          schema: { type: string }
+        - name: q
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Structured reference retraction, content-drift, and statistical consistency audit report
+    post:
+      tags: [meta]
+      summary: POST raw .bib BibTeX, .ris RIS, Markdown bibliography, or JSON reference/claim lists for truth.lock screening
+      operationId: postTruthLockAudit
+      responses:
+        "200":
+          description: Structured reference retraction, content-drift, and statistical consistency audit report
+  /api/stats:
+    get:
+      tags: [meta]
+      summary: Corpus sizes and whether smart (candle) mode is loaded
+      operationId: getStats
+      responses:
+        "200":
+          description: Stats snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+  /api/live/status:
+    get:
+      tags: [meta]
+      summary: Scholar Live full-duplex voice, camera/screen vision & Sovereign Kokoro-82M WebGPU capabilities
+      operationId: getScholarLiveStatus
+      responses:
+        "200":
+          description: Active asset_rev, Tier-A Gemini Live WSS config, Tier-C Kokoro-82M + Perth OPFS config, and 6 UI-driving tools
+  /api/live/turn:
+    post:
+      tags: [ask]
+      summary: Grounded multimodal voice/vision turn (text + optional JPEG frame + optional WAV) for Sovereign Kokoro-82M WebGPU playback
+      operationId: postScholarLiveTurn
+      responses:
+        "200":
+          description: Spoken reply text, grounded citations, Primary-Source Witness clip, and UI-driving RPC events
+  /api/live/ws:
+    get:
+      tags: [ask]
+      summary: Full-duplex WebSocket session bridging 16kHz AudioWorklet PCM + motion-gated JPEG vision <-> Vertex AI Gemini Live + 6 Scholar tools
+      operationId: connectScholarLiveWs
+      responses:
+        "101":
+          description: Switching Protocols to bidirectional Scholar Live session
+  /api/avalanche/planetary:
+    get:
+      tags: [graph]
+      summary: Search & aggregate the 6-Stratum Planetary Digital Well onto the 9-Rung Avalanche (avalanche.openie.dev)
+      operationId: getPlanetaryAvalanche
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: stratum
+          in: query
+          schema: { type: string, enum: [tools, databases, libraries, ai, applications, infrastructure] }
+        - name: rung
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 9 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 24 }
+      responses:
+        "200":
+          description: Planetary 6-stratum census, 9-Rung histogram, DES-10 niche counts, and Scholar-codified artifacts
+  /api/avalanche/codify:
+    get:
+      tags: [graph]
+      summary: Codify any package, tool, database, AI model, or RFC in the Scholar way and mint WAI1 + CSP-1 receipts
+      operationId: codifyPlanetaryArtifactGet
+      parameters:
+        - name: purl
+          in: query
+          schema: { type: string }
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: live
+          in: query
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: Scholar-codified artifact with WAI1 3-Gate verdict and signed CSP-1 receipt
+    post:
+      tags: [graph]
+      summary: Codify a JSON PlanetaryArtifactInput specification into WAI1 + CSP-1
+      operationId: codifyPlanetaryArtifactPost
+      responses:
+        "200":
+          description: Scholar-codified artifact with WAI1 3-Gate verdict and signed CSP-1 receipt
+  /api/ask:
+    get:
+      tags: [ask]
+      summary: Ask the commons (buffered JSON AskResponse)
+      description: |
+        One-shot JSON. Prefer `/api/ask/stream` for interactive UIs and agents
+        that want progressive tokens; the TypeScript client defaults to stream.
+      operationId: ask
+      parameters:
+        - $ref: "#/components/parameters/q"
+        - $ref: "#/components/parameters/top"
+        - $ref: "#/components/parameters/mode"
+        - $ref: "#/components/parameters/dense"
+        - $ref: "#/components/parameters/rerank"
+        - $ref: "#/components/parameters/synth"
+      responses:
+        "200":
+          description: Structured ask result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskResponse"
+        "400":
+          description: Missing or empty `q`
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/ask/stream:
+    get:
+      tags: [ask]
+      summary: Ask with SSE (default for UIs) — meta → token* → done
+      description: |
+        **Preferred** path for humans and streaming agents. Same retrieval as
+        `/api/ask`. Events:
+        - `meta` — full AskResponse JSON (hits, mode, optional bridges/communities)
+        - `token` — `{ "text": "…" }` answer deltas when synthesis is available
+        - `done` — `{ "ok": true }`
+      operationId: askStream
+      parameters:
+        - $ref: "#/components/parameters/q"
+        - $ref: "#/components/parameters/top"
+        - $ref: "#/components/parameters/mode"
+        - $ref: "#/components/parameters/dense"
+        - $ref: "#/components/parameters/rerank"
+      responses:
+        "200":
+          description: text/event-stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "400":
+          description: Missing or empty `q`
+  /api/corroborated:
+    get:
+      tags: [graph]
+      summary: Concepts asserted across independent channel owners
+      operationId: getCorroborated
+      parameters:
+        - name: min
+          in: query
+          schema: { type: integer, minimum: 2, default: 3 }
+          description: Minimum independent sources
+        - name: n
+          in: query
+          schema: { type: integer, minimum: 1, default: 50 }
+          description: Max rows to return
+      responses:
+        "200":
+          description: Corroborated entities
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CorroboratedResponse"
+
+  /api/idea:
+    get:
+      tags: [graph]
+      summary: One grounded idea — the meaningful unit of encoding
+      description: |
+        Returns the idea atom: statement, exact quote, seekable citation,
+        channel owner, modality (`spoken` | `written`), and linked concepts.
+      operationId: getIdea
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema: { type: string }
+          description: Idea id
+      responses:
+        "200":
+          description: Idea atom
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdeaAtom"
+        "400":
+          description: Missing id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Unknown idea id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/living:
+    get:
+      tags: [graph]
+      summary: Newest grounded ideas — pulse of the living world of language
+      description: |
+        Recent ideas sorted by media publish date. Optional `modality=spoken|written`
+        filters how humans shared them.
+      operationId: listLiving
+      parameters:
+        - name: n
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 24 }
+        - name: modality
+          in: query
+          schema: { type: string, enum: [spoken, written] }
+      responses:
+        "200":
+          description: Living pulse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivingResponse"
+
+  /api/opportunities:
+    get:
+      tags: [graph]
+      summary: Frontier concepts adjacent to a query
+      description: |
+        Ranked opportunity browse — same structural signals as web-topcoat
+        `/discover`: contested (cross-owner dissent cues), emerging (recent
+        dates on a thin frontier), then thin breadth and topic co-occurrence.
+      operationId: getOpportunities
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 1 }
+          description: Topic / field to find adjacent frontier concepts for
+        - name: n
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 40, default: 18 }
+        - name: top
+          in: query
+          schema: { type: integer, minimum: 5, maximum: 50, default: 20 }
+          description: How many seed ideas to scan for adjacent concepts
+      responses:
+        "200":
+          description: Ranked opportunities
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OpportunitiesResponse"
+        "400":
+          description: Missing or empty q
+  /api/entity:
+    get:
+      tags: [graph]
+      summary: Browse grounded ideas for one concept
+      description: |
+        Pass `id` (preferred, `wd:Q…` or `e:…`) or `label`. Ideas include
+        `channel_owner` for honest independent-source counting.
+      operationId: getEntity
+      parameters:
+        - name: id
+          in: query
+          schema: { type: string }
+          description: Stable entity id
+        - name: label
+          in: query
+          schema: { type: string }
+          description: Surface label (normalized to e:… when id omitted)
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+          description: Skip this many grounded ideas (paging)
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 40 }
+          description: Page size; follow `next_offset` until null
+      responses:
+        "200":
+          description: Entity browse payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityResponse"
+        "400":
+          description: Missing id and label
+  /api/bridges:
+    get:
+      tags: [graph]
+      summary: Ranked cross-source innovation bridges
+      operationId: getBridges
+      responses:
+        "200":
+          description: Bridge ranking (or warming/error stub)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BridgesResponse"
+  /api/prior-art:
+    get:
+      tags: [graph]
+      summary: Chronological public-disclosure (prior-art) search
+      description: |
+        When was an idea first said or written publicly, and by whom. Same
+        retrieval as `/prior-art` HTML; dated disclosures ascend (earliest =
+        priority-date candidate), undated last. Each row carries a seekable
+        citation and an `/idea` permalink. MCP twin: `commons_prior_art`.
+      operationId: getPriorArt
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 1 }
+          description: Invention or idea in plain words
+        - name: n
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 30, default: 12 }
+      responses:
+        "200":
+          description: Chronological disclosures
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriorArtResponse"
+        "400":
+          description: Missing or empty q
+  /data/concepts:
+    get:
+      tags: [graph]
+      summary: Concept catalogue export (CORS-open)
+      description: Corroborated concepts with source counts; JSON twin of `/concepts`.
+      operationId: getConceptCatalogue
+      responses:
+        "200":
+          description: Concept catalogue
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /data/concept:
+    get:
+      tags: [graph]
+      summary: One concept's deep graph export (CORS-open)
+      description: Paged moments, related concepts, and provenance; JSON twin of `/concept`.
+      operationId: getConceptExport
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema: { type: string }
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1 }
+      responses:
+        "200":
+          description: Concept export
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400":
+          description: Missing id
+  /idea:
+    get:
+      tags: [pages]
+      summary: Shareable HTML permalink for one encoding unit (IdeaAtom)
+      operationId: htmlIdea
+      parameters:
+        - name: id
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML page
+          content:
+            text/html:
+              schema: { type: string }
+  /brief:
+    get:
+      tags: [pages]
+      summary: Cited research brief (HTML; `/brief.md` for Markdown)
+      operationId: htmlBrief
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML page
+          content:
+            text/html:
+              schema: { type: string }
+  /explain:
+    get:
+      tags: [pages]
+      summary: Animated cited explainer (HTML)
+      operationId: htmlExplain
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML page
+          content:
+            text/html:
+              schema: { type: string }
+  /prior-art:
+    get:
+      tags: [pages]
+      summary: Chronological prior-art disclosure page (HTML)
+      operationId: htmlPriorArt
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML page
+          content:
+            text/html:
+              schema: { type: string }
+  /concepts:
+    get:
+      tags: [pages]
+      summary: Concept catalogue page (HTML)
+      operationId: htmlConcepts
+      responses:
+        "200":
+          description: HTML page
+          content:
+            text/html:
+              schema: { type: string }
+  /concept:
+    get:
+      tags: [pages]
+      summary: Concept deep-graph page (HTML)
+      operationId: htmlConcept
+      parameters:
+        - name: id
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML page
+          content:
+            text/html:
+              schema: { type: string }
+  /timeline:
+    get:
+      tags: [pages]
+      summary: Concept timeline page (HTML)
+      operationId: htmlTimeline
+      parameters:
+        - name: id
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML page
+          content:
+            text/html:
+              schema: { type: string }
+  /api/pulse:
+    get:
+      tags: [semantic]
+      summary: Kinetic curiosity-adaptive multimodal discovery stream
+      operationId: getPulse
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 4, maximum: 36, default: 12 }
+      responses:
+        "200":
+          description: Interleaved Pulse cards across 5 native modalities and fault lines
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/semantic/encode:
+    get:
+      tags: [semantic]
+      summary: Compile any query or idea ID into a Shannon-Weaver CSP-1 Semantic Packet
+      operationId: encodeSemanticPacket
+      parameters:
+        - $ref: "#/components/parameters/q"
+      responses:
+        "200":
+          description: BLAKE3-verified CSP-1 semantic packet envelope
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/semantic/decode:
+    post:
+      tags: [semantic]
+      summary: Decode and verify a CSP-1 wire token into a target register
+      operationId: decodeSemanticPacket
+      responses:
+        "200":
+          description: Verified decoded register rendering
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/semantic/isomorphisms:
+    get:
+      tags: [semantic]
+      summary: Zero-lexical-overlap cross-domain structural twins (Bio-13 + NCD)
+      operationId: getIsomorphisms
+      parameters:
+        - $ref: "#/components/parameters/q"
+      responses:
+        "200":
+          description: Ranked structural twins
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/dialectic:
+    get:
+      tags: [semantic]
+      summary: Hegelian Thesis, Antithesis, RetractionWatch Shield & Crucial Synthesis
+      operationId: getDialectic
+      parameters:
+        - $ref: "#/components/parameters/q"
+      responses:
+        "200":
+          description: Dialectic response
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/presence:
+    get:
+      tags: [presence]
+      summary: Persistent Human + Agent PresenceVault (Stars, Trails, Curiosity Trajectory)
+      operationId: getPresence
+      responses:
+        "200":
+          description: Presence profile view
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /mcp:
+    post:
+      tags: [agents]
+      summary: Remote Streamable HTTP Model Context Protocol (MCP) JSON-RPC 2.0 endpoint
+      operationId: postMcp
+      responses:
+        "200":
+          description: MCP JSON-RPC response
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /.well-known/agent.json:
+    get:
+      tags: [agents]
+      summary: A2A Agent Card
+      operationId: getAgentCard
+      responses:
+        "200":
+          description: Agent Card JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/federation/delta:
+    get:
+      tags: [federation]
+      summary: Peer-to-peer Epistemic Federation delta export
+      operationId: getFederationDelta
+      responses:
+        "200":
+          description: FederationDelta JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/reference:
+    get:
+      tags: [library-science]
+      summary: Digital Reference Desk (Taylor Q1-Q4 Reference Interview + PMEST + Green-Tannen Semiring + PRISMA SearchSlip)
+      operationId: getReferenceDesk
+      responses:
+        "200":
+          description: ReferenceDeskResponse JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/authority:
+    get:
+      tags: [library-science]
+      summary: ISO 25964 Syndetic Authority Card & Homograph Disambiguation
+      operationId: getAuthority
+      responses:
+        "200":
+          description: SyndeticAuthorityCard JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/wemi:
+    get:
+      tags: [library-science]
+      summary: IFLA LRM 4-level Work-Expression-Manifestation-Item bibliographic tree
+      operationId: getWemi
+      responses:
+        "200":
+          description: WemiRecord JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/catalog/audit:
+    get:
+      tags: [library-science]
+      summary: OAIS/PREMIS/Codd/LRM collection health and BLAKE3 fixity audit
+      operationId: getCatalogAudit
+      responses:
+        "200":
+          description: CatalogHealthReport JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/codex:
+    get:
+      tags: [codex]
+      summary: List Scholar Codices (CRDT Block Workspaces + Reactive Notebooks + Source-Pack Studios)
+      operationId: listCodices
+      responses:
+        "200":
+          description: CodexSummary list JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/clipboard:
+    get:
+      tags: [codex]
+      summary: 5-Layer Polyglot Semantic Clipboard (text/plain + markdown + html+ld+csp1 + ipynb + cbor)
+      operationId: getPolyglotClipboard
+      responses:
+        "200":
+          description: PolyglotClipboard JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/fragility:
+    get:
+      tags: [frontier]
+      summary: Load-Bearing Fragility Calculus (single-point-of-failure empirical roots)
+      operationId: getFrontierFragility
+      responses:
+        "200":
+          description: FragilityReport JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/dimensional:
+    get:
+      tags: [frontier]
+      summary: 7-Base SI Dimensional Tensor Search, Physical Bound Verification & Pareto Skyline
+      operationId: getFrontierDimensional
+      responses:
+        "200":
+          description: DimensionalSearchResponse JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/functorial:
+    get:
+      tags: [frontier]
+      summary: Domain-Stripped Functorial & Dynamical Operator Transfer Search
+      operationId: getFrontierFunctorial
+      responses:
+        "200":
+          description: FunctorialTransferResponse JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/sleeping-beauties:
+    get:
+      tags: [frontier]
+      summary: Sleeping Beauty & Bottleneck-Unlocked Historical Search (Ke et al. Beauty Coefficient B)
+      operationId: getFrontierSleepingBeauties
+      responses:
+        "200":
+          description: SleepingBeautyCandidate list JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/negative-atlas:
+    get:
+      tags: [frontier]
+      summary: Global Negative-Space & Verified Dead-End Exclusion Atlas
+      operationId: getFrontierNegativeAtlas
+      responses:
+        "200":
+          description: NegativeAtlasResponse JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/forensics:
+    post:
+      tags: [frontier]
+      summary: Pre-Retraction Statistical & Physical Forensics (GRIM + Statcheck + Landauer/Carnot)
+      operationId: postFrontierForensics
+      responses:
+        "200":
+          description: ForensicAuditReport JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/double-crux:
+    get:
+      tags: [frontier]
+      summary: Double-Crux Controversy Decomposition Engine (Shannon Mutual Information axis split)
+      operationId: getFrontierDoubleCrux
+      responses:
+        "200":
+          description: DoubleCruxReport JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/confidential:
+    get:
+      tags: [frontier]
+      summary: Privacy-Preserving Confidential Evidence Vault (k>=3 Anonymity + epsilon-DP Laplace + Merkle Root)
+      operationId: getFrontierConfidential
+      responses:
+        "200":
+          description: ConfidentialAggregateReport list JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/voi:
+    get:
+      tags: [frontier]
+      summary: Active Value-of-Information (VoI) Experimental & Formal Verification Planner
+      operationId: getFrontierVoi
+      responses:
+        "200":
+          description: VoiDisambiguationPlan JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/kernel-verify:
+    post:
+      tags: [frontier]
+      summary: Live OpenIE Formal Kernel Verification Bridge (Lean 4 + Nanoda + LUT + CHGNet + Physical Forensics)
+      operationId: postFrontierKernelVerify
+      responses:
+        "200":
+          description: KernelVerificationResponse JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/planetary:
+    get:
+      tags: [frontier]
+      summary: Federated Planetary Search (Tier 0 HyperDB + Tier 1 OpenAlex 260M + 12-Language QID Pivot)
+      operationId: getFrontierPlanetary
+      responses:
+        "200":
+          description: PlanetarySearchResponse JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/truth-lock:
+    post:
+      tags: [frontier]
+      summary: Epistemic Dependency Manager (truth.lock auditor & automated advisory patch PR generator)
+      operationId: postFrontierTruthLock
+      responses:
+        "200":
+          description: TruthLockAuditReport JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/watchdogs:
+    get:
+      tags: [frontier]
+      summary: Standing Epistemic Watchdogs (continuous semiring & defeater drift alerts)
+      operationId: getFrontierWatchdogs
+      responses:
+        "200":
+          description: WatchdogEvaluation list JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/zoom:
+    get:
+      tags: [frontier]
+      summary: Continuous Multi-Resolution Epistemic Zoom (z=1..20) & Cross-Discipline Notation Morphism
+      operationId: getFrontierZoom
+      responses:
+        "200":
+          description: EpistemicZoomProjection JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/emit:
+    post:
+      tags: [frontier]
+      summary: Ambient Tool-Layer CSP-1 Nanopublication Emitter
+      operationId: postFrontierEmit
+      responses:
+        "200":
+          description: AmbientNanopub JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/emit/csp1:
+    post:
+      tags: [frontier]
+      summary: Bidirectional Signed CSP-1 + Ed25519 Ambient Tool Run Ingestor (Pattern-Scientist, OpenWafer, Codex)
+      operationId: postFrontierEmitCsp1
+      responses:
+        "200":
+          description: AmbientCsp1Receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/frontier/lakehouse:
+    get:
+      tags: [frontier]
+      summary: Tier 1 Columnar SLKH Range-Read Lakehouse Search (4,096-bit Bloom + Zone-Maps + Tier 2 Promotion)
+      operationId: getFrontierLakehouse
+      responses:
+        "200":
+          description: LakehouseQueryResponse JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /lakehouse/shard_0000.slkh:
+    get:
+      tags: [frontier]
+      summary: RFC 9110 HTTP 206 Partial Content Range-Seekable SLKH Columnar Shard
+      operationId: getLakehouseShardRange
+      responses:
+        "200":
+          description: Full SLKH binary shard
+        "206":
+          description: Partial SLKH byte range (Footer or RowGroup)
+  /lakehouse/manifest.json:
+    get:
+      tags: [frontier]
+      summary: Multi-shard temporal-partitioned SLKH Lakehouse manifest (16,384-bit Bloom + Zone-Maps)
+      operationId: getLakehouseManifest
+      responses:
+        "200":
+          description: LakehousePartitionManifest JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/ecosystem/wai:
+    get:
+      tags: [frontier]
+      summary: Export any Scholar claim/work as a signed WAI1 (application/vnd.wai) binary envelope with 3 Zero-Human Gates
+      operationId: getEcosystemWai
+      responses:
+        "200":
+          description: WAI1 envelope JSON (or application/vnd.wai binary when format=wai)
+    post:
+      tags: [frontier]
+      summary: Ingest signed OpenIE unsiloed artifacts (RFC 8785 JCS + BLAKE3 + Ed25519 + 3 Zero-Human Gates + JCR-1 receipt)
+      operationId: postEcosystemWai
+      responses:
+        "200":
+          description: Wai1IngestReport JSON
+  /api/ecosystem/lakehouse-manifest:
+    get:
+      tags: [frontier]
+      summary: Inspect or compact temporal-partitioned SLKH shards (shard_0000..shard_0003.slkh)
+      operationId: getEcosystemLakehouseManifest
+      responses:
+        "200":
+          description: LakehousePartitionManifest JSON
+  /api/ecosystem/avalanche:
+    get:
+      tags: [frontier]
+      summary: Avalanche Ratchet downward compilation (MathGround Lean 4 + Pattern-Scientist PCSB_V1 + SleepCrystallizer Rungs 1-4 -> 6-9)
+      operationId: getEcosystemAvalanche
+      responses:
+        "200":
+          description: AvalancheRatchetReport JSON
+  /api/ecosystem/hardware-lock:
+    get:
+      tags: [frontier]
+      summary: Hardware, CAD & Firmware truth.lock Auditor (OpenWafer SKY130/GF180/SG13G2 + OpenIE-CAD + TEI-Fabric INA228 + Humanoid)
+      operationId: getEcosystemHardwareLock
+      responses:
+        "200":
+          description: HardwareTruthLockResponse JSON
+  /api/ecosystem/living-book:
+    get:
+      tags: [frontier]
+      summary: PublishOS Living Self-Healing Books (W3C TextQuoteSelector + Green-Tannen support/dissent/retraction annotations)
+      operationId: getEcosystemLivingBook
+      responses:
+        "200":
+          description: LivingBookResponse JSON
+  /api/ecosystem/accessibility-zoom:
+    get:
+      tags: [frontier]
+      summary: AuraSense Cognitive Accessibility Zoom (WCAG 2.2 AA Easy-Read + aac:* symbol anchors + Kokoro SSML)
+      operationId: getEcosystemAccessibilityZoom
+      responses:
+        "200":
+          description: CognitiveAccessibilityProjection JSON
+  /api/ecosystem/agent-context:
+    get:
+      tags: [frontier]
+      summary: Sub-10ms Shared L0 Agent Competence + Negative-Space Dead-End Context Pack (Wateringhole + Ask-Coding + PlayDimension A2A)
+      operationId: getEcosystemAgentContext
+      responses:
+        "200":
+          description: AgentL0ContextResponse JSON
+  /api/frontier/causal-do:
+    get:
+      tags: [frontier]
+      summary: Judea Pearl 3-Rung Causal Ladder, do(X) Intervention & Backdoor Confounder Audit
+      operationId: getFrontierCausalDo
+      responses:
+        "200":
+          description: CausalAtlasResponse JSON
+  /api/frontier/protocol-dag:
+    get:
+      tags: [frontier]
+      summary: Executable Joule-Budgeted Bench/Silicon Protocol DAG Compiler (Mermaid + Schema.org/HowTo JSON-LD)
+      operationId: getFrontierProtocolDag
+      responses:
+        "200":
+          description: ProtocolDagResponse JSON
+  /api/frontier/paradigm-velocity:
+    get:
+      tags: [frontier]
+      summary: Arbesman Epistemic Half-Life & Kuhn Pre-Paradigm Anomaly Velocity Detector
+      operationId: getFrontierParadigmVelocity
+      responses:
+        "200":
+          description: ParadigmVelocityResponse JSON
+  /api/frontier/obviousness:
+    get:
+      tags: [frontier]
+      summary: 35 U.S.C. §102/§103 (KSR) Submodular Defensive Prior-Art Claim-Chart & Negative-Space Teaching-Away Engine
+      operationId: getFrontierObviousness
+      responses:
+        "200":
+          description: CorpusObviousnessResponse JSON
+  /api/frontier/cross-lingual:
+    get:
+      tags: [frontier]
+      summary: 9-Language Cross-Lingual Epistemic Invariant & Translation-Drift Auditor
+      operationId: getFrontierCrossLingual
+      responses:
+        "200":
+          description: CorpusCrossLingualResponse JSON
+  /api/frontier/calibration:
+    get:
+      tags: [frontier]
+      summary: Strictly Proper Scoring-Rule (Brier + Murphy + Shannon Log Score) Falsifier Calibration Ledger
+      operationId: getFrontierCalibration
+      responses:
+        "200":
+          description: CorpusCalibrationResponse JSON
+  /api/search:
+    get:
+      tags: [search]
+      summary: Instant sub-15ms hybrid BM25 + Dense RRF search over grounded ideas and scholarly works
+      operationId: getInstantSearch
+      responses:
+        "200":
+          description: Instant Search JSON
+  /api/suggest:
+    get:
+      tags: [search]
+      summary: W3C/A9 OpenSearch Suggestions 1.1 JSON typeahead endpoint
+      operationId: getOpenSearchSuggestions
+      responses:
+        "200":
+          description: OpenSearch Suggestions 1.1 JSON array
+  /opensearch.xml:
+    get:
+      tags: [meta]
+      summary: OpenSearch Description 1.1 XML for native browser address-bar search integration
+      operationId: getOpenSearchDescription
+      responses:
+        "200":
+          description: OpenSearchDescription XML
+  /api/frontier/autonomous-lab:
+    get:
+      tags: [frontier]
+      summary: Closed-Loop Autonomous Lab Dispatcher (VoI + ProtocolDAG -> OpenIE-CAD / OpenWafer / Pattern-Scientist -> Signed CSP-1 + Brier Calibration)
+      operationId: getFrontierAutonomousLab
+      responses:
+        "200":
+          description: ClosedLoopLabReport JSON
+  /api/galaxy/xr-scene:
+    get:
+      tags: [galaxy]
+      summary: Spatial 3D WebXR room-scale Galaxy scene (immersive-vr + Passthrough immersive-ar)
+      operationId: getGalaxyXrScene
+      responses:
+        "200":
+          description: Spatial 3D WebXR Scene JSON
+  /embed/scholar-evidence.js:
+    get:
+      tags: [embed]
+      summary: Zero-dependency <scholar-evidence> Shadow-DOM Web Component SDK for live proof bars across family sites
+      operationId: getScholarEvidenceWebComponent
+      responses:
+        "200":
+          description: ES Module JavaScript bundle
+  /.well-known/agent-card.json:
+    get:
+      tags: [meta]
+      summary: Google A2A 1.0 Agent Card (parity with /.well-known/agent.json and PlayDimension)
+      operationId: getWellKnownAgentCard
+      responses:
+        "200":
+          description: A2A Agent Card JSON
+  /.well-known/mcp.json:
+    get:
+      tags: [meta]
+      summary: Model Context Protocol Streamable HTTP Auto-Discovery Manifest
+      operationId: getWellKnownMcp
+      responses:
+        "200":
+          description: MCP Discovery JSON
+  /ecosystem:
+    get:
+      tags: [pages]
+      summary: Shareable server-rendered Grand Cross-Ecosystem Flywheel HTML page
+      operationId: getEcosystemPage
+      responses:
+        "200":
+          description: HTML Ecosystem Permalink
+          content:
+            text/html:
+              schema: { type: string }
+  /api/frontier/operator-capsule:
+    get:
+      tags: [frontier]
+      summary: Content-Addressed Executable WebAssembly 1.0 Operator Capsule Compiler
+      operationId: getFrontierOperatorCapsule
+      responses:
+        "200":
+          description: ExecutableOperatorCapsule JSON (or application/wasm when format=wasm)
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/federation/atproto:
+    get:
+      tags: [federation]
+      summary: Sovereign ATProto (science.commons.*) Lexicon & Signed Record Feed
+      operationId: getFederationAtproto
+      responses:
+        "200":
+          description: ATProto science.commons.* feed JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /frontier:
+    get:
+      tags: [frontier]
+      summary: Shareable server-rendered Planetary Epistemic Frontier dossier HTML page
+      operationId: getFrontierPage
+      responses:
+        "200":
+          description: HTML Frontier Permalink
+          content:
+            text/html:
+              schema: { type: string }
+  /truth-lock:
+    get:
+      tags: [frontier]
+      summary: Shareable server-rendered Epistemic Dependency Lockfile (truth.lock) audit HTML page
+      operationId: getTruthLockPage
+      responses:
+        "200":
+          description: HTML truth.lock Audit Permalink
+          content:
+            text/html:
+              schema: { type: string }
+  /api/reference/resolve:
+    get:
+      tags: [library-science]
+      summary: 3-Tier Universal 14-Namespace Scientific Identifier Resolver (DOI, PMID, PMCID, arXiv, ORCID, ROR, ISSN, ISBN, NCT, InChIKey, UniProt, PDB, Patent, RFC/PURL)
+      operationId: getReferenceResolve
+      responses:
+        "200":
+          description: UniversalResolutionReport JSON
+  /api/reference/citator:
+    get:
+      tags: [library-science]
+      summary: Epistemic Citation Standing Citator (Standing Signal, CiTO Polarity, CD5 Disruption Index & FWCI)
+      operationId: getReferenceCitator
+      responses:
+        "200":
+          description: ScientificCitatorReport JSON
+  /api/reference/scientometrics:
+    get:
+      tags: [library-science]
+      summary: Manipulation-Resistant Open Scientometrics (h-index, g-index, i10, FWCI, OA share)
+      operationId: getReferenceScientometrics
+      responses:
+        "200":
+          description: ScientometricEntityProfile JSON
+  /api/reference/handbook:
+    get:
+      tags: [library-science]
+      summary: Sovereign Quantitative Reference Handbook (CODATA 2022, Semiconductor/PDKs, Electrochemistry, Microfluidics, Compute Floors; JSON, CSV, Dataset JSON-LD)
+      operationId: getReferenceHandbook
+      responses:
+        "200":
+          description: HandbookQueryReport JSON, CSV, or Schema.org/Dataset JSON-LD
+  /api/reference/systematic-review:
+    get:
+      tags: [library-science]
+      summary: Living PRISMA 2020 + DerSimonian-Laird Random-Effects Meta-Analysis & Cochrane GRADE Engine
+      operationId: getReferenceSystematicReview
+      responses:
+        "200":
+          description: CorpusSystematicReviewResponse JSON with inline SVG Forest Plot
+  /api/cite/export:
+    get:
+      tags: [library-science]
+      summary: Institutional Multi-Format Bibliographic Export (BibTeX, BibLaTeX, RIS, CSL-JSON, MARC21 XML, BIBFRAME 2.0, APA, IEEE, Vancouver, COinS)
+      operationId: getCiteExport
+      responses:
+        "200":
+          description: Formatted citation payload
+  /openurl:
+    get:
+      tags: [library-science]
+      summary: ANSI/NISO Z39.88-2004 OpenURL 1.0 Institutional Link Resolver
+      operationId: getOpenUrlResolver
+      responses:
+        "200":
+          description: OpenURL HTML sheet or JSON resolution
+  /kbart.tsv:
+    get:
+      tags: [library-science]
+      summary: NISO RP-9 KBART Phase II Institutional Holdings Feed (TSV)
+      operationId: getKbartHoldings
+      responses:
+        "200":
+          description: Tab-separated KBART Phase II holdings file
+  /api/counter/r5:
+    get:
+      tags: [library-science]
+      summary: Zero-PII Project COUNTER Release 5.1 SUSHI Institutional Usage & Joule Report
+      operationId: getCounterR5Report
+      responses:
+        "200":
+          description: COUNTER Release 5.1 JSON report
+  /reference-library:
+    get:
+      tags: [pages]
+      summary: Server-rendered Planetary Reference Library ('Alexandria-23') HTML portal
+      operationId: getReferenceLibraryPage
+      responses:
+        "200":
+          description: HTML Reference Library Portal
+  /api/reference/grants:
+    get:
+      tags: [library-science]
+      summary: Global Grant-to-Discovery & Epistemic Public-ROI Intelligence
+      operationId: getReferenceGrants
+      responses:
+        "200":
+          description: GrantRoiReport JSON
+  /api/reference/policy-standards:
+    get:
+      tags: [library-science]
+      summary: Science-to-Policy, Binding Standards & Regulatory Concordance
+      operationId: getReferencePolicyStandards
+      responses:
+        "200":
+          description: CorpusPolicyStandardsResponse JSON
+  /api/reference/concordance:
+    get:
+      tags: [library-science]
+      summary: 4-Layer Translational Molecule-Target-Trial-Literature Concordance
+      operationId: getReferenceConcordance
+      responses:
+        "200":
+          description: TranslationalConcordanceReport JSON
+  /api/reference/rankings:
+    get:
+      tags: [library-science]
+      summary: Manipulation-Proof Leiden/DORA Open Venue & Institution Epistemic Integrity Rankings
+      operationId: getReferenceRankings
+      responses:
+        "200":
+          description: OpenRankingsAtlasReport JSON
+  /api/reference/syllabus:
+    get:
+      tags: [library-science]
+      summary: Living Annotated 6-Week Course Syllabi & IIIF 3.0 Reading Packs (JSON, Markdown, BibTeX, RIS, IIIF Collection)
+      operationId: getReferenceSyllabus
+      responses:
+        "200":
+          description: LivingSyllabusReport JSON or formatted export
+  /api/reference/capabilities:
+    get:
+      tags: [library-science]
+      summary: Sovereign First-Principles Capability & Innovation Blueprints
+      operationId: getReferenceCapabilities
+      responses:
+        "200":
+          description: SovereignCapabilitiesReport JSON
+  /api/reference/reader:
+    get:
+      tags: [library-science]
+      summary: Sovereign Epistemic URL-to-Markdown Reader with 14-Namespace ID, 7-Base SI, Statcheck & Citation Standing Grounding
+      operationId: getReferenceReader
+      responses:
+        "200":
+          description: LiveEpistemicReaderResponse JSON
+  /api/reference/contribution-matrix:
+    get:
+      tags: [library-science]
+      summary: Structured Scientific Contribution Comparison Matrix (Method x Pearl Rung x Normalized SI Metrics x Forensic Standing)
+      operationId: getReferenceContributionMatrix
+      responses:
+        "200":
+          description: CorpusContributionMatrixResponse JSON
+  /api/reference/orbital-telemetry:
+    get:
+      tags: [library-science]
+      summary: Sea-to-Space Orbital CCSDS OMM J2 Propagation, Conjunction Screening & Lithospheric Telemetry
+      operationId: getReferenceOrbitalTelemetry
+      responses:
+        "200":
+          description: SeaToSpaceTelemetryReport JSON
+  /api/reference/deep-wiki:
+    get:
+      tags: [library-science]
+      summary: Autonomous 4-Hop Living Knowledge Monograph Compiler with Birge/Dempster-Shafer Fusion & Signed CSP-1 Receipt
+      operationId: getReferenceDeepWiki
+      responses:
+        "200":
+          description: AutonomousDeepWikiReport JSON, Markdown, or Schema.org JSON-LD
+  /api/reference/witness-fusion:
+    get:
+      tags: [library-science]
+      summary: Multi-Witness Quantitative Covariance, CODATA Birge Ratio, LOO Mahalanobis Outlier Isolation & Dempster-Shafer Calculus
+      operationId: getReferenceWitnessFusion
+      responses:
+        "200":
+          description: CorpusWitnessFusionResponse JSON
+  /api/reference/code-wiki:
+    get:
+      tags: [library-science]
+      summary: Sovereign Software Manifest & Package Architecture Codex (CycloneDX 1.6 SBOM, SPDX Posture, Mermaid DAG & 9-Rung Target)
+      operationId: getReferenceCodeWiki
+      responses:
+        "200":
+          description: LiveCodeArchitectureResponse JSON or CycloneDX 1.6 SBOM
+  /api/reference/spatiotemporal-twin:
+    get:
+      tags: [library-science]
+      summary: 5-Domain Spatiotemporal Digital Twin (RFC 7946 GeoJSON, Rayleigh Diffraction GSD & Shannon-Hartley Link Budgets)
+      operationId: getReferenceSpatiotemporalTwin
+      responses:
+        "200":
+          description: SpatiotemporalDigitalTwinReport JSON or RFC 7946 GeoJSON FeatureCollection
+  /api/reference/context-chunks:
+    get:
+      tags: [library-science]
+      summary: Context-Anchored Structural Document Chunker with Global Acronym & Symbol Antecedent Propagation
+      operationId: getReferenceContextChunks
+      responses:
+        "200":
+          description: ContextChunkingReport JSON
+  /api/reference/materials-atlas:
+    get:
+      tags: [library-science]
+      summary: Sovereign Inorganic Materials, Crystallography, Goldschmidt Perovskite Tolerance & Cu-Kalpha Bragg XRD Atlas
+      operationId: getReferenceMaterialsAtlas
+      responses:
+        "200":
+          description: MaterialsAtlasResponse JSON
+  /api/reference/survival-reliability:
+    get:
+      tags: [library-science]
+      summary: Kaplan-Meier Censored Survival, Greenwood 95% CI, Mantel-Cox Log-Rank & Arrhenius-Weibull MTBF/FIT Engine
+      operationId: getReferenceSurvivalReliability
+      responses:
+        "200":
+          description: SurvivalReliabilityReport JSON with inline SVG step curve
+  /api/reference/formal-obligations:
+    get:
+      tags: [library-science]
+      summary: Sovereign DPLL Propositional Invariant Prover & SMT-LIB 2.6 / Lean 4 Theorem Synthesizer
+      operationId: getReferenceFormalObligations
+      responses:
+        "200":
+          description: FormalVerificationCertificate JSON, SMT-LIB 2.6, or Lean 4 source
+  /api/reference/archival-bundle:
+    get:
+      tags: [library-science]
+      summary: W3C RO-Crate 1.1 + IETF RFC 8493 BagIt + DataCite 4.5 Archival Preservation Bundle Exporter
+      operationId: getReferenceArchivalBundle
+      responses:
+        "200":
+          description: ArchivalPreservationBundle JSON, RO-Crate JSON-LD, or DataCite JSON
+  /api/reference/design-tradespace:
+    get:
+      tags: [library-science]
+      summary: Multi-Objective TOPSIS & Pareto Engineering Trade-Space Synthesizer
+      operationId: getReferenceDesignTradespace
+      responses:
+        "200":
+          description: DesignTradespaceReport JSON
+  /api/reference/bio-sequence:
+    get:
+      tags: [library-science]
+      summary: Sovereign DNA/RNA/Protein Sequence Biophysics, SantaLucia Duplex Tm, 64-Codon Translation, pI & Needleman-Wunsch Alignment
+      operationId: getReferenceBioSequence
+      responses:
+        "200":
+          description: CorpusBioSequenceResponse JSON
+  /api/reference/lut-synthesis:
+    get:
+      tags: [library-science]
+      summary: Exact Quine-McCluskey Boolean Minimizer, 64-Bit LUT6 INIT Mask & IEEE 1364 Verilog-2005 Silicon Synthesizer
+      operationId: getReferenceLutSynthesis
+      responses:
+        "200":
+          description: LutSynthesisReport JSON or Verilog-2005 RTL
+  /api/reference/control-stability:
+    get:
+      tags: [library-science]
+      summary: Continuous-Time LTI Routh-Hurwitz Right-Half-Plane Pole Counter, Bode Gain/Phase Margins & Control Barrier Function Auditor
+      operationId: getReferenceControlStability
+      responses:
+        "200":
+          description: ControlStabilityReport JSON with inline SVG Bode plot
+  /api/reference/dynamical-sim:
+    get:
+      tags: [library-science]
+      summary: 4th-Order Runge-Kutta (RK4) Compartmental PK/PD, SEIR Epidemic & Coupled Silicon RC Thermal ODE Simulator
+      operationId: getReferenceDynamicalSim
+      responses:
+        "200":
+          description: DynamicalSimReport JSON with inline SVG trajectory
+  /api/reference/merkle-transparency:
+    get:
+      tags: [library-science]
+      summary: IETF RFC 9162 Domain-Separated Binary Merkle Transparency Log & Inclusion Proof Verifier
+      operationId: getReferenceMerkleTransparency
+      responses:
+        "200":
+          description: Rfc9162InclusionProof JSON
+  /api/reference/spice-circuit:
+    get:
+      tags: [library-science]
+      summary: Sovereign Modified Nodal Analysis (MNA) SPICE DC + Shockley Diode + Complex AC Phasor Circuit Solver
+      operationId: getReferenceSpiceCircuit
+      responses:
+        "200":
+          description: SpiceCircuitReport JSON or SPICE3 .cir netlist
+  /api/reference/pde-thermal:
+    get:
+      tags: [library-science]
+      summary: 2D Finite-Volume Elliptic Poisson / Electro-Thermal Silicon Die PDE Solver (Chebyshev SOR)
+      operationId: getReferencePdeThermal
+      responses:
+        "200":
+          description: ThermalPdeReport JSON with inline SVG isothermal heatmap
+  /api/reference/network-flow:
+    get:
+      tags: [library-science]
+      summary: Exact Successive Shortest-Path Min-Cost Network Flow & Primal/Dual Simplex Linear Program Optimizer
+      operationId: getReferenceNetworkFlow
+      responses:
+        "200":
+          description: NetworkFlowAndLpReport JSON
+  /api/reference/cose-attest:
+    get:
+      tags: [library-science]
+      summary: IETF RFC 8949 Deterministic CBOR + RFC 9052 COSE_Sign1 (Tag 18) + RFC 9334 RATS Hardware-Attestation Envelope
+      operationId: getReferenceCoseAttest
+      responses:
+        "200":
+          description: CoseEatAttestationReport JSON or raw CBOR hex
+  /api/reference/ecc-coding:
+    get:
+      tags: [library-science]
+      summary: Sovereign (72,64) SEC-DED Extended Hamming SRAM ECC & GF(2^8) Cauchy MDS Erasure Codec
+      operationId: getReferenceEccCoding
+      responses:
+        "200":
+          description: EccErasureReport JSON
+  /api/reference/structural-fem:
+    get:
+      tags: [library-science]
+      summary: Direct-Stiffness 2D Truss Finite-Element Structural Mechanics, Clapeyron Strain Energy & Euler Buckling Solver
+      operationId: getReferenceStructuralFem
+      responses:
+        "200":
+          description: StructuralTrussReport JSON with inline SVG deformed mesh
+  /api/reference/spectral-dsp:
+    get:
+      tags: [library-science]
+      summary: Cooley-Tukey Radix-2 FFT, Parseval Identity, Hann Welch PSD, SINAD, ENOB & THD Spectral Analyzer
+      operationId: getReferenceSpectralDsp
+      responses:
+        "200":
+          description: SpectralDspReport JSON with inline SVG power spectrum
+  /api/reference/thermo-chem:
+    get:
+      tags: [library-science]
+      summary: Nullspace Integer Chemical Stoichiometry Balancer & Van 't Hoff / Gibbs Equilibrium Solver
+      operationId: getReferenceThermoChem
+      responses:
+        "200":
+          description: StoichThermodynamicsReport JSON
+  /api/reference/kalman:
+    get:
+      tags: [library-science]
+      summary: Joseph-Stabilized Discrete-Time Linear-Gaussian Kalman State Estimator & NIS Gate
+      operationId: getReferenceKalman
+      responses:
+        "200":
+          description: KalmanEstimatorReport JSON with inline SVG envelope
+  /api/reference/did-vc:
+    get:
+      tags: [library-science]
+      summary: W3C DID Core 1.0 + Verifiable Credential 2.0 + Pre-Committed Key-Rotation Chain Verifier
+      operationId: getReferenceDidVc
+      responses:
+        "200":
+          description: DidVcRotationReport JSON
+  /api/reference/intent-code-hardware:
+    get:
+      tags: [library-science]
+      summary: Sovereign Intent <-> Code <-> Hardware Universal Ontology, 6-Axis Construct Knowledge Graph & De Bruijn Alpha-Equivalence Hasher
+      operationId: getReferenceIntentCodeHardware
+      responses:
+        "200":
+          description: IntentCodeHardwareReport JSON
+  /api/reference/world-languages:
+    get:
+      tags: [library-science]
+      summary: World Programming Languages & 6-Axis Grammar Coverage Registry across Latin, Japanese, Tamil, Arabic & Chinese Scripts
+      operationId: getReferenceWorldLanguages
+      responses:
+        "200":
+          description: WorldLanguageAtlasReport JSON
+  /api/reference/pl-curriculum:
+    get:
+      tags: [library-science]
+      summary: Global 8-Region Academic Programming-Language Development & Theory of Computation Open Curriculum Spine
+      operationId: getReferencePlCurriculum
+      responses:
+        "200":
+          description: GlobalPlCurriculumReport JSON
+  /api/reference/type-theory:
+    get:
+      tags: [library-science]
+      summary: Executable Damas-Milner Algorithm W Polymorphic Type Inference & De Bruijn Beta-Normalizer
+      operationId: getReferenceTypeTheory
+      responses:
+        "200":
+          description: TypeTheoryReport JSON
+  /api/reference/fluidics-optics:
+    get:
+      tags: [library-science]
+      summary: Hagen-Poiseuille Microfluidic Hydraulic Solver & Symplectic ABCD Gaussian-Beam / Thin-Film Fresnel Optics
+      operationId: getReferenceFluidicsOptics
+      responses:
+        "200":
+          description: FluidicsOpticsReport JSON
+  /api/reference/robotics-quantum:
+    get:
+      tags: [library-science]
+      summary: Denavit-Hartenberg SE(3) Robot Inverse Kinematics & Exact n-Qubit State-Vector Quantum Entanglement Simulator
+      operationId: getReferenceRoboticsQuantum
+      responses:
+        "200":
+          description: RoboticsQuantumReport JSON
+  /api/reference/code-graph:
+    get:
+      tags: [library-science]
+      summary: Explicit Code-as-Database-Graph Reifier & Canonical 6-Band Fixed-Coordinate SVG Schematic
+      operationId: getReferenceCodeGraph
+      responses:
+        "200":
+          description: CodeGraphVisualReport JSON
+  /api/reference/micro-delta:
+    get:
+      tags: [library-science]
+      summary: Fixed-Structure Sub-24-Byte Addressed Code-Graph Micro-Delta Engine
+      operationId: getReferenceMicroDelta
+      responses:
+        "200":
+          description: GraphMicroDeltaReport JSON
+  /api/reference/semantic-merge:
+    get:
+      tags: [library-science]
+      summary: Categorical 3-Way Code-Graph Pushout Merger & Silent-Semantic-Conflict Detector
+      operationId: getReferenceSemanticMerge
+      responses:
+        "200":
+          description: GraphPushoutMergeReport JSON
+  /api/reference/epistemic-forge:
+    get:
+      tags: [library-science]
+      summary: Post-Git MVCC OpLog, 3-Gate ProofBundle Admission & Negative-Space Dead-End Harvester
+      operationId: getReferenceEpistemicForge
+      responses:
+        "200":
+          description: ProofBundleReport JSON
+  /api/reference/form-store:
+    get:
+      tags: [library-science]
+      summary: Rolling-Hash Prolly-Merkle Cross-Language Canonical FormStore
+      operationId: getReferenceFormStore
+      responses:
+        "200":
+          description: ProllyFormStoreReport JSON
+  /api/reference/lang-constellation:
+    get:
+      tags: [library-science]
+      summary: 72-Language Grammar-Measured Constellation, Phyllotaxis & Structural Entropy/Redundancy Atlas
+      operationId: getReferenceLangConstellation
+      responses:
+        "200":
+          description: LanguageConstellationReport JSON
+  /api/reference/construct-translate:
+    get:
+      tags: [library-science]
+      summary: Bidirectional Universal-Construct Emission LUT & Subsumption Bridge
+      operationId: getReferenceConstructTranslate
+      responses:
+        "200":
+          description: ConstructTranslateReport JSON
+  /api/reference/code-facts:
+    get:
+      tags: [library-science]
+      summary: Relational Code-Fact Moniker Indexer & Replay-Admitted Typed-Hole Immersion Engine
+      operationId: getReferenceCodeFacts
+      responses:
+        "200":
+          description: CodeFactHoleReport JSON
+  /api/reference/immersion-adapters:
+    get:
+      tags: [library-science]
+      summary: Universal Immersion Adapter Generator & Immersion-vs-Competence Gap Auditor
+      operationId: getReferenceImmersionAdapters
+      responses:
+        "200":
+          description: UniversalImmersionAdapterBundle JSON
+  /api/reference/fabric-dialects:
+    get:
+      tags: [library-science]
+      summary: 6 Post-von-Neumann Hardware-Fabric-Native Languages & Dialect Lowering Synthesizer
+      operationId: getReferenceFabricDialects
+      responses:
+        "200":
+          description: FabricDialectSynthesisReport JSON
+  /api/reference/interface-guard:
+    get:
+      tags: [library-science]
+      summary: Interface-Assumption, SI Unit & Range-Envelope Guard + Proposition E2 Economics
+      operationId: getReferenceInterfaceGuard
+      responses:
+        "200":
+          description: InterfaceGuardReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom InterfaceGuardInput JSON
+      operationId: postReferenceInterfaceGuard
+      responses:
+        "200":
+          description: InterfaceGuardReport JSON
+  /api/reference/impedance-tax:
+    get:
+      tags: [library-science]
+      summary: Machine Serialization Impedance Tax & 12-Class Format Hazard Auditor
+      operationId: getReferenceImpedanceTax
+      responses:
+        "200":
+          description: ImpedanceTaxReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom ImpedanceTaxInput JSON
+      operationId: postReferenceImpedanceTax
+      responses:
+        "200":
+          description: ImpedanceTaxReport JSON
+  /api/reference/workspace-graph:
+    get:
+      tags: [library-science]
+      summary: Direct ACID Graph-Transaction & Multi-Language Virtual File Workspace Projector
+      operationId: getReferenceWorkspaceGraph
+      responses:
+        "200":
+          description: WorkspaceGraphReport JSON
+    post:
+      tags: [library-science]
+      summary: Execute Custom WorkspaceGraphInput ACID Transactions
+      operationId: postReferenceWorkspaceGraph
+      responses:
+        "200":
+          description: WorkspaceGraphReport JSON
+  /api/reference/grammar-coverage:
+    get:
+      tags: [library-science]
+      summary: 113-Construct Universal Grammar Coverage Verifier
+      operationId: getReferenceGrammarCoverage
+      responses:
+        "200":
+          description: GrammarCoverageReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom Tree-Sitter Named Node List Against 113 Universal Constructs
+      operationId: postReferenceGrammarCoverage
+      responses:
+        "200":
+          description: GrammarCoverageReport JSON
+  /api/reference/form-jepa:
+    get:
+      tags: [library-science]
+      summary: Form-JEPA 16-D Structural Latent Proposer & Deterministic Gate-Only Checker
+      operationId: getReferenceFormJepa
+      responses:
+        "200":
+          description: FormJepaReport JSON
+    post:
+      tags: [library-science]
+      summary: Propose & Gate Candidate Canonical Forms for Custom FormJepaInput
+      operationId: postReferenceFormJepa
+      responses:
+        "200":
+          description: FormJepaReport JSON
+  /api/reference/roundtrip-oracle:
+    get:
+      tags: [library-science]
+      summary: Dual-Backend Construct Round-Trip, Q32.32 Integer CORDIC Replay Gate & Stale-Evidence Freeze
+      operationId: getReferenceRoundtripOracle
+      responses:
+        "200":
+          description: RoundtripOracleReport JSON
+    post:
+      tags: [library-science]
+      summary: Execute Custom RoundtripOracleInput
+      operationId: postReferenceRoundtripOracle
+      responses:
+        "200":
+          description: RoundtripOracleReport JSON
+  /api/reference/brittleness-trace:
+    get:
+      tags: [library-science]
+      summary: Cross-Language Same-Backend Lowering Brittleness & DLTI Scoped Silicon Joule Ledger
+      operationId: getReferenceBrittlenessTrace
+      responses:
+        "200":
+          description: BackendBrittlenessReport JSON
+    post:
+      tags: [library-science]
+      summary: Trace Custom BackendBrittlenessInput
+      operationId: postReferenceBrittlenessTrace
+      responses:
+        "200":
+          description: BackendBrittlenessReport JSON
+  /api/reference/signal-verdict:
+    get:
+      tags: [library-science]
+      summary: Artifact-First Compute-Substrate Signal-vs-Noise Auditor & Single-Manifest Count Reconciler
+      operationId: getReferenceSignalVerdict
+      responses:
+        "200":
+          description: SignalManifestReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom SignalManifestInput
+      operationId: postReferenceSignalVerdict
+      responses:
+        "200":
+          description: SignalManifestReport JSON
+  /api/reference/agency-law:
+    get:
+      tags: [library-science]
+      summary: Universal Law of Agency, 4-Clause Eligibility, Lemma 1 Actuator Boundary & Radon-Nikodym dX/dJ
+      operationId: getReferenceAgencyLaw
+      responses:
+        "200":
+          description: AgencyLawReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom AgencyLawInput
+      operationId: postReferenceAgencyLaw
+      responses:
+        "200":
+          description: AgencyLawReport JSON
+  /api/reference/commit-gates:
+    get:
+      tags: [library-science]
+      summary: Metered Commit Gates (Safe Q16.16 PH + Simon-Kadane) & Derived CALM + Core ECS Determinism
+      operationId: getReferenceCommitGates
+      responses:
+        "200":
+          description: CommitGateCalmReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom CommitGateCalmInput
+      operationId: postReferenceCommitGates
+      responses:
+        "200":
+          description: CommitGateCalmReport JSON
+  /api/reference/satiation-three-body:
+    get:
+      tags: [library-science]
+      summary: Task Satiation (C(z)=1 Stop), Cadence Forcing Function, Capital Loop & Three-Body Curator
+      operationId: getReferenceSatiationThreeBody
+      responses:
+        "200":
+          description: SatiationThreeBodyReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom SatiationThreeBodyInput
+      operationId: postReferenceSatiationThreeBody
+      responses:
+        "200":
+          description: SatiationThreeBodyReport JSON
+  /api/reference/ast-compiler:
+    get:
+      tags: [library-science]
+      summary: Multi-Function Recursive-Descent AST GetPut Compiler & Weisfeiler-Lehman 6-Band Spectrum
+      operationId: getReferenceAstCompiler
+      responses:
+        "200":
+          description: MultiFunctionAstReport JSON
+    post:
+      tags: [library-science]
+      summary: Compile and Round-Trip Custom MultiFunctionAstInput
+      operationId: postReferenceAstCompiler
+      responses:
+        "200":
+          description: MultiFunctionAstReport JSON
+  /api/reference/egraph-saturate:
+    get:
+      tags: [library-science]
+      summary: Hashconsed E-Graph Equality Saturation & Scoped DLTI Picojoule Cost Extractor
+      operationId: getReferenceEgraphSaturate
+      responses:
+        "200":
+          description: EGraphSaturateReport JSON
+    post:
+      tags: [library-science]
+      summary: Saturate Custom EGraphSaturateInput
+      operationId: postReferenceEgraphSaturate
+      responses:
+        "200":
+          description: EGraphSaturateReport JSON
+  /api/reference/forge-vault:
+    get:
+      tags: [library-science]
+      summary: Query Durable SQLite WAL ForgeVault State (Modules, OpLog, Algebraic Conflicts, DeadEnds)
+      operationId: getReferenceForgeVault
+      responses:
+        "200":
+          description: ForgeVaultStatusReport JSON
+    post:
+      tags: [library-science]
+      summary: Execute Durable ForgeVaultRequest (commit_module, fork_branch, merge_branches, harvest_dead_end)
+      operationId: postReferenceForgeVault
+      responses:
+        "200":
+          description: ForgeVaultStatusReport JSON
+  /api/reference/git-bridge:
+    get:
+      tags: [library-science]
+      summary: Inspect RFC-Compliant Git Smart-HTTP v1 Virtual Repository Pack Summary
+      operationId: getReferenceGitBridge
+      responses:
+        "200":
+          description: GitSmartHttpProjectionSummary JSON
+  /api/reference/mcp-gate-audit:
+    get:
+      tags: [library-science]
+      summary: Audit MCP/A2A ASRF Private-CIDR Egress Guard, Progressive Schema Savings & Satiation Budget
+      operationId: getReferenceMcpGateAudit
+      responses:
+        "200":
+          description: McpGateSecurityAuditReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom McpGateSecurityAuditInput
+      operationId: postReferenceMcpGateAudit
+      responses:
+        "200":
+          description: McpGateSecurityAuditReport JSON
+  /api/reference/dbsp-wiki:
+    get:
+      tags: [library-science]
+      summary: Compile DBSP Z-Set + ATMS Epistemic Wiki with Zero-Token Retraction Cascade
+      operationId: getReferenceDbspWiki
+      responses:
+        "200":
+          description: DbspWikiCompileReport JSON
+    post:
+      tags: [library-science]
+      summary: Compile Custom DbspWikiInput
+      operationId: postReferenceDbspWiki
+      responses:
+        "200":
+          description: DbspWikiCompileReport JSON
+  /api/reference/paper-to-forge:
+    get:
+      tags: [library-science]
+      summary: Autoformalize Paper Claim DAG into AuXSpec Dual Specification & ForgeVault Module
+      operationId: getReferencePaperToForge
+      responses:
+        "200":
+          description: PaperAutoformalizeReport JSON
+    post:
+      tags: [library-science]
+      summary: Autoformalize Custom PaperAutoformalizeInput
+      operationId: postReferencePaperToForge
+      responses:
+        "200":
+          description: PaperAutoformalizeReport JSON
+  /api/reference/relational-egglog:
+    get:
+      tags: [library-science]
+      summary: Run Relational Egglog (Datalog-Modulo-Equality) & RVSDG Loop Optimizer
+      operationId: getReferenceRelationalEgglog
+      responses:
+        "200":
+          description: RelationalEgglogReport JSON
+    post:
+      tags: [library-science]
+      summary: Optimize Custom RelationalEgglogInput
+      operationId: postReferenceRelationalEgglog
+      responses:
+        "200":
+          description: RelationalEgglogReport JSON
+  /api/reference/qfbv-prover:
+    get:
+      tags: [library-science]
+      summary: Run Self-Contained QF_BV Bit-Blasted SAT & QF_LIA Proof Kernel
+      operationId: getReferenceQfbvProver
+      responses:
+        "200":
+          description: QfBvProofReport JSON
+    post:
+      tags: [library-science]
+      summary: Prove or Refute Custom QfBvProofInput
+      operationId: postReferenceQfbvProver
+      responses:
+        "200":
+          description: QfBvProofReport JSON
+  /api/reference/rabitq-search:
+    get:
+      tags: [library-science]
+      summary: Benchmark 1-Bit RaBitQ Unbiased Vector Quantizer & POPCNT Reranker
+      operationId: getReferenceRabitqSearch
+      responses:
+        "200":
+          description: RaBitQBenchmarkReport JSON
+    post:
+      tags: [library-science]
+      summary: Search Custom RaBitQSearchInput
+      operationId: postReferenceRabitqSearch
+      responses:
+        "200":
+          description: RaBitQBenchmarkReport JSON
+  /api/reference/crystallize-flywheel:
+    get:
+      tags: [library-science]
+      summary: Lookup or Crystallize Live L5->L0 Competence Rule in SQLite WAL
+      operationId: getReferenceCrystallizeFlywheel
+      responses:
+        "200":
+          description: L0CrystallizerReport JSON
+    post:
+      tags: [library-science]
+      summary: Crystallize Verified Answer into L0 Competence Table
+      operationId: postReferenceCrystallizeFlywheel
+      responses:
+        "200":
+          description: L0CrystallizerReport JSON
+  /api/reference/ontology-spine:
+    get:
+      tags: [library-science]
+      summary: Evaluate Tripartite Taxonomy (FCA+MDL+Crawford-Sobel) <-> Ontology (7-Padartha/BFO Olog) <-> Knowledge Graph (Li-Pan 2D Structural Entropy)
+      operationId: getReferenceOntologySpine
+      responses:
+        "200":
+          description: OntologyTaxonomyKgReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom OntologyTaxonomyKgInput
+      operationId: postReferenceOntologySpine
+      responses:
+        "200":
+          description: OntologyTaxonomyKgReport JSON
+  /api/reference/categorical-ode:
+    get:
+      tags: [library-science]
+      summary: Compose Open Stock-and-Flow Decorated Cospans via Categorical Pushout & Integrate Coupled RK4 ODEs
+      operationId: getReferenceCategoricalOde
+      responses:
+        "200":
+          description: CospanStockFlowReport JSON
+    post:
+      tags: [library-science]
+      summary: Compose and Integrate Custom CospanStockFlowInput
+      operationId: postReferenceCategoricalOde
+      responses:
+        "200":
+          description: CospanStockFlowReport JSON
+  /api/reference/continuous-harvester:
+    get:
+      tags: [library-science]
+      summary: Run or Inspect Continuous GENERATION Epistemic Harvester & SQLite WAL History
+      operationId: getReferenceContinuousHarvester
+      responses:
+        "200":
+          description: ContinuousHarvesterReport JSON
+    post:
+      tags: [library-science]
+      summary: Trigger Bounded Continuous GENERATION Epistemic Harvest Pass
+      operationId: postReferenceContinuousHarvester
+      responses:
+        "200":
+          description: ContinuousHarvesterReport JSON
+  /api/reference/video-hub-ingest:
+    get:
+      tags: [library-science]
+      summary: Parse and Ground Sanctioned Open-Protocol Multi-Hub Video Manifests (WebVTT, SRT, Podcasting 2.0, IIIF AV 3.0, Schema.org VideoObject)
+      operationId: getReferenceVideoHubIngest
+      responses:
+        "200":
+          description: VideoHubManifestReport JSON
+    post:
+      tags: [library-science]
+      summary: Parse and Ground Custom VideoHubManifestInput with Sanctioned Zero-Bypass Gate
+      operationId: postReferenceVideoHubIngest
+      responses:
+        "200":
+          description: VideoHubManifestReport JSON
+  /api/reference/omni-video-align:
+    get:
+      tags: [library-science]
+      summary: Run Perceptual 64-Bit dHash Keyframe Gate & Cross-Modal Speech<->Slide/Code Discrepancy Auditor
+      operationId: getReferenceOmniVideoAlign
+      responses:
+        "200":
+          description: OmniVideoAlignmentReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom OmniVideoAlignmentInput Stream Keyframes and Cross-Modal SI/Code Consistency
+      operationId: postReferenceOmniVideoAlign
+      responses:
+        "200":
+          description: OmniVideoAlignmentReport JSON
+  /api/reference/c2pa-provenance:
+    get:
+      tags: [library-science]
+      summary: Verify C2PA v2.3 Segment Merkle Fixity + Perth 32 kHz Watermark Across Orthogonal Origin != Epistemic Truth 2x2 Matrix
+      operationId: getReferenceC2paProvenance
+      responses:
+        "200":
+          description: C2paEpistemicReport JSON
+    post:
+      tags: [library-science]
+      summary: Verify Custom C2paEpistemicInput Provenance and Epistemic Truth Orthogonality
+      operationId: postReferenceC2paProvenance
+      responses:
+        "200":
+          description: C2paEpistemicReport JSON
+  /api/reference/video-moat-economics:
+    get:
+      tags: [library-science]
+      summary: Evaluate L5 Ephemeral Video-Watching/Downloading vs Scholar L0 Compiled Cross-Corpus Moat Economics & Standing
+      operationId: getReferenceVideoMoatEconomics
+      responses:
+        "200":
+          description: VideoMoatEconomicsReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom VideoMoatEconomicsInput Amortization, Priority & Sybil Witness Entropy
+      operationId: postReferenceVideoMoatEconomics
+      responses:
+        "200":
+          description: VideoMoatEconomicsReport JSON
+  /api/reference/training-commons:
+    get:
+      tags: [library-science]
+      summary: Curate Real Primary Witnesses & Verified RLVR Trajectories into an MLCommons Croissant 1.0 Dataset Manifest
+      operationId: getReferenceTrainingCommons
+      responses:
+        "200":
+          description: TrainingCommonsReport JSON, Croissant 1.0 JSON-LD, or JSONL
+    post:
+      tags: [library-science]
+      summary: Audit Custom TrainingCommonsInput Candidate Records and Emit Croissant 1.0 Manifest + BLAKE3 Merkle Root
+      operationId: postReferenceTrainingCommons
+      responses:
+        "200":
+          description: TrainingCommonsReport JSON
+  /training-commons/{artifact}:
+    get:
+      tags: [library-science]
+      summary: Stream Bulk Full-Corpus Croissant 1.0 Manifest (croissant.json), Real-Primary Shard (real-primary.jsonl), or RLVR Shard (rlvr-verified.jsonl) with HTTP 206 Byte-Range Support
+      operationId: getBulkTrainingCommonsArtifact
+      parameters:
+        - name: artifact
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [croissant.json, real-primary.jsonl, rlvr-verified.jsonl, summary.json]
+      responses:
+        "200":
+          description: Full JSON-LD or JSONL training dataset shard
+        "206":
+          description: RFC 9110 Partial Content byte-range slice
+  /api/reference/scaling-pruning:
+    get:
+      tags: [library-science]
+      summary: Analyze Hardware-Lottery 1T+ Memorization Bloat, Sorscher-Morcos Margin Pruning & Sara Hooker PIE Tail Protection
+      operationId: getReferenceScalingPruning
+      responses:
+        "200":
+          description: ScalingPruningReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom ScalingPruningInput Beyond-Power-Law Pruning and Model Collapse vs Real-Anchor Accumulation
+      operationId: postReferenceScalingPruning
+      responses:
+        "200":
+          description: ScalingPruningReport JSON
+  /api/reference/federated-superlearner:
+    get:
+      tags: [library-science]
+      summary: Execute Cross-Silo SCAFFOLD Federated Learning, Exact Data Shapley Valuation & Mark van der Laan Convex Super Learner
+      operationId: getReferenceFederatedSuperlearner
+      responses:
+        "200":
+          description: FederatedSuperLearnerReport JSON
+    post:
+      tags: [library-science]
+      summary: Run Custom FederatedSuperLearnerInput Silo Coalition Valuation and Simplex-Projected Out-of-Fold Stacking
+      operationId: postReferenceFederatedSuperlearner
+      responses:
+        "200":
+          description: FederatedSuperLearnerReport JSON
+  /api/reference/tufazip-codec:
+    get:
+      tags: [library-science]
+      summary: Execute Bit-Exact Integer 2-to-12 Depth-Tiled Online-Learning Range Codec (Tufa-Micro) with Zero Shipped Final Weights
+      operationId: getReferenceTufazipCodec
+      responses:
+        "200":
+          description: LiveTufaOnlineCodecResponse JSON
+    post:
+      tags: [library-science]
+      summary: Losslessly Compress & Verify Custom TufaOnlineCodecInput via Symmetric Integer Online SGD + Range Coding
+      operationId: postReferenceTufazipCodec
+      responses:
+        "200":
+          description: LiveTufaOnlineCodecResponse JSON
+  /api/reference/compression-benchmark:
+    get:
+      tags: [library-science]
+      summary: Evaluate Matt Mahoney Large Text Compression Benchmark (enwik9 / tufazip v2 105,388,353 B) & Epistemic MDL Novelty Filter
+      operationId: getReferenceCompressionBenchmark
+      responses:
+        "200":
+          description: LtcbMdlBenchmarkReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom LtcbMdlBenchmarkInput Self-Contained Compression Scoreboard & Prequential MDL Discovery Gate
+      operationId: postReferenceCompressionBenchmark
+      responses:
+        "200":
+          description: LtcbMdlBenchmarkReport JSON
+  /api/reference/wai1-tufa-archive:
+    get:
+      tags: [library-science]
+      summary: Pack & Verify Block-Synchronous WAI1-TUFA Seekable Competence & Citation Shards with Isolated Single-Block BLAKE3 Proof
+      operationId: getReferenceWai1TufaArchive
+      responses:
+        "200":
+          description: Wai1TufaPackReport JSON
+    post:
+      tags: [library-science]
+      summary: Pack & Verify Custom Wai1TufaPackInput into Conforming WAI1 Binary Envelope with Block-Sync Integer Range Coding
+      operationId: postReferenceWai1TufaArchive
+      responses:
+        "200":
+          description: Wai1TufaPackReport JSON
+  /tufa-shards/{artifact}:
+    get:
+      tags: [library-science]
+      summary: Stream Block-Synchronous WAI1-TUFA Competence/Citation Binary (competence-citations.wai) or Block Directory (index.json) with HTTP 206 Byte-Range Support
+      operationId: getTufaShardArtifact
+      parameters:
+        - name: artifact
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [competence-citations.wai, index.json]
+      responses:
+        "200":
+          description: Full WAI1-TUFA shard or block directory JSON
+        "206":
+          description: RFC 9110 Partial Content isolated block slice
+  /api/reference/mdl-frontier-prioritizer:
+    get:
+      tags: [library-science]
+      summary: Rank Autonomous Discovery & Ingestion Candidates by Prequential Conditional MDL Compression Progress & Koppel-Atlan Sophistication
+      operationId: getReferenceMdlFrontierPrioritizer
+      responses:
+        "200":
+          description: MdlFrontierPrioritizerReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom MdlFrontierPrioritizerInput Candidate Queue Against Held Commons & Open Frontier Targets
+      operationId: postReferenceMdlFrontierPrioritizer
+      responses:
+        "200":
+          description: MdlFrontierPrioritizerReport JSON
+  /api/reference/multimodal-mdl-scheduler:
+    get:
+      tags: [library-science]
+      summary: Prioritize Cross-Modal Spoken, Parliamentary (Bundestag, Europarl, Hansard, Senado, Diet), Podcast & Video Frontier Queues via Prequential Conditional MDL Sophistication
+      operationId: getReferenceMultimodalMdlScheduler
+      responses:
+        "200":
+          description: MultimodalMdlQueueReport JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom MultimodalMdlQueueInput Spoken, Parliamentary, Podcast & Video Queue Candidates
+      operationId: postReferenceMultimodalMdlScheduler
+      responses:
+        "200":
+          description: MultimodalMdlQueueReport JSON
+  /api/sdk:
+    get:
+      tags: [meta]
+      summary: List all 13 compiler-verified zero-dependency native SDKs (Python, TypeScript, Rust, Go, Zig, Julia, C/C++, Swift, .NET, JVM, Elixir, R, POSIX sh) with BLAKE3 fixity
+      operationId: getNativeSdkCatalog
+      responses:
+        "200":
+          description: Native SDK manifest JSON
+  /api/registries:
+    get:
+      tags: [meta]
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.55.0
+      operationId: getHostedPackageRegistries
+      responses:
+        "200":
+          description: Hosted package registry discovery manifest JSON
+  /sdk/{lang}:
+    get:
+      tags: [meta]
+      summary: Download single-file zero-dependency native SDK source code for a target language
+      operationId: downloadNativeSdkSource
+      parameters:
+        - name: lang
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Native SDK source text
+  /api/tools/openai.json:
+    get:
+      tags: [meta]
+      summary: OpenAI function-calling tool schema pack for Scholar's 8 core router tools
+      operationId: getOpenAiToolpack
+      responses:
+        "200":
+          description: OpenAI tools JSON array
+  /api/tools/anthropic.json:
+    get:
+      tags: [meta]
+      summary: Anthropic tool_use schema pack for Scholar's 8 core router tools
+      operationId: getAnthropicToolpack
+      responses:
+        "200":
+          description: Anthropic tools JSON array
+  /api/tools/gemini.json:
+    get:
+      tags: [meta]
+      summary: Gemini functionDeclarations schema pack for Scholar's 8 core router tools
+      operationId: getGeminiToolpack
+      responses:
+        "200":
+          description: Gemini tools JSON array
+  /api/tools/invoke:
+    post:
+      tags: [ask]
+      summary: Invoke any of the 51 Scholar MCP tools via plain REST JSON webhook without JSON-RPC framing
+      operationId: postInvokeScholarTool
+      responses:
+        "200":
+          description: Parsed tool output JSON
+  /v1/models:
+    get:
+      tags: [meta]
+      summary: Drop-in OpenAI-compatible model list (scholar-grounded, scholar-l0-router, scholar-auditor, scholar-embed-384)
+      operationId: getOpenAiModels
+      responses:
+        "200":
+          description: OpenAI model list JSON
+  /v1/chat/completions:
+    post:
+      tags: [ask]
+      summary: Zero-code-change OpenAI-compatible chat completions (buffered JSON or SSE stream) with seekable citations & L0 receipts
+      operationId: postOpenAiChatCompletions
+      responses:
+        "200":
+          description: OpenAI chat.completion JSON or text/event-stream
+  /v1/embeddings:
+    post:
+      tags: [ask]
+      summary: Deterministic 384-D unit-normalized OpenAI-compatible embeddings
+      operationId: postOpenAiEmbeddings
+      responses:
+        "200":
+          description: OpenAI embedding list JSON
+  /a2a:
+    get:
+      tags: [meta]
+      summary: Google / Linux Foundation A2A 1.0 endpoint metadata
+      operationId: getA2aInfo
+      responses:
+        "200":
+          description: A2A 1.0 protocol info JSON
+    post:
+      tags: [ask]
+      summary: Google / Linux Foundation A2A 1.0 JSON-RPC task execution (message/send, tasks/get, tasks/cancel)
+      operationId: postA2aRpc
+      responses:
+        "200":
+          description: A2A JSON-RPC Task & Artifact response
+  /acp/rpc:
+    get:
+      tags: [meta]
+      summary: Code-Editor Agent Client Protocol (ACP) metadata
+      operationId: getEditorAcpInfo
+      responses:
+        "200":
+          description: Editor ACP metadata JSON
+    post:
+      tags: [ask]
+      summary: Code-Editor Agent Client Protocol (ACP) JSON-RPC 2.0 endpoint (initialize, session/new, session/prompt)
+      operationId: postEditorAcpRpc
+      responses:
+        "200":
+          description: ACP JSON-RPC response
+  /acp/agents:
+    get:
+      tags: [meta]
+      summary: Linux Foundation REST Agent Communication Protocol (ACP) agent manifest list
+      operationId: getRestAcpAgents
+      responses:
+        "200":
+          description: ACP agents JSON
+  /acp/runs:
+    get:
+      tags: [meta]
+      summary: Recent Linux Foundation REST ACP execution runs
+      operationId: getRestAcpRuns
+      responses:
+        "200":
+          description: ACP runs list JSON
+    post:
+      tags: [ask]
+      summary: Execute a grounded run via Linux Foundation REST Agent Communication Protocol (ACP)
+      operationId: postRestAcpRun
+      responses:
+        "200":
+          description: Completed ACP Run JSON
+  /mcp/core:
+    get:
+      tags: [meta]
+      summary: Curated 8-tool zero-bloat MCP router info
+      operationId: getMcpCoreInfo
+      responses:
+        "200":
+          description: MCP Core endpoint metadata
+    post:
+      tags: [ask]
+      summary: Streamable HTTP MCP endpoint exposing 8 core router tools on tools/list (>84% token reduction) and all 51 tools on tools/call
+      operationId: postMcpCoreRpc
+      responses:
+        "200":
+          description: MCP JSON-RPC response
+  /docs:
+    get:
+      tags: [pages]
+      summary: Interactive Developer, Zero-Friction Protocol & 13-Language Native SDK Hub
+      operationId: getDocsHub
+      responses:
+        "200":
+          description: Interactive Developer Hub HTML
+  /scholar-bench:
+    get:
+      tags: [pages]
+      summary: ScholarBench-2026 Strict Temporal-Cutoff & Multi-Model Calibration Leaderboard Permalink
+      operationId: getScholarBenchPage
+      responses:
+        "200":
+          description: ScholarBench HTML Page
+  /walden-lineage:
+    get:
+      tags: [pages]
+      summary: OpenAlex Walden + DataCite 4.5 Research-Object Lineage (Paper <-> Dataset <-> Software <-> Proof) Permalink
+      operationId: getWaldenLineagePage
+      responses:
+        "200":
+          description: Walden Lineage HTML Page
+  /api/reference/scholar-bench:
+    get:
+      tags: [library-science]
+      summary: Evaluate ScholarBench-2026 Strict Temporal-Cutoff Suite or Comparative Calibration Leaderboard (mode=leaderboard, live_eval=1)
+      operationId: getScholarBench
+      responses:
+        "200":
+          description: ScholarBenchReport or ScholarBenchLeaderboardReport JSON
+    post:
+      tags: [library-science]
+      summary: Grade Custom ScholarBenchInput or ScholarBenchLeaderboardInput Tasks Under Strict Date Cutoff & Forensic Firewall
+      operationId: postScholarBench
+      responses:
+        "200":
+          description: ScholarBenchReport or ScholarBenchLeaderboardReport JSON
+  /api/reference/walden-lineage:
+    get:
+      tags: [library-science]
+      summary: Evaluate OpenAlex Walden + DataCite 4.5 Research-Object Lineage Graph or Extract Artifacts (mode=extract)
+      operationId: getWaldenLineage
+      responses:
+        "200":
+          description: WaldenLineageReport or WaldenArtifactExtractionReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom WaldenLineageInput Research-Object Graph & Emit DataCite 4.5 relatedIdentifiers
+      operationId: postWaldenLineage
+      responses:
+        "200":
+          description: WaldenLineageReport JSON
+  /sdk-registry:
+    get:
+      tags: [pages]
+      summary: 13-Language Native SDK & Publish-Ready Package Registry Matrix Permalink
+      operationId: getSdkRegistryPage
+      responses:
+        "200":
+          description: SDK Registry Matrix HTML Page
+  /sdk-conformance:
+    get:
+      tags: [pages]
+      summary: 13x8 Cross-Language Golden SDK Conformance Matrix Permalink
+      operationId: getSdkConformancePage
+      responses:
+        "200":
+          description: SDK Conformance Matrix HTML Page
+  /slsa-provenance:
+    get:
+      tags: [pages]
+      summary: SLSA v1.0 + in-toto DSSE Ed25519 Release Provenance Permalink
+      operationId: getSlsaProvenancePage
+      responses:
+        "200":
+          description: SLSA v1.0 Provenance HTML Page
+  /tufa-delta-sync:
+    get:
+      tags: [pages]
+      summary: Incremental WAI1-TUFA Generation-Delta Shard Sync Permalink
+      operationId: getTufaDeltaSyncPage
+      responses:
+        "200":
+          description: Incremental WAI1-TUFA Delta Sync HTML Page
+  /pq-dual-attest:
+    get:
+      tags: [pages]
+      summary: Hybrid Post-Quantum Ed25519 + FIPS 204 ML-DSA-65 Composite Attestation Permalink
+      operationId: getPqDualAttestPage
+      responses:
+        "200":
+          description: Hybrid Post-Quantum Attestation HTML Page
+  /opfs-delta-patcher:
+    get:
+      tags: [pages]
+      summary: Browser OPFS Incremental WAI1-TUFA Vault Delta Patcher Permalink
+      operationId: getOpfsDeltaPatcherPage
+      responses:
+        "200":
+          description: Browser OPFS Delta Patcher HTML Page
+  /rekor-tlog:
+    get:
+      tags: [pages]
+      summary: RFC 9162 Rekor-Parity PQ Dual-Signed Append-Only Transparency Log Permalink
+      operationId: getRekorTlogPage
+      responses:
+        "200":
+          description: RFC 9162 Transparency Log HTML Page
+  /cross-domain-triangulation:
+    get:
+      tags: [pages]
+      summary: 4-Regime Cross-Domain Epistemic Triangulator & 13-Registry Publish Preflight Permalink
+      operationId: getCrossDomainTriangulationPage
+      responses:
+        "200":
+          description: Cross-Domain Triangulator HTML Page
+  /witness-quorum:
+    get:
+      tags: [pages]
+      summary: C2SP Multi-Origin Gossip Witness Quorum & Split-View Immunity Permalink
+      operationId: getWitnessQuorumPage
+      responses:
+        "200":
+          description: Witness Quorum HTML Page
+  /retraction-cascade:
+    get:
+      tags: [pages]
+      summary: Live Corpus Cross-Regime Retraction Cascade & Zombie Citation Scanner Permalink
+      operationId: getRetractionCascadePage
+      responses:
+        "200":
+          description: Retraction Cascade HTML Page
+  /oidc-trusted-publish:
+    get:
+      tags: [pages]
+      summary: Keyless Ambient OIDC Trusted Publishing Gate Permalink
+      operationId: getOidcTrustedPublishPage
+      responses:
+        "200":
+          description: OIDC Trusted Publishing HTML Page
+  /architecture-360:
+    get:
+      tags: [pages]
+      summary: 360-Degree Sovereign Architecture Consolidation Blueprint Permalink
+      operationId: getArchitecture360Page
+      responses:
+        "200":
+          description: Architecture 360 HTML Page
+  /tlog-witness-protocol:
+    get:
+      tags: [pages]
+      summary: C2SP tlog-witness POST /add-checkpoint Stateful Cosigner Permalink
+      operationId: getTlogWitnessProtocolPage
+      responses:
+        "200":
+          description: TLog Witness Protocol HTML Page
+  /retraction-autoremediate:
+    get:
+      tags: [pages]
+      summary: Automated truth.lock Retraction-Cascade Remediation PR Generator Permalink
+      operationId: getRetractionAutoremediatePage
+      responses:
+        "200":
+          description: Retraction Auto-Remediation HTML Page
+  /rabitq-r2-shard:
+    get:
+      tags: [pages]
+      summary: Full-Corpus R2 1-Bit RaBitQ Seekable HTTP-206 Vector Shard Permalink
+      operationId: getRabitqR2ShardPage
+      responses:
+        "200":
+          description: RaBitQ R2 Shard HTML Page
+  /add-checkpoint:
+    get:
+      tags: [library-science]
+      summary: Inspect Active C2SP tlog-witness Verifying Key & Persisted Tree Size
+      operationId: getC2spWitnessInfo
+      responses:
+        "200":
+          description: Witness Verifying Key & Tree Size JSON
+    post:
+      tags: [library-science]
+      summary: C2SP tlog-witness Wire Endpoint (200 Cosignature, 409 text/x.tlog.size, 422 Split-View Rejected)
+      operationId: postC2spAddCheckpoint
+      responses:
+        "200":
+          description: C2SP Cosignature Line (text/plain)
+        "409":
+          description: Persisted Tree Size (text/x.tlog.size)
+        "422":
+          description: Invalid Consistency Proof / Split-View Rejected
+  /api/reference/sdk-registry:
+    get:
+      tags: [library-science]
+      summary: Audit All 13 Native SDKs & Publish-Ready Registry Manifests (Lockstep SemVer + BLAKE3 Digests)
+      operationId: getSdkRegistryReport
+      responses:
+        "200":
+          description: SDK Registry Matrix Report JSON
+  /api/reference/sdk-conformance:
+    get:
+      tags: [library-science]
+      summary: Evaluate 13x8 (104-Cell) Cross-Language Golden SDK Conformance Matrix
+      operationId: getSdkConformanceReport
+      responses:
+        "200":
+          description: SdkConformanceReport JSON
+    post:
+      tags: [library-science]
+      summary: Grade Custom SdkConformanceInput Across All 8 Golden Wire Contracts
+      operationId: postSdkConformanceReport
+      responses:
+        "200":
+          description: SdkConformanceReport JSON
+  /api/reference/slsa-provenance:
+    get:
+      tags: [library-science]
+      summary: Mint & Verify SLSA v1.0 + in-toto Statement v1 DSSE PAE Ed25519 Provenance Attestation
+      operationId: getSlsaProvenanceReport
+      responses:
+        "200":
+          description: SlsaProvenanceReport JSON
+    post:
+      tags: [library-science]
+      summary: Cryptographically Verify Custom or Tampered SlsaProvenanceInput DSSE Envelope
+      operationId: postSlsaProvenanceReport
+      responses:
+        "200":
+          description: SlsaProvenanceReport JSON
+  /api/reference/tufa-delta-sync:
+    get:
+      tags: [library-science]
+      summary: Build & Verify Incremental WAI1-TUFA Generation-Delta Shard Capsule
+      operationId: getTufaDeltaSyncReport
+      responses:
+        "200":
+          description: TufaGenerationDeltaReport JSON
+    post:
+      tags: [library-science]
+      summary: Pack & Verify Custom TufaGenerationDeltaInput Shard Capsule
+      operationId: postTufaDeltaSyncReport
+      responses:
+        "200":
+          description: TufaGenerationDeltaReport JSON
+  /api/reference/pq-dual-attest:
+    get:
+      tags: [library-science]
+      summary: Mint & Verify Hybrid Post-Quantum Ed25519 + NIST FIPS 204 ML-DSA-65 Composite Attestation
+      operationId: getPqDualAttestReport
+      responses:
+        "200":
+          description: HybridPqAttestationReport JSON
+    post:
+      tags: [library-science]
+      summary: Verify Custom or Tampered HybridPqAttestationInput Across Classical + Lattice Legs
+      operationId: postPqDualAttestReport
+      responses:
+        "200":
+          description: HybridPqAttestationReport JSON
+  /api/reference/opfs-delta-patcher:
+    get:
+      tags: [library-science]
+      summary: Apply Incremental WAI1-TUFA Generation-Delta Upserts & Abhava Tombstones to Claim Vault
+      operationId: getOpfsDeltaPatcherReport
+      responses:
+        "200":
+          description: OpfsDeltaPatchReport JSON
+    post:
+      tags: [library-science]
+      summary: Apply Custom OpfsDeltaPatchInput onto Vault Claims
+      operationId: postOpfsDeltaPatcherReport
+      responses:
+        "200":
+          description: OpfsDeltaPatchReport JSON
+  /api/reference/rekor-tlog:
+    get:
+      tags: [library-science]
+      summary: Evaluate RFC 9162 Rekor-Parity PQ Dual-Signed Append-Only Inclusion & Consistency Log
+      operationId: getRekorTlogReport
+      responses:
+        "200":
+          description: RekorTlogReport JSON
+    post:
+      tags: [library-science]
+      summary: Verify Custom or Split-View RekorTlogInput Proofs
+      operationId: postRekorTlogReport
+      responses:
+        "200":
+          description: RekorTlogReport JSON
+  /api/reference/cross-domain-triangulation:
+    get:
+      tags: [library-science]
+      summary: Evaluate 4-Regime Patent x Clinical x Silicon x Literature Triangulation & 13-Registry Dry-Run
+      operationId: getCrossDomainTriangulationReport
+      responses:
+        "200":
+          description: CrossDomainTriangulationReport JSON
+    post:
+      tags: [library-science]
+      summary: Grade Custom CrossDomainTriangulationInput Across 4 Evidentiary Regimes
+      operationId: postCrossDomainTriangulationReport
+      responses:
+        "200":
+          description: CrossDomainTriangulationReport JSON
+  /api/reference/witness-quorum:
+    get:
+      tags: [library-science]
+      summary: Evaluate C2SP Multi-Origin Gossip Witness Quorum & Split-View Equivocation Immunity
+      operationId: getWitnessQuorumReport
+      responses:
+        "200":
+          description: WitnessQuorumReport JSON
+    post:
+      tags: [library-science]
+      summary: Verify Custom or Equivocating WitnessQuorumInput Cosignatures
+      operationId: postWitnessQuorumReport
+      responses:
+        "200":
+          description: WitnessQuorumReport JSON
+  /api/reference/retraction-cascade:
+    get:
+      tags: [library-science]
+      summary: Scan Live Corpus & 4-Regime Graph for d=1/d=2 Zombie Citations & Contradictions
+      operationId: getRetractionCascadeReport
+      responses:
+        "200":
+          description: RetractionCascadeReport JSON
+    post:
+      tags: [library-science]
+      summary: Audit Custom RetractionCascadeInput Citation & Polarity Graph
+      operationId: postRetractionCascadeReport
+      responses:
+        "200":
+          description: RetractionCascadeReport JSON
+  /api/reference/oidc-trusted-publish:
+    get:
+      tags: [library-science]
+      summary: Audit Keyless Ambient OIDC Trusted Publishing Claims & Policy Gates Across 13 SDKs
+      operationId: getOidcTrustedPublishReport
+      responses:
+        "200":
+          description: OidcTrustedPublishReport JSON
+    post:
+      tags: [library-science]
+      summary: Verify Custom OidcTrustedPublishInput Against Fork-Injection & Secret-Zero Gates
+      operationId: postOidcTrustedPublishReport
+      responses:
+        "200":
+          description: OidcTrustedPublishReport JSON
+  /api/reference/architecture-360:
+    get:
+      tags: [library-science]
+      summary: Evaluate 8-Stratum 360-Degree Sovereign Architecture Consolidation Blueprint
+      operationId: getArchitecture360Report
+      responses:
+        "200":
+          description: Architecture360Report JSON
+    post:
+      tags: [library-science]
+      summary: Evaluate Custom Architecture360Input Strata
+      operationId: postArchitecture360Report
+      responses:
+        "200":
+          description: Architecture360Report JSON
+  /api/reference/tlog-witness-protocol:
+    get:
+      tags: [library-science]
+      summary: Evaluate C2SP tlog-witness POST /add-checkpoint Stateful Wire Cosigner
+      operationId: getTlogWitnessProtocolReport
+      responses:
+        "200":
+          description: C2spAddCheckpointReport JSON
+    post:
+      tags: [library-science]
+      summary: Test Custom C2spAddCheckpointInput (200 / 409 text/x.tlog.size / 422 Split-View)
+      operationId: postTlogWitnessProtocolReport
+      responses:
+        "200":
+          description: C2spAddCheckpointReport JSON
+  /api/reference/retraction-autoremediate:
+    get:
+      tags: [library-science]
+      summary: Generate PQ-Signed truth.lock Auto-Remediation Unified Diff & Codex PR
+      operationId: getRetractionAutoremediateReport
+      responses:
+        "200":
+          description: TruthLockAutoRemediationReport JSON
+    post:
+      tags: [library-science]
+      summary: Remediate Custom TruthLockAutoRemediationInput Dependency Pins
+      operationId: postRetractionAutoremediateReport
+      responses:
+        "200":
+          description: TruthLockAutoRemediationReport JSON
+  /api/reference/rabitq-r2-shard:
+    get:
+      tags: [library-science]
+      summary: Inspect & Query R2 1-Bit RaBitQ Work-Semantic Seekable WAI1 Shard
+      operationId: getRabitqR2ShardReport
+      responses:
+        "200":
+          description: RabitqShardIndexReport + Sample Bucket Search JSON
+  /sdk-releases/latest.json:
+    get:
+      tags: [meta]
+      summary: Latest Signed Multi-Language SDK Release Pointer & WAI1 Envelope Metadata
+      operationId: getSdkReleasesLatest
+      responses:
+        "200":
+          description: Latest SDK Release JSON
+  /sdk-releases/{version}/{artifact}:
+    get:
+      tags: [meta]
+      summary: Download Signed R2 Edge SDK Release Archive (.whl, .tgz, .nupkg, .tar.gz, manifest.json, release.wai)
+      operationId: getSdkReleaseArtifact
+      parameters:
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: artifact
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Binary or JSON Release Artifact
+        "206":
+          description: Partial Content Byte Range Slice
+  /sdk/{lang}/manifest:
+    get:
+      tags: [meta]
+      summary: Download Publish-Ready Package Registry Manifest for Any of the 13 Native SDKs
+      operationId: getSdkRegistryManifest
+      parameters:
+        - name: lang
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Plaintext Package Registry Manifest (pyproject.toml, package.json, Cargo.toml, go.mod, build.zig.zon, Project.toml, Package.swift, CommonsScholar.csproj, pom.xml, mix.exs, DESCRIPTION, commons_scholar.pc, bpkg.json)
+  /forge/{workspace}/git-receive-pack:
+    post:
+      tags: [library-science]
+      summary: Bidirectional Git Smart-HTTP v1 Push Endpoint Unpacking PACK v2 Through 3-Gate + QF_BV Hook
+      operationId: postForgeGitReceivePack
+      responses:
+        "200":
+          description: application/x-git-receive-pack-result pkt-line status stream
+  /forge/{workspace}/info/refs:
+    get:
+      tags: [library-science]
+      summary: Git Smart-HTTP v1 Ref Advertisement for Any Virtual ForgeVault Workspace
+      operationId: getForgeGitInfoRefs
+      responses:
+        "200":
+          description: application/x-git-upload-pack-advertisement pkt-line stream
+  /forge/{workspace}/git-upload-pack:
+    post:
+      tags: [library-science]
+      summary: Git Smart-HTTP v1 Stateless Packfile Stream (PACK v2)
+      operationId: postForgeGitUploadPack
+      responses:
+        "200":
+          description: application/x-git-upload-pack-result PACK v2 stream
+  /api/bitemporal-bench:
+    get:
+      tags: [meta]
+      summary: Bitemporal Query & Retraction Horizon Benchmark
+      operationId: getBitemporalBench
+      responses:
+        "200":
+          description: Benchmark JSON
+  /api/codex/append:
+    post:
+      tags: [codex]
+      summary: Append Block to Codex Document
+      operationId: postCodexAppend
+      responses:
+        "200":
+          description: Updated CodexDocument JSON
+  /api/codex/create:
+    post:
+      tags: [codex]
+      summary: Create Codex Document
+      operationId: postCodexCreate
+      responses:
+        "200":
+          description: Created CodexDocument JSON
+  /api/codex/execute:
+    post:
+      tags: [codex]
+      summary: Execute Topological Reactive Codex DAG
+      operationId: postCodexExecute
+      responses:
+        "200":
+          description: DAG Execution Result JSON
+  /api/codex/export:
+    get:
+      tags: [codex]
+      summary: Multi-Format Codex Export (md, ipynb, typ, tex, bib, pdf, scdx, truth.lock)
+      operationId: getCodexExport
+      responses:
+        "200":
+          description: Exported Artifact
+  /api/codex/get:
+    get:
+      tags: [codex]
+      summary: Fetch Codex Document by ID
+      operationId: getCodexDocument
+      responses:
+        "200":
+          description: CodexDocument JSON
+  /api/codex/import:
+    post:
+      tags: [codex]
+      summary: Import External Document into Codex
+      operationId: postCodexImport
+      responses:
+        "200":
+          description: Imported CodexDocument JSON
+  /api/codex/save:
+    post:
+      tags: [codex]
+      summary: Save CRDT Codex Document State
+      operationId: postCodexSave
+      responses:
+        "200":
+          description: Saved CodexDocument JSON
+  /api/codex/studio:
+    post:
+      tags: [codex]
+      summary: Synthesize Two-Voice Stereo Dialectic Studio Script
+      operationId: postCodexStudio
+      responses:
+        "200":
+          description: Studio Script JSON
+  /api/constellation:
+    get:
+      tags: [search]
+      summary: Swanson ABC & Cross-Modal Epistemic Constellation Bridges
+      operationId: getConstellation
+      responses:
+        "200":
+          description: Constellation JSON
+  /api/counter/r5/reports/dr_d1:
+    get:
+      tags: [library-science]
+      summary: COUNTER Release 5.1 Database Search and Item Usage Report (DR_D1)
+      operationId: getCounterDrD1
+      responses:
+        "200":
+          description: COUNTER R5.1 DR_D1 JSON
+  /api/counter/r5/reports/tr_j1:
+    get:
+      tags: [library-science]
+      summary: COUNTER Release 5.1 Journal Requests Excluding OA_Gold (TR_J1)
+      operationId: getCounterTrJ1
+      responses:
+        "200":
+          description: COUNTER R5.1 TR_J1 JSON
+  /api/counter/r5/status:
+    get:
+      tags: [library-science]
+      summary: COUNTER Release 5.1 SUSHI Service Status
+      operationId: getCounterStatus
+      responses:
+        "200":
+          description: SUSHI Status JSON
+  /api/danmaku:
+    get:
+      tags: [search]
+      summary: Time-Synced Multimodal Danmaku Anchors
+      operationId: getDanmaku
+      responses:
+        "200":
+          description: Danmaku Anchors JSON
+    post:
+      tags: [search]
+      summary: Append Time-Synced Danmaku Anchor
+      operationId: postDanmaku
+      responses:
+        "200":
+          description: Updated Danmaku JSON
+  /api/ecosystem/wai/ingest:
+    post:
+      tags: [meta]
+      summary: Ingest Signed WAI1 Binary or JSON Envelope
+      operationId: postEcosystemWaiIngest
+      responses:
+        "200":
+          description: Ingestion Receipt JSON
+  /api/frontier/lakehouse/compact:
+    post:
+      tags: [meta]
+      summary: Compact Temporal-Partitioned SLKH Columnar Lakehouse Shards
+      operationId: postLakehouseCompact
+      responses:
+        "200":
+          description: Compaction Manifest JSON
+  /api/media-atom:
+    get:
+      tags: [search]
+      summary: Fetch Single Native Multimodal Media Atom by ID
+      operationId: getMediaAtom
+      responses:
+        "200":
+          description: MediaAtom JSON
+  /api/media-atoms:
+    get:
+      tags: [search]
+      summary: List Living Native Multimodal Media Atoms
+      operationId: getMediaAtoms
+      responses:
+        "200":
+          description: MediaAtoms List JSON
+  /api/oembed:
+    get:
+      tags: [meta]
+      summary: oEmbed 1.0 Live Claim & Work Transclusion Endpoint
+      operationId: getApiOembed
+      responses:
+        "200":
+          description: oEmbed 1.0 JSON
+  /api/openapi.yaml:
+    get:
+      tags: [meta]
+      summary: Alias for OpenAPI 3.1 Specification YAML
+      operationId: getApiOpenApiYaml
+      responses:
+        "200":
+          description: OpenAPI YAML
+  /api/passkey/ai-providers:
+    get:
+      tags: [meta]
+      summary: List Configured Sovereign & Passkey-Scoped AI Providers
+      operationId: getPasskeyAiProviders
+      responses:
+        "200":
+          description: AI Providers JSON
+    post:
+      tags: [meta]
+      summary: Configure Passkey-Scoped AI Provider Key
+      operationId: postPasskeyAiProviders
+      responses:
+        "200":
+          description: Updated Providers JSON
+  /api/passkey/login/start:
+    post:
+      tags: [meta]
+      summary: Start WebAuthn Passkey Assertion Challenge
+      operationId: postPasskeyLoginStart
+      responses:
+        "200":
+          description: WebAuthn Request Options JSON
+  /api/passkey/login/finish:
+    post:
+      tags: [meta]
+      summary: Finish WebAuthn Passkey Assertion & Mint Session
+      operationId: postPasskeyLoginFinish
+      responses:
+        "200":
+          description: Session Verification JSON
+  /api/passkey/register/start:
+    post:
+      tags: [meta]
+      summary: Start WebAuthn Passkey Registration Challenge
+      operationId: postPasskeyRegisterStart
+      responses:
+        "200":
+          description: WebAuthn Creation Options JSON
+  /api/passkey/register/finish:
+    post:
+      tags: [meta]
+      summary: Finish WebAuthn Passkey Registration & Mint Session
+      operationId: postPasskeyRegisterFinish
+      responses:
+        "200":
+          description: Credential Registration JSON
+  /api/passkey/tokens:
+    get:
+      tags: [meta]
+      summary: List Passkey-Bound Agent Bearer Tokens
+      operationId: getPasskeyTokens
+      responses:
+        "200":
+          description: Agent Tokens JSON
+    post:
+      tags: [meta]
+      summary: Mint Scoped Agent Bearer Token
+      operationId: postPasskeyTokens
+      responses:
+        "200":
+          description: Minted Token JSON
+  /api/presence/pin:
+    post:
+      tags: [meta]
+      summary: Pin Idea or Work to Human+Agent Epistemic Trail
+      operationId: postPresencePin
+      responses:
+        "200":
+          description: Updated Presence Vault JSON
+  /api/search/multimodal:
+    get:
+      tags: [search]
+      summary: 8-Space Any-to-Any Multimodal Search (Text, Vision, DocPatch, Audio, 3D)
+      operationId: getMultimodalSearch
+      responses:
+        "200":
+          description: Multimodal Hits JSON
+  /api/whoami:
+    get:
+      tags: [meta]
+      summary: Inspect Active Passkey / Bearer / Ephemeral Presence Identity
+      operationId: getWhoAmI
+      responses:
+        "200":
+          description: Identity JSON
+  /openapi.yaml:
+    get:
+      tags: [meta]
+      summary: This OpenAPI document
+      operationId: getOpenApi
+      responses:
+        "200":
+          description: OpenAPI YAML
+          content:
+            application/yaml:
+              schema: { type: string }
+components:
+  parameters:
+    q:
+      name: q
+      in: query
+      required: true
+      description: Natural-language question
+      schema: { type: string, minLength: 1 }
+    top:
+      name: top
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 8 }
+    mode:
+      name: mode
+      in: query
+      description: Adaptive-RAG override; omit for auto-route
+      schema:
+        $ref: "#/components/schemas/Mode"
+    dense:
+      name: dense
+      in: query
+      description: Use dense retrieval when available (default on if loaded)
+      schema: { type: string, enum: ["0", "1"] }
+    rerank:
+      name: rerank
+      in: query
+      description: Cross-encoder rerank when available
+      schema: { type: string, enum: ["0", "1"] }
+    synth:
+      name: synth
+      in: query
+      description: LLM synthesis when available (`/api/ask` only)
+      schema: { type: string, enum: ["0", "1"] }
+  schemas:
+    Mode:
+      type: string
+      enum: [SPECIFIC, GLOBAL, MULTIHOP, VISUAL, BRIDGE]
+    Stats:
+      type: object
+      required: [media, ideas, spoken_ideas, written_ideas, entities, mentions, smart]
+      properties:
+        media: { type: integer }
+        ideas: { type: integer }
+        spoken_ideas: { type: integer, description: Ideas whose media is spoken (AV) }
+        written_ideas: { type: integer, description: Ideas whose media is written (Document) }
+        entities: { type: integer }
+        mentions: { type: integer }
+        smart: { type: boolean, description: Candle dense+rerank+synth loaded }
+        generation: { type: integer, description: HyperDB GENERATION sentinel (live reload) }
+    Hit:
+      type: object
+      required: [idea_id, statement, quote, speaker, media_id, t_start, citation, score]
+      properties:
+        idea_id: { type: string }
+        statement: { type: string }
+        quote: { type: string }
+        speaker: { type: string }
+        media_id: { type: string }
+        t_start: { type: number }
+        citation: { type: string, description: Seekable source URL }
+        score: { type: number }
+        channel_owner: { type: string, description: Uploader else media id }
+        modality: { type: string, enum: [spoken, written], description: How humans shared this idea }
+      example:
+        idea_id: "idea_abc"
+        statement: "Autonomy increases intrinsic motivation at work."
+        quote: "when people feel they have a choice…"
+        speaker: "Dan Pink"
+        media_id: "yt_RSA"
+        t_start: 271
+        citation: "https://www.youtube.com/watch?v=u6XAPnuFjJc&t=271s"
+        score: 12.4
+    BridgeHit:
+      type: object
+      properties:
+        a: { type: string }
+        b: { type: string }
+        score: { type: number }
+        length: { type: integer }
+        via:
+          type: array
+          items: { type: string }
+        owners:
+          type: array
+          items: { type: string }
+    CommunityHit:
+      type: object
+      properties:
+        id: { type: integer }
+        sources: { type: integer }
+        size: { type: integer }
+        entities:
+          type: array
+          items: { type: string }
+        theme: { type: string }
+        summary: { type: string }
+    AskResponse:
+      type: object
+      required: [mode, mode_source, query, hits]
+      properties:
+        mode:
+          $ref: "#/components/schemas/Mode"
+        mode_source:
+          type: string
+          description: override | heuristic | default
+        query: { type: string }
+        hits:
+          type: array
+          items:
+            $ref: "#/components/schemas/Hit"
+        notice: { type: string }
+        answer: { type: string }
+        trace:
+          type: array
+          items: { type: string }
+        bridges:
+          type: array
+          items:
+            $ref: "#/components/schemas/BridgeHit"
+        communities:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityHit"
+        independent_sources:
+          type: integer
+          description: Distinct channel owners across hits
+        cross_modal:
+          type: boolean
+          description: Hits include both spoken and written modalities
+      example:
+        mode: SPECIFIC
+        mode_source: heuristic
+        query: what increases motivation at work
+        hits:
+          - idea_id: "idea_abc"
+            statement: "Autonomy increases intrinsic motivation at work."
+            quote: "when people feel they have a choice…"
+            speaker: "Dan Pink"
+            media_id: "yt_RSA"
+            t_start: 271
+            citation: "https://www.youtube.com/watch?v=u6XAPnuFjJc&t=271s"
+            score: 12.4
+        answer: "Autonomy, mastery, and purpose recur across independent talks…"
+    CorroboratedEntity:
+      type: object
+      required: [id, label, sources, mentions]
+      properties:
+        id: { type: string, description: Stable entity id (wd:Q… or e:…) }
+        label: { type: string }
+        sources: { type: integer, description: Distinct channel owners }
+        mentions: { type: integer }
+    CorroboratedResponse:
+      type: object
+      required: [min, entities]
+      properties:
+        min: { type: integer }
+        entities:
+          type: array
+          items:
+            $ref: "#/components/schemas/CorroboratedEntity"
+    BridgeRow:
+      type: object
+      properties:
+        a: { type: string }
+        b: { type: string }
+        via:
+          type: array
+          items: { type: string }
+        score: { type: number }
+        owners: { type: integer }
+        hops: { type: integer }
+    BridgesResponse:
+      type: object
+      properties:
+        bridges:
+          type: array
+          items:
+            $ref: "#/components/schemas/BridgeRow"
+        embedder: { type: string }
+        ranking: { type: string, enum: [semantic, mock] }
+        status: { type: string }
+        error: { type: string }
+    OpportunityRow:
+      type: object
+      required: [id, label, near_topic, sources, emerging, contested]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        near_topic: { type: integer, description: Co-occurrence count in seed hits }
+        sources: { type: integer, description: Distinct channel owners }
+        emerging: { type: boolean }
+        contested: { type: boolean }
+        newest_year: { type: integer }
+    OpportunitiesResponse:
+      type: object
+      required: [query, opportunities]
+      properties:
+        query: { type: string }
+        opportunities:
+          type: array
+          items:
+            $ref: "#/components/schemas/OpportunityRow"
+
+    IdeaAtom:
+      type: object
+      required: [id, statement, quote, channel_owner, media_id, modality, media_kind, platform, citation, locator, t_start, source, entities]
+      properties:
+        id: { type: string }
+        statement: { type: string }
+        quote: { type: string }
+        speaker: { type: string, nullable: true }
+        channel_owner: { type: string }
+        media_id: { type: string }
+        modality:
+          type: string
+          enum: [spoken, written]
+          description: How humans shared this idea
+        media_kind: { type: string, enum: [av, document] }
+        platform: { type: string }
+        title: { type: string, nullable: true }
+        date: { type: string, nullable: true }
+        lang: { type: string, nullable: true }
+        citation: { type: string }
+        locator: { type: string }
+        t_start: { type: number }
+        source: { type: string }
+        entities:
+          type: array
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id: { type: string }
+              label: { type: string }
+    LivingResponse:
+      type: object
+      required: [ideas, n]
+      properties:
+        ideas:
+          type: array
+          items:
+            $ref: "#/components/schemas/IdeaAtom"
+        n: { type: integer }
+        modality: { type: string, nullable: true }
+
+    EntityResponse:
+      type: object
+      required: [id, label, independent_sources, ideas]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        aliases:
+          type: array
+          items: { type: string }
+          description: Alternate labels for this entity node
+        independent_sources: { type: integer }
+        emerging:
+          type: boolean
+          description: Recent publish dates on a still-thin frontier
+        contested:
+          type: boolean
+          description: Cross-owner dissent (lexical cues; OR LLM stance when COMMONS_LLM_URL is set)
+        spoken: { type: boolean, description: Has spoken (A/V) grounded ideas }
+        written: { type: boolean, description: Has written (document) grounded ideas }
+        cross_modal:
+          type: boolean
+          description: Asserted in both speech and writing
+        newest_year: { type: integer, nullable: true }
+        years:
+          type: array
+          items: { type: integer }
+          description: Distinct media publish years among returned ideas
+        related:
+          type: array
+          description: Co-occurring concepts on the same idea window
+          items:
+            type: object
+            required: [id, label, count]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              count: { type: integer }
+        total: { type: integer, description: All grounded ideas for this concept }
+        offset: { type: integer }
+        limit: { type: integer }
+        next_offset:
+          type: [integer, "null"]
+          description: Offset of the next page, or null when this page is the last
+        ideas:
+          type: array
+          items:
+            type: object
+            properties:
+              idea_id: { type: string }
+              speaker: { type: string }
+              channel_owner: { type: string }
+              statement: { type: string }
+              quote: { type: string }
+              citation: { type: string }
+              media_id: { type: string }
+              t_start: { type: number }
+              date: { type: string }
+              lang: { type: string }
+              modality: { type: string, enum: [spoken, written] }
+    Disclosure:
+      type: object
+      properties:
+        date: { type: [string, "null"], description: "YYYY-MM-DD (or coarser); null when undated" }
+        statement: { type: string }
+        quote: { type: string }
+        speaker: { type: string }
+        title: { type: string }
+        channel_owner: { type: string }
+        modality: { type: string, description: spoken | written }
+        lang: { type: string }
+        citation: { type: string, description: Seekable deep link }
+        locator: { type: string }
+        idea_id: { type: string }
+        permalink: { type: string, description: "/idea?id=… HTML permalink" }
+    PriorArtResponse:
+      type: object
+      required: [query, count, disclosures]
+      properties:
+        query: { type: string }
+        count: { type: integer }
+        earliest:
+          oneOf:
+            - $ref: "#/components/schemas/Disclosure"
+            - type: "null"
+        disclosures:
+          type: array
+          items: { $ref: "#/components/schemas/Disclosure" }
+    Error:
+      type: object
+      properties:
+        error: { type: string }
