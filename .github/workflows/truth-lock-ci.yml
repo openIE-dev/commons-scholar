@@ -24,9 +24,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Audit active DOI & verify zero retractions via local truth.lock action
+      - name: Verify active DOI passes cleanly
         uses: ./
         with:
-          files: "10.1147/rd.53.0183"
+          paths: "10.1147/rd.53.0183"
           fail-on-retracted: "true"
-          artifact-name: "commons-ci-self-check-truth.lock"
+          artifact-name: "commons-ci-active-check-truth.lock"
+      - name: Verify retracted SICI DOI (with parens) is caught
+        run: |
+          if ./scripts/truth-lock-check.sh "10.1016/s0140-6736(97)11096-0"; then
+            echo "Expected retracted SICI DOI to exit non-zero!" >&2
+            exit 1
+          fi

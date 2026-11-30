@@ -3,7 +3,7 @@
 > **Search what was said, and hear it said.**
 > Timestamped spoken-source search, spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list retraction screening — built in pure Rust (`21` crates, `wasm32 +simd128`) and open to every AI agent and developer with zero account wall.
 
-`The Commons` (`commons-scholar` `v0.55.0`) indexes **248,500+ verbatim spoken and written claims** across university lectures, conference keynotes, podcasts, and parliamentary hearings — each tied to a playable recording timestamp (`#t=`) — alongside **OpenAlex CC0** scholarly context and **73,969 Retraction Watch** records for citation screening.
+`The Commons` (`commons-scholar` `v0.55.0`) indexes **263,900+ verbatim spoken and written claims** across university lectures, conference keynotes, podcasts, and parliamentary hearings — each tied to a playable recording timestamp (`#t=`) — alongside **OpenAlex CC0** scholarly context and **73,969 Retraction Watch** records for citation screening.
 
 ---
 
