@@ -40,7 +40,7 @@ curl -fsSL https://scholar.askdavidc.ai/truth-lock.sh | sh -s -- references.bib
 | :--- | :--- | :--- |
 | **MCP Core Router (`8` tools)** | `claude mcp add --transport http scholar https://scholar.askdavidc.ai/mcp/core` | Focused spoken-source search, spoken prior art, disagreements, fact-checking, and `truth.lock` screening |
 | **MCP Full Server (`55` tools)** | `POST https://scholar.askdavidc.ai/mcp` (`commons mcp --db …`) | Complete specialist reference, verification, and multimodal tool suite |
-| **MCP Registry `server.json`** | `https://scholar.askdavidc.ai/.well-known/mcp-server.json` | Official MCP Registry manifest ([server.json](server.json), `v0.55.0`) |
+| **MCP Registry `server.json`** | `io.github.openIE-dev/commons-scholar` · `/.well-known/mcp-server.json` | Official MCP Registry manifest ([server.json](server.json), `v0.55.0`, keyless GitHub OIDC) |
 | **OpenAI SDK Drop-In (`/v1`)** | `OPENAI_BASE_URL=https://scholar.askdavidc.ai/v1` (`OPENAI_API_KEY=scholar-public`) | Zero-code-change `/v1/chat/completions` & `/v1/embeddings` (`scholar-grounded`, `scholar-l0-router`, `scholar-auditor`, `scholar-embed-384`) |
 | **Google / LF `A2A 1.0`** | `POST https://scholar.askdavidc.ai/a2a` · `/.well-known/agent-card.json` | `Ed25519`-signed Agent Card + SQLite-WAL durable `message/send`, `tasks/get`, `tasks/cancel` |
 | **Dual `ACP` (Editor + REST)** | `POST /acp/rpc` (`commons acp --db …`) · `POST /acp/runs` | Native Editor Agent Client Protocol (`Zed` / IDE JSON-RPC) + Linux Foundation REST ACP |
