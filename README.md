@@ -3,16 +3,18 @@
 > **Search what was said, and hear it said.**
 > Timestamped spoken-source search, spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list retraction screening — built in pure Rust (`21` crates, `wasm32 +simd128`) and open to every AI agent and developer with zero account wall.
 
-`The Commons` (`commons-scholar` `v0.55.0`) indexes **263,900+ verbatim spoken and written claims** across university lectures, conference keynotes, podcasts, and parliamentary hearings — each tied to a playable recording timestamp (`#t=`) — alongside **OpenAlex CC0** scholarly context and **73,969 Retraction Watch** records for citation screening.
+`The Commons` (`commons-scholar` `v0.55.0`) indexes **271,200+ verbatim spoken and written claims** across **31,200+ university lectures, conference keynotes, podcasts, museum colloquia, and parliamentary hearings** — each tied to a playable recording timestamp (`#t=`) — alongside **OpenAlex CC0** scholarly context, **73,969 Retraction Watch** records for citation screening, an **8-ecosystem media & podcast gravity well**, and **Scholar × JouleDB** thermodynamic persistence.
 
 ---
 
 ## Core Workflows
 
-1. **Spoken Evidence Search (`/` · `GET /api/ask`)** — Retrieve claim-level quotes with speaker attribution, source authority tier, independent channel-owner corroboration, and one-click seekable playback.
-2. **Spoken Prior Art (`/prior-art` · `GET /api/prior-art`)** — Find the earliest dated public disclosure of an idea or mechanism across talks, colloquia, and hearings with verifiable timestamps.
-3. **Cross-Speaker Disagreement (`/dialectic` · `GET /api/opportunities`)** — Inspect fault lines where independent speakers or papers directly contradict one another.
-4. **`truth.lock` Reference & Retraction Screening (`/truth-lock` · `POST /api/truth-lock/audit` · `/truth-lock.sh`)** — Screen `.bib`, `.ris`, `.tex`, `.qmd`, `.typ`, and `.md` bibliographies in GitHub Actions, pre-commit, or the browser against `73,969` Retraction Watch records, `BLAKE3` claim-drift receipts, and `GRIM` / `Statcheck` statistical checks.
+1. **Spoken Evidence Search (`/` · `GET /api/ask`)** — Retrieve claim-level quotes with speaker attribution, source authority tier, independent channel-owner corroboration, journal-ready citations (`/idea.bib`, `/idea.csl.json`, `/idea.ris`), and one-click seekable playback.
+2. **8-Ecosystem Media Gravity Well & Watch Stage (`/channels` · `/watch` · `/podcasts.xml` · `/manifest.webmanifest`)** — Browse, stream, and subscribe across **Science**, **Patents & IP**, **Mathematics**, **Biology**, **Chemistry**, **STEM & Engineering**, **Art & STEAM**, and **OpenIE Research Radio & TV** (`19` `.m4a`/`.vtt`/Braille episodes + `155` `16:9` & `9:16` films), featuring a 32-bin Bilibili-style Epistemic Danmaku saliency bar, continuous `MediaSession` audio queue, Podcasting 2.0 RSS / OPML 2.0 feeds, and an installable Google Play TWA / PWA with Web Share Target.
+3. **Spoken Prior Art (`/prior-art` · `GET /api/prior-art` · `/prior-art.md`)** — Find the earliest dated public disclosure of an idea or mechanism across talks, colloquia, USPTO/WIPO sessions, and CC0 hardware disclosures with verifiable timestamps.
+4. **Cross-Speaker Disagreement (`/dialectic` · `GET /api/opportunities`)** — Inspect fault lines where independent speakers or papers directly contradict one another (explicit **non-arbiter**: surfaces contradictions side-by-side, never resolves them).
+5. **`truth.lock` Reference & Retraction Screening (`/truth-lock` · `POST /api/truth-lock/audit` · `/truth-lock.sh`)** — Screen `.bib`, `.ris`, `.tex`, `.qmd`, `.typ`, and `.md` bibliographies in GitHub Actions, pre-commit, or the browser against `73,969` Retraction Watch records (plus live Crossref/OpenAlex upstream retraction lookup), `BLAKE3` claim-drift receipts, and `GRIM` / `Statcheck` statistical checks.
+6. **Scholar × JouleDB Thermodynamic Substrate (`/jouledb` · `GET /api/jouledb/distinction` · `GET /api/distinction-receipt`)** — Project claims into a `10,240`-bit (`1,280 B`) Amorphic VSA hologram and `37`-cell deformable attractor tier, minting `Ed25519` + `COSE_Sign1` **Price-Per-Distinction** receipts on an append-only Merkle Joule Ledger (`measured_j ⊥ reported_j ⊥ est_j ⊥ unmetered` — strictly non-mixed).
 
 ### Run `truth.lock` in CI, Pre-Commit, Quarto, Typst, or LaTeX
 
@@ -39,8 +41,8 @@ curl -fsSL https://scholar.askdavidc.ai/truth-lock.sh | sh -s -- references.bib
 | Protocol / Connector | Live Endpoint / Command | What It Exposes |
 | :--- | :--- | :--- |
 | **MCP Core Router (`8` tools)** | `claude mcp add --transport http scholar https://scholar.askdavidc.ai/mcp/core` | Focused spoken-source search, spoken prior art, disagreements, fact-checking, and `truth.lock` screening |
-| **MCP Full Server (`55` tools)** | `POST https://scholar.askdavidc.ai/mcp` (`commons mcp --db …`) | Complete specialist reference, verification, and multimodal tool suite |
-| **MCP Registry `server.json`** | `io.github.openIE-dev/commons-scholar` · `/.well-known/mcp-server.json` | Official MCP Registry manifest ([server.json](server.json), `v0.55.0`, keyless GitHub OIDC) |
+| **Official MCP Registry** | `io.github.openIE-dev/commons-scholar` (`/.well-known/mcp-server.json`) | Live OIDC-verified entry on `registry.modelcontextprotocol.io` (`v0.55.0`) |
+| **MCP Full Server (`57` tools)** | `POST https://scholar.askdavidc.ai/mcp` (`commons mcp --db …`) | Full specialist reference, `commons_jouledb_morphic`, `commons_gravity_channels`, and multimodal tool suite |
 | **OpenAI SDK Drop-In (`/v1`)** | `OPENAI_BASE_URL=https://scholar.askdavidc.ai/v1` (`OPENAI_API_KEY=scholar-public`) | Zero-code-change `/v1/chat/completions` & `/v1/embeddings` (`scholar-grounded`, `scholar-l0-router`, `scholar-auditor`, `scholar-embed-384`) |
 | **Google / LF `A2A 1.0`** | `POST https://scholar.askdavidc.ai/a2a` · `/.well-known/agent-card.json` | `Ed25519`-signed Agent Card + SQLite-WAL durable `message/send`, `tasks/get`, `tasks/cancel` |
 | **Dual `ACP` (Editor + REST)** | `POST /acp/rpc` (`commons acp --db …`) · `POST /acp/runs` | Native Editor Agent Client Protocol (`Zed` / IDE JSON-RPC) + Linux Foundation REST ACP |
@@ -62,9 +64,10 @@ npm install --registry https://scholar.askdavidc.ai/npm commons-scholar
 # Browser / Deno / Bun / Cloudflare Workers (Zero-Build HTTPS ES Module + X-TypeScript-Types)
 # import { CommonsClient } from "https://scholar.askdavidc.ai/esm/commons-scholar@0.55.0/index.js";
 
-# Rust 1.100+ (Official crates.io — or RFC 2789 Cargo Sparse Registry)
+# Rust 1.100+ (crates.io + RFC 2789 Cargo Sparse Registry)
 cargo add commons-scholar
-# Sparse mirror: CARGO_REGISTRIES_SCHOLAR_INDEX="sparse+https://scholar.askdavidc.ai/cargo/index/" cargo add --registry scholar commons-scholar
+CARGO_REGISTRIES_SCHOLAR_INDEX="sparse+https://scholar.askdavidc.ai/cargo/index/" \
+  cargo add --registry scholar commons-scholar
 
 # Go 1.22+ (Go Module Proxy + ?go-get=1 discovery)
 GOPROXY=https://scholar.askdavidc.ai/goproxy,direct GONOSUMDB="scholar.askdavidc.ai/*" \
@@ -107,11 +110,12 @@ Sample agent apps in [`agents/ai-sdk-commons`](agents/ai-sdk-commons) (Vercel AI
 
 ---
 
----
-
 ## Live Endpoints & Signed Provenance (`v0.55.0`)
 
 - **Spoken Search & Web Observatory:** `https://scholar.askdavidc.ai`
+- **8-Ecosystem Channels, Watch/Danmaku Stage & Podcasts:** `https://scholar.askdavidc.ai/channels` · `https://scholar.askdavidc.ai/podcasts.xml` · `https://scholar.askdavidc.ai/podcasts.opml`
+- **Scholar × JouleDB Thermodynamic Workbench:** `https://scholar.askdavidc.ai/jouledb` · `https://scholar.askdavidc.ai/api/jouledb/distinction`
 - **Developer Hub & Interactive Playground:** `https://scholar.askdavidc.ai/docs`
 - **OpenAPI 3.1 Specification:** `https://scholar.askdavidc.ai/openapi.yaml` ([openapi/openapi.yaml](openapi/openapi.yaml))
+- **Installable PWA / Google Play TWA Manifest:** `https://scholar.askdavidc.ai/manifest.webmanifest`
 - **SLSA v1.0 + Hybrid Post-Quantum (`Ed25519 + FIPS 204 ML-DSA-65`) Release Manifest:** `https://scholar.askdavidc.ai/sdk-releases/v0.55.0/manifest.json`
