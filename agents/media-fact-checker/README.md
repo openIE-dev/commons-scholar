@@ -29,6 +29,9 @@ Example verdict (real output):
 | `commons_get_idea` | one grounded idea — the encoding unit (statement, quote, seekable locator, modality) |
 | `commons_living` | newest spoken/written ideas in the commons |
 | `commons_stats` | size of the commons |
+| `commons_gravity_channels` | 8-ecosystem channels, Danmaku Watch stage & Podcasting 2.0 feeds (on `/mcp`) |
+| `commons_jouledb_morphic` | `10,240`-bit Amorphic VSA & signed Price-Per-Distinction receipts (on `/mcp`) |
+| `commons_publish_deploy` | zero-password Ed25519 handle claim, capsule, disclosure & feed deploy (on `/mcp`) |
 
 ## Install
 

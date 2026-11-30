@@ -31,7 +31,13 @@ for (const hit of res.hits) {
 const prior = await scholar.priorArt("attention mechanism");
 const opps = await scholar.opportunities("scaling laws");
 
-// 3. OpenAI /v1, A2A 1.0, ACP & Function-Calling Toolpacks
+// 3. 8-Ecosystem Channels, JouleDB Receipts, Sandboxed Capsules & truth.lock
+const channels = await scholar.channels();
+const receipt = await scholar.jouledbDistinction("Landauer limit", { top: 4 });
+const caps = await scholar.capsules({ ecosystem: "science" });
+const lock = await scholar.truthLockAudit("10.1147/rd.53.0183");
+
+// 4. OpenAI /v1, A2A 1.0, ACP & Function-Calling Toolpacks
 const tools = await scholar.toolpack("openai");
 const chat = await scholar.chatCompletions("Audit Landauer limit at 300 K");
 ```

@@ -1,4 +1,4 @@
-# Commons Scholar — Native R SDK v0.48.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.55.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
 SCHOLAR_SDK_VERSION <- "0.55.0"
@@ -7,8 +7,8 @@ scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
 }
 
-scholar_get_raw <- function(route, query = list()) {
-  base <- sub("/+$", "", scholar_base_url())
+scholar_get_raw <- function(route, query = list(), base_url = scholar_base_url()) {
+  base <- sub("/+$", "", base_url)
   path <- if (startsWith(route, "/")) route else paste0("/", route)
   qs <- ""
   if (length(query) > 0) {
@@ -33,9 +33,11 @@ scholar_parse <- function(raw_json) {
   }
 }
 
-scholar_ask <- function(q, top = 6L) {
-  scholar_parse(scholar_get_raw("/api/ask", list(q = q, top = as.integer(top))))
+scholar_ask <- function(q, top = 6L, base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/ask", list(q = q, top = as.integer(top)), base_url = base_url))
 }
+
+commons_scholar_ask <- scholar_ask
 
 scholar_handbook_df <- function(q = "", domain = "") {
   raw_csv <- scholar_get_raw("/api/reference/handbook", list(q = q, domain = domain, format = "csv"))
@@ -77,4 +79,18 @@ scholar_training_commons <- function(q = "") {
 
 scholar_sdk_registry <- function() {
   scholar_reference("sdk-registry", q = "")
+}
+
+scholar_channels <- function(slug = "", base_url = scholar_base_url()) {
+  clean <- sub("^/+|/+$", "", slug)
+  route <- if (nzchar(clean)) paste0("/api/channels/", clean) else "/api/channels"
+  scholar_parse(scholar_get_raw(route, list(), base_url = base_url))
+}
+
+scholar_jouledb_distinction <- function(q, top = 6L, base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/jouledb/distinction", list(q = q, top = as.integer(top)), base_url = base_url))
+}
+
+scholar_capsules <- function(ecosystem = "", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/capsules", list(ecosystem = ecosystem), base_url = base_url))
 }

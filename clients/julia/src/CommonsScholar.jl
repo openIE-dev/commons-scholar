@@ -1,18 +1,18 @@
 """
-CommonsScholar — Zero-External-Dependency Native Julia SDK (`CommonsScholar.jl`, v0.48.0)
+CommonsScholar — Zero-External-Dependency Native Julia SDK (`CommonsScholar.jl`, v0.55.0)
 Uses only Julia stdlib `Downloads` + `IOBuffer` for grounded 7-Axis `ask`, `l0_context`,
-OpenAI `/v1/chat/completions`, `A2A 1.0`, `ACP`, `ScholarBench-2026` Leaderboard (`Brier` + `ECE`),
-`OpenAlex Walden` Lineage (`DataCite 4.5`), `Tufa-Micro`, `WAI1-TUFA`, and `Croissant 1.1` Training Commons.
+8-Ecosystem `channels`, `jouledb_distinction`, `capsules`, OpenAI `/v1/chat/completions`,
+`A2A 1.0`, `ACP`, `ScholarBench-2026` Leaderboard, and `OpenAlex Walden` Lineage.
 """
 module CommonsScholar
 
 using Downloads
 
-export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask_raw, l0_context_raw,
+export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask, ask_raw, l0_context_raw,
        chat_completions_raw, a2a_send_raw, acp_run_raw, reference_raw,
        scholar_bench_raw, scholar_bench_leaderboard_raw, walden_lineage_raw,
        tufazip_codec_raw, wai1_tufa_archive_raw, multimodal_mdl_scheduler_raw, training_commons_raw,
-       sdk_registry_raw
+       sdk_registry_raw, channels_raw, jouledb_distinction_raw, capsules_raw, prior_art_raw
 
 const SDK_VERSION = "0.55.0"
 
@@ -21,6 +21,8 @@ Base.@kwdef struct ScholarClient
     bearer_token::Union{Nothing,String} = nothing
     timeout_s::Float64 = 30.0
 end
+
+ScholarClient(url::AbstractString) = ScholarClient(base_url=String(url))
 
 function _percent_encode(s::AbstractString)::String
     io = IOBuffer()
@@ -117,5 +119,19 @@ training_commons_raw(c::ScholarClient; q::AbstractString="") =
 
 sdk_registry_raw(c::ScholarClient) =
     reference_raw(c, "sdk-registry")
+
+ask(c::ScholarClient, q::AbstractString; top::Int=6) = ask_raw(c, q; top=top)
+
+prior_art_raw(c::ScholarClient, q::AbstractString; n::Int=12) =
+    get_raw(c, "/api/prior-art"; params=["q" => String(q), "n" => string(n)])
+
+channels_raw(c::ScholarClient; slug::AbstractString="") =
+    isempty(strip(String(slug), '/')) ? get_raw(c, "/api/channels") : get_raw(c, "/api/channels/" * strip(String(slug), '/'))
+
+jouledb_distinction_raw(c::ScholarClient, q::AbstractString; top::Int=6) =
+    get_raw(c, "/api/jouledb/distinction"; params=["q" => String(q), "top" => string(top)])
+
+capsules_raw(c::ScholarClient; ecosystem::AbstractString="") =
+    get_raw(c, "/api/capsules"; params=["ecosystem" => String(ecosystem)])
 
 end # module

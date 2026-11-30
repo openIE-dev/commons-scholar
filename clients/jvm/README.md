@@ -9,3 +9,11 @@ Repository URL: `https://scholar.askdavidc.ai/maven` (`ai.openie.scholar:commons
 ```bash
 curl -fsSL https://scholar.askdavidc.ai/sdk/jvm -o CommonsScholarClient.java
 ```
+
+```java
+var client = new ai.openie.scholar.CommonsScholarClient("https://scholar.askdavidc.ai");
+String askJson = client.askRaw("Landauer limit", 5);
+String channelsJson = client.channelsRaw("biology");
+String receiptJson = client.jouleDbDistinctionRaw("reversible computing", 4);
+String capsulesJson = client.capsulesRaw("science");
+```

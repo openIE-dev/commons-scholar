@@ -1,4 +1,4 @@
-// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.48.0)
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.55.0)
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -107,4 +107,28 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> SdkRegistryAsync(CancellationToken ct = default) =>
         ReferenceAsync("sdk-registry", "", null, ct);
+
+    public Task<JsonDocument> PriorArtAsync(string query, int n = 12, CancellationToken ct = default) =>
+        GetJsonAsync("/api/prior-art", new Dictionary<string, string> { ["q"] = query, ["n"] = n.ToString() }, ct);
+
+    public Task<JsonDocument> TruthLockAuditAsync(string refs, CancellationToken ct = default) =>
+        PostJsonAsync("/api/truth-lock/audit", new { refs }, ct);
+
+    public Task<JsonDocument> ChannelsAsync(string query = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/channels", new Dictionary<string, string> { ["q"] = query }, ct);
+
+    public Task<JsonDocument> ChannelAsync(string slug, string query = "", int limit = 24, CancellationToken ct = default) =>
+        GetJsonAsync("/api/channels/" + slug.Trim('/'), new Dictionary<string, string> { ["q"] = query, ["limit"] = limit.ToString() }, ct);
+
+    public Task<JsonDocument> WatchAsync(string mediaId, string channel = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/watch", new Dictionary<string, string> { ["v"] = mediaId, ["ch"] = channel }, ct);
+
+    public Task<JsonDocument> JouleDbDistinctionAsync(string query, int top = 6, CancellationToken ct = default) =>
+        GetJsonAsync("/api/jouledb/distinction", new Dictionary<string, string> { ["q"] = query, ["top"] = top.ToString() }, ct);
+
+    public Task<JsonDocument> CapsulesAsync(string ecosystem = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/capsules", new Dictionary<string, string> { ["ecosystem"] = ecosystem }, ct);
+
+    public Task<JsonDocument> IdentityAsync(string handle, CancellationToken ct = default) =>
+        GetJsonAsync("/api/identity/" + handle.Trim().TrimStart('@'), null, ct);
 }

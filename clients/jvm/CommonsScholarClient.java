@@ -1,4 +1,4 @@
-// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.48.0
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.55.0
 package ai.openie.scholar;
 
 import java.io.IOException;
@@ -92,5 +92,25 @@ public final class CommonsScholarClient {
 
     public String sdkRegistryRaw() throws IOException, InterruptedException {
         return referenceRaw("sdk-registry", "");
+    }
+
+    public String priorArtRaw(String query, int n) throws IOException, InterruptedException {
+        String q = URLEncoder.encode(query == null ? "" : query, StandardCharsets.UTF_8);
+        return getRaw("/api/prior-art?q=" + q + "&n=" + n);
+    }
+
+    public String channelsRaw(String slug) throws IOException, InterruptedException {
+        String clean = slug == null ? "" : slug.replaceAll("^/+|/+$", "");
+        return clean.isEmpty() ? getRaw("/api/channels") : getRaw("/api/channels/" + clean);
+    }
+
+    public String jouleDbDistinctionRaw(String query, int top) throws IOException, InterruptedException {
+        String q = URLEncoder.encode(query == null ? "" : query, StandardCharsets.UTF_8);
+        return getRaw("/api/jouledb/distinction?q=" + q + "&top=" + top);
+    }
+
+    public String capsulesRaw(String ecosystem) throws IOException, InterruptedException {
+        String e = URLEncoder.encode(ecosystem == null ? "" : ecosystem, StandardCharsets.UTF_8);
+        return getRaw("/api/capsules?ecosystem=" + e);
     }
 }

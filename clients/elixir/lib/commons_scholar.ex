@@ -1,9 +1,8 @@
 defmodule CommonsScholar do
   @moduledoc """
-  Zero-dependency Native Elixir / OTP BEAM client v0.48.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
-  Uses OTP `:httpc` for grounded 7-Axis Ask, L0 Competence, OpenAI `/v1`, A2A 1.0, ACP,
-  ScholarBench-2026 Leaderboard (`Brier` + `ECE`), OpenAlex Walden Lineage (`DataCite 4.5`),
-  Tufa-Micro Codec, WAI1-TUFA R2 Shards, and Croissant 1.1 Training Commons APIs.
+  Zero-dependency Native Elixir / OTP BEAM client v0.55.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
+  Uses OTP `:httpc` for grounded 7-Axis Ask, 8-Ecosystem Channels, JouleDB Price-Per-Distinction Receipts,
+  Sandboxed Capsules, Spoken Prior Art, OpenAI `/v1`, A2A 1.0, ACP, ScholarBench-2026, and Walden Lineage APIs.
   """
 
   @sdk_version "0.55.0"
@@ -82,5 +81,24 @@ defmodule CommonsScholar do
 
   def sdk_registry_raw(base_url \\ @default_base) do
     reference_raw("sdk-registry", "", base_url)
+  end
+
+  def ask(query, opts \\ []) when is_list(opts) do
+    top = Keyword.get(opts, :top, 6)
+    base_url = Keyword.get(opts, :base_url, @default_base)
+    ask_raw(query, top, base_url)
+  end
+
+  def channels_raw(slug \\ "", base_url \\ @default_base) do
+    clean = String.trim(slug, "/")
+    if clean == "", do: get_raw("/api/channels", [], base_url), else: get_raw("/api/channels/" <> clean, [], base_url)
+  end
+
+  def jouledb_distinction_raw(query, top \\ 6, base_url \\ @default_base) do
+    get_raw("/api/jouledb/distinction", [q: query, top: Integer.to_string(top)], base_url)
+  end
+
+  def capsules_raw(ecosystem \\ "", base_url \\ @default_base) do
+    get_raw("/api/capsules", [ecosystem: ecosystem], base_url)
   end
 end

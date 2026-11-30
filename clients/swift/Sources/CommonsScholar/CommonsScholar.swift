@@ -1,8 +1,10 @@
-// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.48.0 (macOS / iOS / visionOS / Linux)
+// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.55.0 (macOS / iOS / visionOS / Linux)
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
+
+public typealias ScholarClient = CommonsScholarClient
 
 public struct CommonsScholarClient: Sendable {
     public static let sdkVersion = "0.55.0"
@@ -13,6 +15,10 @@ public struct CommonsScholarClient: Sendable {
         let trimmed = baseURLString.trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
         self.baseURL = URL(string: trimmed.isEmpty ? "https://scholar.askdavidc.ai" : trimmed)!
         self.bearerToken = bearerToken
+    }
+
+    public init(baseUrl: String, bearerToken: String? = nil) {
+        self.init(baseURLString: baseUrl, bearerToken: bearerToken)
     }
 
     public func buildURL(route: String, queryItems: [URLQueryItem] = []) -> URL {
@@ -119,5 +125,34 @@ public struct CommonsScholarClient: Sendable {
 
     public func sdkRegistry() async throws -> [String: Any] {
         try await reference("sdk-registry")
+    }
+
+    public func stats() async throws -> [String: Any] {
+        try await getJSON(route: "/api/stats")
+    }
+
+    public func priorArt(_ query: String, n: Int = 12) async throws -> [String: Any] {
+        try await getJSON(route: "/api/prior-art", queryItems: [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "n", value: String(n)),
+        ])
+    }
+
+    public func channels(slug: String = "") async throws -> [String: Any] {
+        let clean = slug.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return try await getJSON(route: clean.isEmpty ? "/api/channels" : "/api/channels/\(clean)")
+    }
+
+    public func jouledbDistinction(_ query: String, top: Int = 6) async throws -> [String: Any] {
+        try await getJSON(route: "/api/jouledb/distinction", queryItems: [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "top", value: String(top)),
+        ])
+    }
+
+    public func capsules(ecosystem: String = "") async throws -> [String: Any] {
+        try await getJSON(route: "/api/capsules", queryItems: [
+            URLQueryItem(name: "ecosystem", value: ecosystem),
+        ])
     }
 }

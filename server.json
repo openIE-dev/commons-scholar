@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.openIE-dev/commons-scholar",
-  "title": "Commons Scholar — Spoken-Source Search, Prior Art & Reference Auditor",
-  "description": "Spoken-source search with timestamps, spoken prior art, disagreements, and truth.lock DOI audit.",
+  "title": "Commons Scholar — Spoken Search, Channels, Capsules, JouleDB & truth.lock",
+  "description": "Spoken search, 8-domain channels, capsules, Ed25519 publish, JouleDB & truth.lock audit.",
   "version": "0.55.0",
   "websiteUrl": "https://scholar.askdavidc.ai/docs",
   "repository": {

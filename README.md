@@ -3,7 +3,7 @@
 > **Search what was said, and hear it said.**
 > Timestamped spoken-source search, spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list retraction screening — built in pure Rust (`21` crates, `wasm32 +simd128`) and open to every AI agent and developer with zero account wall.
 
-`The Commons` (`commons-scholar` `v0.55.0`) indexes **271,200+ verbatim spoken and written claims** across **31,200+ university lectures, conference keynotes, podcasts, museum colloquia, and parliamentary hearings** — each tied to a playable recording timestamp (`#t=`) — alongside **OpenAlex CC0** scholarly context, **73,969 Retraction Watch** records for citation screening, an **8-ecosystem media & podcast gravity well**, and **Scholar × JouleDB** thermodynamic persistence.
+`The Commons` (`commons-scholar` `v0.55.0`) indexes **272,400+ verbatim spoken and written claims** across **31,300+ university lectures, conference keynotes, podcasts, museum colloquia, and parliamentary hearings** — each tied to a playable recording timestamp (`#t=`) — alongside **OpenAlex CC0** scholarly context, **73,969 Retraction Watch** records for citation screening, a **two-sided 8-ecosystem media, podcast & interactive capsule gravity well**, and **Scholar × JouleDB** thermodynamic persistence. Responsive across **desktop, laptop, tablet, phone, and spatial headsets** (Meta Quest 3 & Apple Vision Pro).
 
 ---
 
@@ -43,7 +43,7 @@ curl -fsSL https://scholar.askdavidc.ai/truth-lock.sh | sh -s -- references.bib
 | :--- | :--- | :--- |
 | **MCP Core Router (`8` tools)** | `claude mcp add --transport http scholar https://scholar.askdavidc.ai/mcp/core` | Focused spoken-source search, spoken prior art, disagreements, fact-checking, and `truth.lock` screening |
 | **Official MCP Registry** | `io.github.openIE-dev/commons-scholar` (`/.well-known/mcp-server.json`) | Live OIDC-verified entry on `registry.modelcontextprotocol.io` (`v0.55.0`) |
-| **MCP Full Server (`57` tools)** | `POST https://scholar.askdavidc.ai/mcp` (`commons mcp --db …`) | Full specialist reference, `commons_jouledb_morphic`, `commons_gravity_channels`, and multimodal tool suite |
+| **MCP Full Server (`59` tools)** | `POST https://scholar.askdavidc.ai/mcp` (`commons mcp --db …`) | Full specialist reference, `commons_gravity_channels`, `commons_jouledb_morphic`, `commons_publish_deploy`, and multimodal tool suite |
 | **OpenAI SDK Drop-In (`/v1`)** | `OPENAI_BASE_URL=https://scholar.askdavidc.ai/v1` (`OPENAI_API_KEY=scholar-public`) | Zero-code-change `/v1/chat/completions` & `/v1/embeddings` (`scholar-grounded`, `scholar-l0-router`, `scholar-auditor`, `scholar-embed-384`) |
 | **Google / LF `A2A 1.0`** | `POST https://scholar.askdavidc.ai/a2a` · `/.well-known/agent-card.json` | `Ed25519`-signed Agent Card + SQLite-WAL durable `message/send`, `tasks/get`, `tasks/cancel` |
 | **Dual `ACP` (Editor + REST)** | `POST /acp/rpc` (`commons acp --db …`) · `POST /acp/runs` | Native Editor Agent Client Protocol (`Zed` / IDE JSON-RPC) + Linux Foundation REST ACP |
@@ -111,13 +111,24 @@ Sample agent apps in [`agents/ai-sdk-commons`](agents/ai-sdk-commons) (Vercel AI
 
 ---
 
-## Live Endpoints & Signed Provenance (`v0.55.0`)
+## Local Build, Packaging & Verification
 
-- **Spoken Search & Web Observatory:** `https://scholar.askdavidc.ai`
-- **Zero-Password Identity & Publish Studio:** `https://scholar.askdavidc.ai/publish` · `https://scholar.askdavidc.ai/play` · `commons login --handle @your-lab` · `commons publish`
-- **8-Ecosystem Channels, Watch/Danmaku Stage & Podcasts:** `https://scholar.askdavidc.ai/channels` · `https://scholar.askdavidc.ai/podcasts.xml` · `https://scholar.askdavidc.ai/podcasts.opml`
-- **Scholar × JouleDB Thermodynamic Workbench:** `https://scholar.askdavidc.ai/jouledb` · `https://scholar.askdavidc.ai/api/jouledb/distinction`
-- **Developer Hub & Interactive Playground:** `https://scholar.askdavidc.ai/docs`
-- **OpenAPI 3.1 Specification:** `https://scholar.askdavidc.ai/openapi.yaml` ([openapi/openapi.yaml](openapi/openapi.yaml))
-- **Installable PWA / Google Play TWA Manifest:** `https://scholar.askdavidc.ai/manifest.webmanifest`
-- **SLSA v1.0 + Hybrid Post-Quantum (`Ed25519 + FIPS 204 ML-DSA-65`) Release Manifest:** `https://scholar.askdavidc.ai/sdk-releases/v0.55.0/manifest.json`
+```bash
+cd rust
+RUSTFLAGS="-C target-feature=+simd128" wasm-pack build crates/commons-wasm --target web --release --out-dir ../commons-cli/src/wasm_pkg
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+
+# Package & sign all 13 SDKs + hosted registry artifacts (SLSA v1.0 Ed25519 + FIPS 204 ML-DSA-65):
+cd ..
+bash scripts/package-sdk-releases.sh
+bash scripts/sdk-conformance-harness.sh
+
+# Run local server & Developer Hub (/docs):
+cargo run --manifest-path rust/Cargo.toml --release -p commons-cli -- serve --db data/commons.hdb --port 8788
+
+# Run the Headless Chrome CDP E2E & Hardware Verification Suite:
+node scripts/browser-360-audit.mjs https://scholar.askdavidc.ai
+```
+
+Operations and cloud deployment runbook: [OPERATIONS.md](OPERATIONS.md) · [deploy/README.md](deploy/README.md) · Rights & fair-use posture: [rights_and_licensing.md](rights_and_licensing.md) · Live API & protocol playground: **`https://scholar.askdavidc.ai/docs`**.

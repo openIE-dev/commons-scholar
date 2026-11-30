@@ -23,14 +23,20 @@ scholar = CommonsScholarClient("https://scholar.askdavidc.ai")
 
 # 1. Search timestamped spoken claims with verbatim quotes & playable links
 ans = scholar.ask("reversible computing energy dissipation", top=5)
-for hit in ans.hits:
-    print(hit.speaker, hit.citation, hit.quote)
+for hit in ans["hits"]:
+    print(hit.get("speaker"), hit.get("citation"), hit.get("quote"))
 
-# 2. Spoken prior-art timeline & cross-speaker disagreements
+# 2. Spoken prior-art timeline, cross-speaker disagreements & truth.lock audit
 prior = scholar.prior_art("rotary position embedding")
 contested = scholar.opportunities("scaling laws")
+audit = scholar.truth_lock_audit("10.1147/rd.53.0183")
 
-# 3. OpenAI /v1, Google/LF A2A 1.0, ACP & Calibration Benchmarks
+# 3. 8-Ecosystem Channels, JouleDB Price-Per-Distinction & Sandboxed Capsules
+channels = scholar.channels()
+receipt = scholar.jouledb_distinction("Landauer limit", top=4)
+caps = scholar.capsules(ecosystem="science")
+
+# 4. OpenAI /v1, Google/LF A2A 1.0, ACP & Calibration Benchmarks
 chat = scholar.chat_completions("What is the Landauer limit at 300 K?")
 a2a = scholar.a2a_send("Find spoken sources on sparse mixture of experts")
 lb = scholar.scholar_bench_leaderboard()

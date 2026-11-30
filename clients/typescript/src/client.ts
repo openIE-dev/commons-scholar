@@ -318,7 +318,7 @@ export class CommonsClient {
     return this.getJson(`/api/tools/${provider}.json`, {}, signal);
   }
 
-  /** Direct REST webhook invocation of any of the 51 Scholar MCP tools (`POST /api/tools/invoke`). */
+  /** Direct REST webhook invocation of any of the 58 Scholar MCP tools (`POST /api/tools/invoke`). */
   invokeTool(
     name: string,
     args: Record<string, unknown> = {},
@@ -415,5 +415,113 @@ export class CommonsClient {
     const body =
       typeof refsOrPayload === "string" ? { refs: refsOrPayload } : refsOrPayload;
     return this.postJson("/api/truth-lock/audit", body, signal);
+  }
+
+  /** Search local + OpenAlex CC0 scholarly works (`GET /api/works`). */
+  works(
+    query: string,
+    opts: { partner?: boolean; n?: number; signal?: AbortSignal } = {},
+  ): Promise<Record<string, unknown>> {
+    return this.getJson("/api/works", { q: query, partner: flag(opts.partner ?? true), n: opts.n }, opts.signal);
+  }
+
+  /** List all 8 Scholar Ecosystem Channels (`GET /api/channels`). */
+  channels(opts: { q?: string; signal?: AbortSignal } = {}): Promise<Record<string, unknown>> {
+    return this.getJson("/api/channels", { q: opts.q }, opts.signal);
+  }
+
+  /** Fetch one ecosystem channel (`science`, `patents`, `math`, `biology`, `chemistry`, `stem`, `art`, `radio-tv`). */
+  channel(
+    slug: string,
+    opts: { q?: string; limit?: number; signal?: AbortSignal } = {},
+  ): Promise<Record<string, unknown>> {
+    const clean = slug.replace(/^\/+|\/+$/g, "");
+    return this.getJson(`/api/channels/${clean}`, { q: opts.q, limit: opts.limit }, opts.signal);
+  }
+
+  /** Fetch Watch/Listen stage metadata, timestamped claims & 32-bin Epistemic Danmaku curve (`GET /api/watch`). */
+  watch(
+    opts: { mediaId?: string; url?: string; channel?: string; signal?: AbortSignal },
+  ): Promise<Record<string, unknown>> {
+    return this.getJson("/api/watch", { v: opts.mediaId, url: opts.url, ch: opts.channel }, opts.signal);
+  }
+
+  /** Mint a Scholar x JouleDB Price-Per-Distinction receipt (`GET /api/jouledb/distinction`). */
+  jouledbDistinction(
+    query: string,
+    opts: { top?: number; signal?: AbortSignal } = {},
+  ): Promise<Record<string, unknown>> {
+    return this.getJson("/api/jouledb/distinction", { q: query, top: opts.top }, opts.signal);
+  }
+
+  /** Fetch cross-repo JCR-1 COSE_Sign1 Price-Per-Distinction receipt (`GET /api/distinction-receipt`). */
+  distinctionReceipt(
+    query: string,
+    opts: { top?: number; signal?: AbortSignal } = {},
+  ): Promise<Record<string, unknown>> {
+    return this.getJson("/api/distinction-receipt", { q: query, top: opts.top }, opts.signal);
+  }
+
+  /** Inspect 10,240-bit Amorphic VSA hologram & 37-attractor basin (`GET /api/jouledb/amorphic`). */
+  jouledbAmorphic(query = "reversible computing", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/jouledb/amorphic", { q: query }, signal);
+  }
+
+  /** Map OpenIE Research Radio, TV & Bilibili seams (`GET /api/jouledb/seams`). */
+  jouledbSeams(seam = "all", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/jouledb/seams", { seam }, signal);
+  }
+
+  /** Audit the persistent Merkle Joule Ledger (`GET /api/jouledb/ledger`). */
+  jouledbLedger(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/jouledb/ledger", {}, signal);
+  }
+
+  /** Inspect cryptographic Ed25519 handle lock & BLAKE3 audit root (`GET /api/identity/<handle>`). */
+  identity(handle: string, signal?: AbortSignal): Promise<Record<string, unknown>> {
+    const clean = handle.trim().replace(/^@+/, "");
+    return this.getJson(`/api/identity/${clean}`, {}, signal);
+  }
+
+  /** Claim a zero-password Ed25519 @handle (`POST /api/identity/claim`). */
+  claimIdentity(
+    body: { handle: string; pubkey_hex: string; sig_hex: string; display_name?: string },
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/identity/claim", body, signal);
+  }
+
+  /** List interactive Science/Math/Bio/Chem/Patent/Art capsules (`GET /api/capsules`). */
+  capsules(
+    opts: { ecosystem?: string; handle?: string; signal?: AbortSignal } = {},
+  ): Promise<Record<string, unknown>> {
+    return this.getJson("/api/capsules", { ecosystem: opts.ecosystem, handle: opts.handle }, opts.signal);
+  }
+
+  /** Fetch creator or lab channel JSON (`GET /api/u/<handle>`). */
+  creatorChannel(handle: string, signal?: AbortSignal): Promise<Record<string, unknown>> {
+    const clean = handle.trim().replace(/^@+/, "");
+    return this.getJson(`/api/u/${clean}`, {}, signal);
+  }
+
+  /** Fetch signed §102 defensive prior-art disclosure JSON (`GET /api/disclosure/<cid>`). */
+  disclosure(cid: string, signal?: AbortSignal): Promise<Record<string, unknown>> {
+    const clean = cid.replace(/^\/+|\/+$/g, "");
+    return this.getJson(`/api/disclosure/${clean}`, {}, signal);
+  }
+
+  /** Deploy an opaque-origin CSP-sandboxed interactive HTML5/Wasm capsule (`POST /api/publish/capsule`). */
+  publishCapsule(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.postJson("/api/publish/capsule", body, signal);
+  }
+
+  /** Deposit a signed §102 defensive prior-art disclosure (`POST /api/publish/disclosure`). */
+  publishDisclosure(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.postJson("/api/publish/disclosure", body, signal);
+  }
+
+  /** Deploy a Podcast RSS or lecture media stream (`POST /api/publish/feed`). */
+  publishFeed(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.postJson("/api/publish/feed", body, signal);
   }
 }

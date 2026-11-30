@@ -1,16 +1,20 @@
 openapi: 3.1.0
 info:
-  title: The Commons (Commons Scholar) — Spoken-Evidence, Prior-Art, Reference Audit & Ecosystem API
+  title: The Commons (Commons Scholar) — Spoken-Evidence, Gravity Well, Publish Studio, JouleDB & Ecosystem API
   description: |
     Timestamped spoken-source search across lectures, talks, podcasts, and parliamentary hearings,
+    8-ecosystem channels (`science`, `patents`, `math`, `biology`, `chemistry`, `stem`, `art`, `radio-tv`) &
+    Bilibili-style 32-bin Epistemic Danmaku Watch stage (`/channels`, `/watch`, `/podcasts.xml`, `/podcasts.opml`, `/manifest.webmanifest`),
+    zero-bloat `Ed25519` handle lock & two-sided Publish Studio (`/publish`, `/play`, `/u/{handle}`, `/disclosure/{cid}`),
+    Scholar × JouleDB `10,240`-bit Amorphic VSA & Price-Per-Distinction receipts (`/jouledb`, `/api/jouledb/distinction`, `/api/distinction-receipt`),
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.55.0`): focused 8-tool MCP (`/mcp/core`), full MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.55.0`): focused 8-tool MCP (`/mcp/core`), full 59-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
-    portable `/SKILL.md`, toolpacks (`/api/tools/*.json`), and 9 hosted package registries (`/api/registries`:
-    `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.55.0/index.js`, `/cargo/index/`, `/goproxy`,
-    `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
+    portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.55.0/index.js`,
+    `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
   version: 0.55.0
   license:
     name: AGPL-3.0
@@ -3255,6 +3259,224 @@ paths:
           content:
             application/json:
               schema: { type: object, additionalProperties: true }
+  /api/publish/media:
+    post:
+      tags: [search]
+      summary: Deploy a public HTTPS media stream with optional WebVTT captions into creator channel + frontier.db
+      operationId: postPublishMedia
+      responses:
+        "200":
+          description: Signed media deployment receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/channels/{slug}:
+    get:
+      tags: [search]
+      summary: Fetch one ecosystem channel (science, patents, math, biology, chemistry, stem, art, radio-tv) with timestamped recordings and shorts
+      operationId: getChannelDetail
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Ecosystem channel detail JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/identity/{handle}:
+    get:
+      tags: [meta]
+      summary: Inspect cryptographic Ed25519 handle lock status, DID URI, and monotonic BLAKE3 audit chain root
+      operationId: getIdentityByHandle
+      parameters:
+        - name: handle
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Sovereign creator identity lock JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/capsules:
+    get:
+      tags: [search]
+      summary: List built-in and creator-deployed interactive Science/Math/Bio/Chem/Patent/Art capsules
+      operationId: getCapsules
+      responses:
+        "200":
+          description: Capsule list JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/u/{handle}:
+    get:
+      tags: [search]
+      summary: Fetch a creator or lab channel profile including DID lock, audit sequence, capsules, disclosures, and RSS feeds
+      operationId: getCreatorChannelApi
+      parameters:
+        - name: handle
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Creator channel JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/disclosure/{cid}:
+    get:
+      tags: [search]
+      summary: Fetch a signed §102 defensive prior-art disclosure certificate JSON by content ID
+      operationId: getDisclosureCertificateApi
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Signed disclosure certificate JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /channels:
+    get:
+      tags: [pages]
+      summary: Server-rendered 8-Ecosystem Media Gravity Well & Continuous Queue HTML page
+      operationId: getChannelsPage
+      responses:
+        "200":
+          description: HTML Channels page
+  /channels/{slug}:
+    get:
+      tags: [pages]
+      summary: Server-rendered single-ecosystem channel HTML page
+      operationId: getChannelSlugPage
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML Channel page
+  /watch:
+    get:
+      tags: [pages]
+      summary: Server-rendered Watch & Listen stage with 32-bin Epistemic Danmaku saliency bar and WebVTT captions
+      operationId: getWatchPage
+      responses:
+        "200":
+          description: HTML Watch Theater page
+  /publish:
+    get:
+      tags: [pages]
+      summary: Zero-bloat Ed25519 Sovereign Identity & Three-Lane Publish Studio HTML page
+      operationId: getPublishStudioPage
+      responses:
+        "200":
+          description: HTML Publish Studio page
+  /play:
+    get:
+      tags: [pages]
+      summary: Interactive Science, Math, Bio, Chem, Patent & Art Capsule Gallery HTML page
+      operationId: getPlayGalleryPage
+      responses:
+        "200":
+          description: HTML Capsule Gallery page
+  /play/{slug}:
+    get:
+      tags: [pages]
+      summary: Opaque-origin CSP-sandboxed interactive capsule stage HTML page
+      operationId: getPlayCapsulePage
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML Capsule Stage page
+  /u/{handle}:
+    get:
+      tags: [pages]
+      summary: Sovereign Creator / Lab Channel HTML page
+      operationId: getCreatorChannelPage
+      parameters:
+        - name: handle
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML Creator Channel page
+  /disclosure/{cid}:
+    get:
+      tags: [pages]
+      summary: Timestamped §102 Defensive Prior-Art Certificate & BibTeX HTML page
+      operationId: getDisclosureCertificatePage
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: HTML Disclosure Certificate page
+  /jouledb:
+    get:
+      tags: [pages]
+      summary: Scholar x JouleDB Amorphic Store & Price-Per-Distinction Workbench HTML page
+      operationId: getJouleDbPage
+      responses:
+        "200":
+          description: HTML JouleDB Workbench page
+  /.well-known/mcp-server.json:
+    get:
+      tags: [meta]
+      summary: Official Model Context Protocol Registry (2025-12-11) server.json manifest
+      operationId: getWellKnownMcpServerJson
+      responses:
+        "200":
+          description: Official MCP Registry server.json
+  /.well-known/assetlinks.json:
+    get:
+      tags: [meta]
+      summary: Android Digital Asset Links for Google Play / TWA verification
+      operationId: getWellKnownAssetLinks
+      responses:
+        "200":
+          description: Digital Asset Links JSON array
+  /SKILL.md:
+    get:
+      tags: [meta]
+      summary: Portable Agent Skill Markdown instructions
+      operationId: getSkillMarkdown
+      responses:
+        "200":
+          description: Agent SKILL.md
+  /llms.txt:
+    get:
+      tags: [meta]
+      summary: Concise LLM discovery index
+      operationId: getLlmsTxt
+      responses:
+        "200":
+          description: llms.txt plain text
+  /llms-full.txt:
+    get:
+      tags: [meta]
+      summary: Full LLM ecosystem, SDK, and endpoint index
+      operationId: getLlmsFullTxt
+      responses:
+        "200":
+          description: llms-full.txt plain text
   /openapi.yaml:
     get:
       tags: [meta]

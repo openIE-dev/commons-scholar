@@ -13,5 +13,9 @@ curl -fsSL https://scholar.askdavidc.ai/install.sh | sh
 ```bash
 scholar ask "reversible computing energy dissipation"
 scholar prior-art "attention mechanism"
+scholar truth-lock references.bib
+scholar channels biology
+scholar jouledb "Landauer limit"
+scholar capsules science
 scholar stats
 ```

@@ -210,3 +210,76 @@ func (c *Client) TufazipCodec(ctx context.Context, query string, customBody any)
 func (c *Client) TrainingCommons(ctx context.Context, query string, customBody any) (map[string]any, error) {
 	return c.Reference(ctx, "training-commons", query, customBody)
 }
+
+func (c *Client) PriorArt(ctx context.Context, query string, n int) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/prior-art", map[string]string{"q": query, "n": fmt.Sprintf("%d", n)}, &res)
+	return res, err
+}
+
+func (c *Client) TruthLockAudit(ctx context.Context, refs string) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/truth-lock/audit", map[string]any{"refs": refs}, &res)
+	return res, err
+}
+
+func (c *Client) Channels(ctx context.Context, query string) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/channels", map[string]string{"q": query}, &res)
+	return res, err
+}
+
+func (c *Client) Channel(ctx context.Context, slug, query string, limit int) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/channels/"+strings.Trim(slug, "/"), map[string]string{"q": query, "limit": fmt.Sprintf("%d", limit)}, &res)
+	return res, err
+}
+
+func (c *Client) Watch(ctx context.Context, mediaID, channelSlug string) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/watch", map[string]string{"v": mediaID, "ch": channelSlug}, &res)
+	return res, err
+}
+
+func (c *Client) JouleDbDistinction(ctx context.Context, query string, top int) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/jouledb/distinction", map[string]string{"q": query, "top": fmt.Sprintf("%d", top)}, &res)
+	return res, err
+}
+
+func (c *Client) DistinctionReceipt(ctx context.Context, query string, top int) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/distinction-receipt", map[string]string{"q": query, "top": fmt.Sprintf("%d", top)}, &res)
+	return res, err
+}
+
+func (c *Client) Capsules(ctx context.Context, ecosystem string) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/capsules", map[string]string{"ecosystem": ecosystem}, &res)
+	return res, err
+}
+
+func (c *Client) Identity(ctx context.Context, handle string) (map[string]any, error) {
+	var res map[string]any
+	clean := strings.TrimLeft(strings.TrimSpace(handle), "@")
+	err := c.GetJSON(ctx, "/api/identity/"+clean, nil, &res)
+	return res, err
+}
+
+func (c *Client) PublishCapsule(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/publish/capsule", payload, &res)
+	return res, err
+}
+
+func (c *Client) PublishDisclosure(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/publish/disclosure", payload, &res)
+	return res, err
+}
+
+func (c *Client) PublishFeed(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/publish/feed", payload, &res)
+	return res, err
+}

@@ -30,3 +30,5 @@ OpenAI-compatible LLM (https://scholar.askdavidc.ai/v1, llama.cpp, Ollama, or Op
 | `list_opportunities` | `/api/opportunities` | Cross-speaker disagreements & emerging angles |
 | `get_idea` | `/api/idea` | Single claim record with quote and seekable URL |
 | `list_living` | `/api/living` | Newest ingested spoken and written claims |
+
+Also compatible with all `v73` `CommonsClient` ecosystem methods (`channels`, `watch`, `jouledbDistinction`, `distinctionReceipt`, `capsules`, `identity`, `publishCapsule`, `publishDisclosure`, `truthLockAudit`).

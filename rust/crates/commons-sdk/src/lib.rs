@@ -29,6 +29,8 @@ pub struct CommonsScholarClient {
     bearer_token: Option<String>,
 }
 
+pub type CommonsClient = CommonsScholarClient;
+
 impl Default for CommonsScholarClient {
     fn default() -> Self {
         Self::new(DEFAULT_BASE_URL)
@@ -315,6 +317,91 @@ impl CommonsScholarClient {
     pub fn rabitq_r2_shard(&self, query: &str) -> Result<Value, SdkError> {
         let params = if query.is_empty() { vec![] } else { vec![("q", query)] };
         self.get_json("/api/reference/rabitq-r2-shard", &params)
+    }
+
+    pub fn prior_art(&self, query: &str, n: usize) -> Result<Value, SdkError> {
+        let n_s = n.to_string();
+        self.get_json("/api/prior-art", &[("q", query), ("n", &n_s)])
+    }
+
+    pub fn opportunities(&self, query: &str, n: usize) -> Result<Value, SdkError> {
+        let n_s = n.to_string();
+        self.get_json("/api/opportunities", &[("q", query), ("n", &n_s)])
+    }
+
+    pub fn truth_lock_audit(&self, refs: &str) -> Result<Value, SdkError> {
+        self.post_json("/api/truth-lock/audit", &json!({ "refs": refs }))
+    }
+
+    pub fn channels(&self, query: &str) -> Result<Value, SdkError> {
+        self.get_json("/api/channels", &[("q", query)])
+    }
+
+    pub fn channel(&self, slug: &str, query: &str, limit: usize) -> Result<Value, SdkError> {
+        let lim_s = limit.to_string();
+        let route = format!("/api/channels/{}", slug.trim_matches('/'));
+        self.get_json(&route, &[("q", query), ("limit", &lim_s)])
+    }
+
+    pub fn watch(&self, media_id: &str, channel: &str) -> Result<Value, SdkError> {
+        self.get_json("/api/watch", &[("v", media_id), ("ch", channel)])
+    }
+
+    pub fn jouledb_distinction(&self, query: &str, top: usize) -> Result<Value, SdkError> {
+        let top_s = top.to_string();
+        self.get_json("/api/jouledb/distinction", &[("q", query), ("top", &top_s)])
+    }
+
+    pub fn distinction_receipt(&self, query: &str, top: usize) -> Result<Value, SdkError> {
+        let top_s = top.to_string();
+        self.get_json("/api/distinction-receipt", &[("q", query), ("top", &top_s)])
+    }
+
+    pub fn jouledb_amorphic(&self, query: &str) -> Result<Value, SdkError> {
+        self.get_json("/api/jouledb/amorphic", &[("q", query)])
+    }
+
+    pub fn jouledb_seams(&self, seam: &str) -> Result<Value, SdkError> {
+        self.get_json("/api/jouledb/seams", &[("seam", seam)])
+    }
+
+    pub fn jouledb_ledger(&self) -> Result<Value, SdkError> {
+        self.get_json("/api/jouledb/ledger", &[])
+    }
+
+    pub fn identity(&self, handle: &str) -> Result<Value, SdkError> {
+        let clean = handle.trim().trim_start_matches('@');
+        self.get_json(&format!("/api/identity/{clean}"), &[])
+    }
+
+    pub fn claim_identity(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/identity/claim", payload)
+    }
+
+    pub fn capsules(&self, ecosystem: &str) -> Result<Value, SdkError> {
+        self.get_json("/api/capsules", &[("ecosystem", ecosystem)])
+    }
+
+    pub fn creator_channel(&self, handle: &str) -> Result<Value, SdkError> {
+        let clean = handle.trim().trim_start_matches('@');
+        self.get_json(&format!("/api/u/{clean}"), &[])
+    }
+
+    pub fn disclosure(&self, cid: &str) -> Result<Value, SdkError> {
+        let clean = cid.trim_matches('/');
+        self.get_json(&format!("/api/disclosure/{clean}"), &[])
+    }
+
+    pub fn publish_capsule(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/publish/capsule", payload)
+    }
+
+    pub fn publish_disclosure(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/publish/disclosure", payload)
+    }
+
+    pub fn publish_feed(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/publish/feed", payload)
     }
 }
 

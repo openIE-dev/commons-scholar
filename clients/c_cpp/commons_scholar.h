@@ -1,7 +1,7 @@
-/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.48.0)
+/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.55.0)
  * Zero external dependencies (pure POSIX TCP sockets; compiles cleanly as C11 and C++20).
- * Supports /api/ask, /api/ecosystem/agent-context, /v1/chat/completions, /a2a, /acp/runs,
- * /api/reference/scholar-bench, /api/reference/walden-lineage, /api/reference/tufazip-codec, and /api/reference/training-commons.
+ * Supports /api/ask, /api/channels, /api/jouledb/distinction, /api/capsules, /api/prior-art,
+ * /v1/chat/completions, /a2a, /acp/runs, /api/reference/scholar-bench, and /api/reference/walden-lineage.
  */
 #ifndef COMMONS_SCHOLAR_H
 #define COMMONS_SCHOLAR_H
@@ -157,6 +157,32 @@ SCHOLAR_API char *scholar_tufazip_codec_get(const char *host, const char *port_s
     return scholar_reference_get(host, port_str, "tufazip-codec", query, out_status);
 }
 
+SCHOLAR_API char *scholar_channels_get(const char *host, const char *port_str, const char *slug, int *out_status) {
+    char path[256];
+    if (slug && slug[0] != '\0') {
+        snprintf(path, sizeof(path), "/api/channels/%s", slug);
+    } else {
+        snprintf(path, sizeof(path), "/api/channels");
+    }
+    return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_jouledb_distinction_get(const char *host, const char *port_str, const char *query, int top, int *out_status) {
+    char q_enc[512];
+    char path[768];
+    scholar_url_encode(query ? query : "", q_enc, sizeof(q_enc));
+    snprintf(path, sizeof(path), "/api/jouledb/distinction?q=%s&top=%d", q_enc, top > 0 ? top : 6);
+    return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_capsules_get(const char *host, const char *port_str, const char *ecosystem, int *out_status) {
+    char e_enc[128];
+    char path[256];
+    scholar_url_encode(ecosystem ? ecosystem : "", e_enc, sizeof(e_enc));
+    snprintf(path, sizeof(path), "/api/capsules?ecosystem=%s", e_enc);
+    return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
+}
+
 #ifdef __cplusplus
 } /* extern "C" */
 
@@ -212,6 +238,30 @@ public:
 
     std::string training_commons(const std::string &query = "", int *status = nullptr) const {
         return reference("training-commons", query, status);
+    }
+
+    std::string channels(const std::string &slug = "", int *status = nullptr) const {
+        char *raw = scholar_channels_get(host.c_str(), port.c_str(), slug.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string jouledb_distinction(const std::string &query, int top = 6, int *status = nullptr) const {
+        char *raw = scholar_jouledb_distinction_get(host.c_str(), port.c_str(), query.c_str(), top, status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string capsules(const std::string &ecosystem = "", int *status = nullptr) const {
+        char *raw = scholar_capsules_get(host.c_str(), port.c_str(), ecosystem.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
     }
 };
 } /* namespace scholar */

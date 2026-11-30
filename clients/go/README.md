@@ -15,16 +15,20 @@ GOPROXY=https://scholar.askdavidc.ai/goproxy,direct GONOSUMDB="scholar.askdavidc
 package main
 
 import (
+	"context"
 	"fmt"
 	scholar "scholar.askdavidc.ai/sdk/go"
 )
 
 func main() {
+	ctx := context.Background()
 	c := scholar.NewClient("https://scholar.askdavidc.ai")
-	res, err := c.Ask("reversible computing energy dissipation", 5)
+	res, err := c.Ask(ctx, "reversible computing energy dissipation", 5)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println(res)
+	rcpt, _ := c.JouleDbDistinction(ctx, "Landauer limit", 4)
+	fmt.Println(rcpt["schema"])
 }
 ```

@@ -105,7 +105,7 @@ export declare class CommonsClient {
     acpRun(prompt: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Fetch ready-to-pass function-calling tool schemas (`openai` | `anthropic` | `gemini`). */
     toolpack(provider?: "openai" | "anthropic" | "gemini", signal?: AbortSignal): Promise<unknown>;
-    /** Direct REST webhook invocation of any of the 51 Scholar MCP tools (`POST /api/tools/invoke`). */
+    /** Direct REST webhook invocation of any of the 58 Scholar MCP tools (`POST /api/tools/invoke`). */
     invokeTool(name: string, args?: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Query or POST to any `/api/reference/<slug>` solver, forge, ontology, or multimodal video engine. */
     reference<T = Record<string, unknown>>(slug: string, opts?: {
@@ -137,4 +137,69 @@ export declare class CommonsClient {
         artifact_name?: string;
         q?: string;
     }, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Search local + OpenAlex CC0 scholarly works (`GET /api/works`). */
+    works(query: string, opts?: {
+        partner?: boolean;
+        n?: number;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** List all 8 Scholar Ecosystem Channels (`GET /api/channels`). */
+    channels(opts?: {
+        q?: string;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** Fetch one ecosystem channel (`science`, `patents`, `math`, `biology`, `chemistry`, `stem`, `art`, `radio-tv`). */
+    channel(slug: string, opts?: {
+        q?: string;
+        limit?: number;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** Fetch Watch/Listen stage metadata, timestamped claims & 32-bin Epistemic Danmaku curve (`GET /api/watch`). */
+    watch(opts: {
+        mediaId?: string;
+        url?: string;
+        channel?: string;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** Mint a Scholar x JouleDB Price-Per-Distinction receipt (`GET /api/jouledb/distinction`). */
+    jouledbDistinction(query: string, opts?: {
+        top?: number;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** Fetch cross-repo JCR-1 COSE_Sign1 Price-Per-Distinction receipt (`GET /api/distinction-receipt`). */
+    distinctionReceipt(query: string, opts?: {
+        top?: number;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** Inspect 10,240-bit Amorphic VSA hologram & 37-attractor basin (`GET /api/jouledb/amorphic`). */
+    jouledbAmorphic(query?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Map OpenIE Research Radio, TV & Bilibili seams (`GET /api/jouledb/seams`). */
+    jouledbSeams(seam?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Audit the persistent Merkle Joule Ledger (`GET /api/jouledb/ledger`). */
+    jouledbLedger(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Inspect cryptographic Ed25519 handle lock & BLAKE3 audit root (`GET /api/identity/<handle>`). */
+    identity(handle: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Claim a zero-password Ed25519 @handle (`POST /api/identity/claim`). */
+    claimIdentity(body: {
+        handle: string;
+        pubkey_hex: string;
+        sig_hex: string;
+        display_name?: string;
+    }, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** List interactive Science/Math/Bio/Chem/Patent/Art capsules (`GET /api/capsules`). */
+    capsules(opts?: {
+        ecosystem?: string;
+        handle?: string;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** Fetch creator or lab channel JSON (`GET /api/u/<handle>`). */
+    creatorChannel(handle: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch signed §102 defensive prior-art disclosure JSON (`GET /api/disclosure/<cid>`). */
+    disclosure(cid: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Deploy an opaque-origin CSP-sandboxed interactive HTML5/Wasm capsule (`POST /api/publish/capsule`). */
+    publishCapsule(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Deposit a signed §102 defensive prior-art disclosure (`POST /api/publish/disclosure`). */
+    publishDisclosure(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Deploy a Podcast RSS or lecture media stream (`POST /api/publish/feed`). */
+    publishFeed(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

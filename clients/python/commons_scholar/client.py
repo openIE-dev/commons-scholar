@@ -1,9 +1,9 @@
 """Zero-dependency Python client for Commons Scholar (`https://scholar.askdavidc.ai`).
 
-Covers Adaptive-RAG `ask`, sub-ms `l0_context`, OpenAI-compatible `/v1/chat/completions` &
-`/v1/embeddings`, Google/LF `A2A 1.0` (`POST /a2a`), `ACP` (`POST /acp/runs` & `POST /acp/rpc`),
-raw function-calling toolpacks (`/api/tools/{openai,anthropic,gemini}.json` + `/api/tools/invoke`),
-and all Reference, Forge, Ontology-Taxonomy-KG, and Post-Transcript Multimodal Video Moat APIs.
+Covers Adaptive-RAG `ask`, spoken `prior_art` & `opportunities`, `truth.lock` retraction audits,
+8-ecosystem `channels` & `watch`, Scholar x JouleDB `jouledb_distinction` & `distinction_receipt`,
+Zero-Password Ed25519 `identity`, `capsules`, & `publish_*`, OpenAI-compatible `/v1`,
+Google/LF `A2A 1.0`, `ACP`, toolpacks, and Reference / Forge / Ontology / Video Moat APIs.
 """
 
 from __future__ import annotations
@@ -283,4 +283,96 @@ class CommonsScholarClient:
         payload: dict[str, Any] = {"refs": refs, "artifact_name": artifact_name}
         if claims:
             payload["claims"] = claims
-        return self.post_json("/api/truth-lock/audit", payload)
+        return self.post_json("/api/truth-lock/audit", payload)  # type: ignore[return-value]
+
+    # ── Spoken Prior Art, Disagreements & Works ─────────────────────────────
+
+    def prior_art(self, query: str, *, n: int = 12) -> dict[str, Any]:
+        return self.get_json("/api/prior-art", {"q": query, "n": n})  # type: ignore[return-value]
+
+    def opportunities(self, query: str, *, n: int = 12, top: int = 16) -> dict[str, Any]:
+        return self.get_json("/api/opportunities", {"q": query, "n": n, "top": top})  # type: ignore[return-value]
+
+    def corroborated(self, *, min_sources: int = 2, n: int = 20) -> dict[str, Any]:
+        return self.get_json("/api/corroborated", {"min": min_sources, "n": n})  # type: ignore[return-value]
+
+    def living(self, *, n: int = 20, modality: str | None = None) -> dict[str, Any]:
+        return self.get_json("/api/living", {"n": n, "modality": modality})  # type: ignore[return-value]
+
+    def idea(self, idea_id: str) -> dict[str, Any]:
+        return self.get_json("/api/idea", {"id": idea_id})  # type: ignore[return-value]
+
+    def works(self, query: str, *, partner: bool = True, n: int = 12) -> dict[str, Any]:
+        return self.get_json("/api/works", {"q": query, "partner": partner, "n": n})  # type: ignore[return-value]
+
+    # ── 8-Ecosystem Gravity Well (`/api/channels`, `/api/watch`) ────────────
+
+    def channels(self, query: str = "") -> dict[str, Any]:
+        return self.get_json("/api/channels", {"q": query})  # type: ignore[return-value]
+
+    def channel(self, slug: str, *, query: str = "", limit: int = 24) -> dict[str, Any]:
+        clean = slug.strip("/")
+        return self.get_json(f"/api/channels/{clean}", {"q": query, "limit": limit})  # type: ignore[return-value]
+
+    def watch(self, media_id: str = "", *, url: str = "", channel: str = "") -> dict[str, Any]:
+        return self.get_json("/api/watch", {"v": media_id, "url": url, "ch": channel})  # type: ignore[return-value]
+
+    # ── Scholar × JouleDB Amorphic Store & Price-Per-Distinction Receipts ───
+
+    def jouledb_distinction(self, query: str, *, top: int = 6) -> dict[str, Any]:
+        return self.get_json("/api/jouledb/distinction", {"q": query, "top": top})  # type: ignore[return-value]
+
+    def distinction_receipt(self, query: str, *, top: int = 6) -> dict[str, Any]:
+        return self.get_json("/api/distinction-receipt", {"q": query, "top": top})  # type: ignore[return-value]
+
+    def jouledb_amorphic(self, query: str = "reversible computing") -> dict[str, Any]:
+        return self.get_json("/api/jouledb/amorphic", {"q": query})  # type: ignore[return-value]
+
+    def jouledb_seams(self, seam: str = "all") -> dict[str, Any]:
+        return self.get_json("/api/jouledb/seams", {"seam": seam})  # type: ignore[return-value]
+
+    def jouledb_ledger(self) -> dict[str, Any]:
+        return self.get_json("/api/jouledb/ledger")  # type: ignore[return-value]
+
+    # ── Zero-Password Ed25519 Identity & Two-Sided Publish Studio ───────────
+
+    def identity(self, handle: str) -> dict[str, Any]:
+        clean = handle.strip().lstrip("@")
+        return self.get_json(f"/api/identity/{clean}")  # type: ignore[return-value]
+
+    def claim_identity(
+        self,
+        handle: str,
+        pubkey_hex: str,
+        sig_hex: str,
+        *,
+        display_name: str = "",
+    ) -> dict[str, Any]:
+        return self.post_json(
+            "/api/identity/claim",
+            {
+                "handle": handle.strip().lstrip("@"),
+                "pubkey_hex": pubkey_hex,
+                "sig_hex": sig_hex,
+                "display_name": display_name,
+            },
+        )  # type: ignore[return-value]
+
+    def capsules(self, *, ecosystem: str = "", handle: str = "") -> dict[str, Any]:
+        return self.get_json("/api/capsules", {"ecosystem": ecosystem, "handle": handle})  # type: ignore[return-value]
+
+    def creator_channel(self, handle: str) -> dict[str, Any]:
+        clean = handle.strip().lstrip("@")
+        return self.get_json(f"/api/u/{clean}")  # type: ignore[return-value]
+
+    def disclosure(self, cid: str) -> dict[str, Any]:
+        return self.get_json(f"/api/disclosure/{cid.strip('/')}")  # type: ignore[return-value]
+
+    def publish_capsule(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/publish/capsule", payload)  # type: ignore[return-value]
+
+    def publish_disclosure(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/publish/disclosure", payload)  # type: ignore[return-value]
+
+    def publish_feed(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/publish/feed", payload)  # type: ignore[return-value]

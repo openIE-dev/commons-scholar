@@ -13,6 +13,8 @@ curl -fsSL https://scholar.askdavidc.ai/sdk/swift -o CommonsScholar.swift
 ```swift
 import CommonsScholar
 
-let client = ScholarClient(baseUrl: "https://scholar.askdavidc.ai")
+let client = CommonsScholarClient(baseURLString: "https://scholar.askdavidc.ai")
 let stats = try await client.stats()
+let receipt = try await client.jouledbDistinction("Landauer limit", top: 4)
+let caps = try await client.capsules(ecosystem: "science")
 ```

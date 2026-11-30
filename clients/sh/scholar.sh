@@ -151,13 +151,37 @@ case "$cmd" in
   rabitq-r2-shard)
     curl -fsSL "${SCHOLAR_URL}/api/reference/rabitq-r2-shard"
     ;;
+  channels)
+    slug="${1:-}"
+    if [ -n "$slug" ]; then
+      curl -fsSL "${SCHOLAR_URL}/api/channels/${slug#/}"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/channels"
+    fi
+    ;;
+  watch)
+    v="${1:?media_id required}"
+    curl -fsSL --get --data-urlencode "v=${v}" "${SCHOLAR_URL}/api/watch"
+    ;;
+  jouledb|distinction)
+    q="${1:-Landauer limit}"
+    curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/jouledb/distinction"
+    ;;
+  capsules)
+    eco="${1:-}"
+    curl -fsSL --get --data-urlencode "ecosystem=${eco}" "${SCHOLAR_URL}/api/capsules"
+    ;;
+  identity)
+    h="${1:?handle required}"
+    curl -fsSL "${SCHOLAR_URL}/api/identity/${h#@}"
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"
     curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/${slug#/}"
     ;;
   *)
-    printf "Usage: %s {version|stats|ask|prior-art|truth-lock|l0|chat|a2a|acp|scholar-bench|scholar-bench-leaderboard|walden-lineage|tufazip-codec|wai1-tufa-archive|multimodal-mdl-scheduler|training-commons|ref} [args...]\n" "$0" >&2
+    printf "Usage: %s {version|stats|ask|prior-art|truth-lock|channels|watch|jouledb|capsules|identity|l0|chat|a2a|acp|scholar-bench|scholar-bench-leaderboard|walden-lineage|tufazip-codec|wai1-tufa-archive|multimodal-mdl-scheduler|training-commons|ref} [args...]\n" "$0" >&2
     exit 1
     ;;
 esac
