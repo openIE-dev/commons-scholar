@@ -3062,6 +3062,144 @@ paths:
       responses:
         "200":
           description: Identity JSON
+  /api/distinction-receipt:
+    get:
+      tags: [semantic]
+      summary: Cross-repo JCR-1 COSE_Sign1 Price-Per-Distinction Receipt (`scholar-jouledb-ppd/1`)
+      operationId: getDistinctionReceipt
+      parameters:
+        - $ref: "#/components/parameters/q"
+        - $ref: "#/components/parameters/top"
+      responses:
+        "200":
+          description: Signed PricePerDistinctionReceipt, resolved timestamped distinctions, side-by-side contradictions, and truth.lock retractions
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+    post:
+      tags: [semantic]
+      summary: Evaluate and sign a cross-repo JCR-1 COSE_Sign1 Price-Per-Distinction Receipt (`scholar-jouledb-ppd/1`)
+      operationId: postDistinctionReceipt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "200":
+          description: Signed PricePerDistinctionReceipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/jouledb/distinction:
+    get:
+      tags: [semantic]
+      summary: Scholar x JouleDB Joint Price-Per-Distinction Merkle Joule Receipt
+      operationId: getJouleDbDistinction
+      responses:
+        "200":
+          description: Joint Price-Per-Distinction Receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+    post:
+      tags: [semantic]
+      summary: Mint a Scholar x JouleDB Joint Price-Per-Distinction Receipt
+      operationId: postJouleDbDistinction
+      responses:
+        "200":
+          description: Joint Price-Per-Distinction Receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/jouledb/amorphic:
+    get:
+      tags: [semantic]
+      summary: Inspect 10,240-bit HDC hologram & deformable 37-attractor basin
+      operationId: getJouleDbAmorphic
+      responses:
+        "200":
+          description: Amorphic hologram & basin JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/jouledb/seams:
+    get:
+      tags: [semantic]
+      summary: Map OpenIE Radio, OpenIE TV, and Bilibili wild seams onto content-addressed morphic objects
+      operationId: getJouleDbSeams
+      responses:
+        "200":
+          description: Mapped morphic seam objects JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/jouledb/ledger:
+    get:
+      tags: [semantic]
+      summary: Audit the persistent Merkle Joule Ledger
+      operationId: getJouleDbLedger
+      responses:
+        "200":
+          description: Merkle Joule Ledger summary JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/channels:
+    get:
+      tags: [search]
+      summary: List all 8 Scholar Ecosystem Channels (Science, Patents, Math, Biology, Chemistry, STEM, Art, Radio & TV)
+      operationId: getChannelsOverview
+      responses:
+        "200":
+          description: 8-ecosystem gravity-well overview JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/watch:
+    get:
+      tags: [search]
+      summary: Fetch unified Watch/Listen stage metadata, timestamped claims, and 32-bin Epistemic Danmaku saliency curve
+      operationId: getWatchStage
+      responses:
+        "200":
+          description: Watch stage payload JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /podcasts.xml:
+    get:
+      tags: [meta]
+      summary: Podcasting 2.0 + iTunes RSS 2.0 enclosure & WebVTT transcript feed (all ecosystems or ?channel=<slug>)
+      operationId: getPodcastRssFeed
+      responses:
+        "200":
+          description: Podcasting 2.0 RSS 2.0 XML
+          content:
+            application/rss+xml:
+              schema: { type: string }
+  /podcasts.opml:
+    get:
+      tags: [meta]
+      summary: OPML 2.0 bundle of all 8 Scholar Ecosystem Podcasting 2.0 feeds
+      operationId: getPodcastOpml
+      responses:
+        "200":
+          description: OPML 2.0 XML
+          content:
+            text/x-opml:
+              schema: { type: string }
+  /manifest.webmanifest:
+    get:
+      tags: [meta]
+      summary: W3C / Google Play / TWA Web App Manifest with shortcuts, protocol_handlers, and share_target
+      operationId: getWebAppManifest
+      responses:
+        "200":
+          description: Web App Manifest JSON
+          content:
+            application/manifest+json:
+              schema: { type: object, additionalProperties: true }
   /openapi.yaml:
     get:
       tags: [meta]
