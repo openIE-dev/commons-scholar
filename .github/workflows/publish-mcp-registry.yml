@@ -28,7 +28,13 @@ jobs:
       - name: Validate server.json against Official MCP Registry
         run: mcp-publisher validate server.json
 
-      - name: Authenticate via GitHub Actions OIDC & Publish
+      - name: Authenticate via GitHub Actions OIDC & Publish (Idempotent)
         run: |
+          WANT_VER="$(jq -r '.version' server.json)"
+          ALREADY="$(curl -fsSL 'https://registry.modelcontextprotocol.io/v0/servers?search=io.github.openIE-dev%2Fcommons-scholar' | jq -r --arg v "$WANT_VER" '[.servers[] | select(.server.name == "io.github.openIE-dev/commons-scholar" and .server.version == $v)] | length')"
+          if [ "$ALREADY" -ge 1 ]; then
+            echo "io.github.openIE-dev/commons-scholar v${WANT_VER} is already active on Official MCP Registry."
+            exit 0
+          fi
           mcp-publisher login github-oidc
           mcp-publisher publish server.json
