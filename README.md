@@ -15,6 +15,7 @@
 4. **Cross-Speaker Disagreement (`/dialectic` · `GET /api/opportunities`)** — Inspect fault lines where independent speakers or papers directly contradict one another (explicit **non-arbiter**: surfaces contradictions side-by-side, never resolves them).
 5. **`truth.lock` Reference & Retraction Screening (`/truth-lock` · `POST /api/truth-lock/audit` · `/truth-lock.sh`)** — Screen `.bib`, `.ris`, `.tex`, `.qmd`, `.typ`, and `.md` bibliographies in GitHub Actions, pre-commit, or the browser against `73,969` Retraction Watch records (plus live Crossref/OpenAlex upstream retraction lookup), `BLAKE3` claim-drift receipts, and `GRIM` / `Statcheck` statistical checks.
 6. **Scholar × JouleDB Thermodynamic Substrate (`/jouledb` · `GET /api/jouledb/distinction` · `GET /api/distinction-receipt`)** — Project claims into a `10,240`-bit (`1,280 B`) Amorphic VSA hologram and `37`-cell deformable attractor tier, minting `Ed25519` + `COSE_Sign1` **Price-Per-Distinction** receipts on an append-only Merkle Joule Ledger (`measured_j ⊥ reported_j ⊥ est_j ⊥ unmetered` — strictly non-mixed).
+7. **Zero-Bloat Sovereign Identity & Two-Sided Publish Studio (`/publish` · `/play` · `/u/<handle>` · `/disclosure/<cid>` · `commons login` · `commons publish`)** — Claim a cryptographic `@handle` in one click via local WebCrypto `Ed25519` (or hardware Passkey at `/access` — zero emails, zero passwords, zero OAuth mazes), and deploy Podcast/Lecture RSS feeds into `frontier.db`, signed §102 defensive prior-art certificates, or opaque-origin CSP-sandboxed (`sandbox="allow-scripts"` + `connect-src 'none'`) interactive Science/Math/Bio/Chem/Art capsules.
 
 ### Run `truth.lock` in CI, Pre-Commit, Quarto, Typst, or LaTeX
 
@@ -113,6 +114,7 @@ Sample agent apps in [`agents/ai-sdk-commons`](agents/ai-sdk-commons) (Vercel AI
 ## Live Endpoints & Signed Provenance (`v0.55.0`)
 
 - **Spoken Search & Web Observatory:** `https://scholar.askdavidc.ai`
+- **Zero-Password Identity & Publish Studio:** `https://scholar.askdavidc.ai/publish` · `https://scholar.askdavidc.ai/play` · `commons login --handle @your-lab` · `commons publish`
 - **8-Ecosystem Channels, Watch/Danmaku Stage & Podcasts:** `https://scholar.askdavidc.ai/channels` · `https://scholar.askdavidc.ai/podcasts.xml` · `https://scholar.askdavidc.ai/podcasts.opml`
 - **Scholar × JouleDB Thermodynamic Workbench:** `https://scholar.askdavidc.ai/jouledb` · `https://scholar.askdavidc.ai/api/jouledb/distinction`
 - **Developer Hub & Interactive Playground:** `https://scholar.askdavidc.ai/docs`
