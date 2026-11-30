@@ -62,9 +62,9 @@ npm install --registry https://scholar.askdavidc.ai/npm commons-scholar
 # Browser / Deno / Bun / Cloudflare Workers (Zero-Build HTTPS ES Module + X-TypeScript-Types)
 # import { CommonsClient } from "https://scholar.askdavidc.ai/esm/commons-scholar@0.55.0/index.js";
 
-# Rust 1.100+ (RFC 2789 Cargo Sparse Registry)
-CARGO_REGISTRIES_SCHOLAR_INDEX="sparse+https://scholar.askdavidc.ai/cargo/index/" \
-  cargo add --registry scholar commons-scholar
+# Rust 1.100+ (Official crates.io — or RFC 2789 Cargo Sparse Registry)
+cargo add commons-scholar
+# Sparse mirror: CARGO_REGISTRIES_SCHOLAR_INDEX="sparse+https://scholar.askdavidc.ai/cargo/index/" cargo add --registry scholar commons-scholar
 
 # Go 1.22+ (Go Module Proxy + ?go-get=1 discovery)
 GOPROXY=https://scholar.askdavidc.ai/goproxy,direct GONOSUMDB="scholar.askdavidc.ai/*" \
