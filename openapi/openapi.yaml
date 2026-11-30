@@ -3200,6 +3200,61 @@ paths:
           content:
             application/manifest+json:
               schema: { type: object, additionalProperties: true }
+  /api/identity/claim:
+    post:
+      tags: [meta]
+      summary: Claim or verify a zero-password Ed25519 cryptographic @handle (TOFU handle lock)
+      operationId: postIdentityClaim
+      responses:
+        "200":
+          description: Signed identity lock receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/publish/catalog:
+    get:
+      tags: [search]
+      summary: List deployed interactive capsules, creator feeds, and signed §102 disclosures
+      operationId: getPublishCatalog
+      responses:
+        "200":
+          description: Publish catalog JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/publish/feed:
+    post:
+      tags: [search]
+      summary: Deploy a public HTTPS Podcast RSS feed or media stream into creator channel + frontier.db
+      operationId: postPublishFeed
+      responses:
+        "200":
+          description: Signed feed deployment receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/publish/disclosure:
+    post:
+      tags: [search]
+      summary: Deposit a timestamped §102 defensive prior-art disclosure with BLAKE3 + Ed25519 + truth.lock check
+      operationId: postPublishDisclosure
+      responses:
+        "200":
+          description: Signed disclosure certificate receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/publish/capsule:
+    post:
+      tags: [search]
+      summary: Deploy an opaque-origin CSP-sandboxed interactive Science/Math/Bio/Chem/Art HTML5/Wasm capsule
+      operationId: postPublishCapsule
+      responses:
+        "200":
+          description: Signed capsule deployment receipt JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
   /openapi.yaml:
     get:
       tags: [meta]
