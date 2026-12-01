@@ -432,3 +432,10 @@ class CommonsScholarClient:
     def omni_compile(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/omni/compile", payload)  # type: ignore[return-value]
 
+    def app_blueprint(self, *, camp: str = "") -> dict[str, Any]:
+        params = {"camp": camp} if camp else None
+        return self.get_json("/api/blueprint", params)  # type: ignore[return-value]
+
+    def app_blueprint_compile(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/blueprint/compile", payload)  # type: ignore[return-value]
+

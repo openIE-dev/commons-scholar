@@ -174,4 +174,14 @@ public final class CommonsScholarClient {
         String k = URLEncoder.encode(kernel == null || kernel.isEmpty() ? "k0-fma-dot" : kernel, StandardCharsets.UTF_8);
         return getRaw("/api/omni/compile?kernel=" + k);
     }
+
+    public String appBlueprintRaw(String camp) throws IOException, InterruptedException {
+        String c = URLEncoder.encode(camp == null ? "" : camp, StandardCharsets.UTF_8);
+        return c.isEmpty() ? getRaw("/api/blueprint") : getRaw("/api/blueprint?camp=" + c);
+    }
+
+    public String appBlueprintCompileRaw(String blueprint) throws IOException, InterruptedException {
+        String b = URLEncoder.encode(blueprint == null || blueprint.isEmpty() ? "b0-clinical-trial-ledger" : blueprint, StandardCharsets.UTF_8);
+        return getRaw("/api/blueprint/compile?blueprint=" + b);
+    }
 }

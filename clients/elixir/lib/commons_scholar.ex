@@ -149,4 +149,12 @@ defmodule CommonsScholar do
   def omni_compile_raw(kernel \\ "k0-fma-dot", base_url \\ @default_base) do
     get_raw("/api/omni/compile", [kernel: kernel], base_url)
   end
+
+  def app_blueprint_raw(camp \\ "", base_url \\ @default_base) do
+    if camp == "", do: get_raw("/api/blueprint", [], base_url), else: get_raw("/api/blueprint", [camp: camp], base_url)
+  end
+
+  def app_blueprint_compile_raw(blueprint \\ "b0-clinical-trial-ledger", base_url \\ @default_base) do
+    get_raw("/api/blueprint/compile", [blueprint: blueprint], base_url)
+  end
 end

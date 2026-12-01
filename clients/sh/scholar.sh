@@ -240,6 +240,14 @@ case "$cmd" in
       curl -fsSL "${SCHOLAR_URL}/api/omni"
     fi
     ;;
+  blueprint|blueprints)
+    bp="${1:-}"
+    if [ -n "$bp" ]; then
+      curl -fsSL --get --data-urlencode "blueprint=${bp}" "${SCHOLAR_URL}/api/blueprint/compile"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/blueprint"
+    fi
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"

@@ -181,4 +181,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> OmniCompileAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/omni/compile", payload, ct);
+
+    public Task<JsonDocument> AppBlueprintAsync(string camp = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/blueprint", string.IsNullOrEmpty(camp) ? null : new Dictionary<string, string> { ["camp"] = camp }, ct);
+
+    public Task<JsonDocument> AppBlueprintCompileAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/blueprint/compile", payload, ct);
 }

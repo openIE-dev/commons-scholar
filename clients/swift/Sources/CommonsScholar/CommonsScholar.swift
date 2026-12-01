@@ -215,4 +215,14 @@ public struct CommonsScholarClient: Sendable {
     public func omniCompile(payload: [String: Any]) async throws -> [String: Any] {
         try await postJSON(route: "/api/omni/compile", payload: payload)
     }
+
+    public func appBlueprint(camp: String = "") async throws -> [String: Any] {
+        var items: [URLQueryItem] = []
+        if !camp.isEmpty { items.append(URLQueryItem(name: "camp", value: camp)) }
+        return try await getJSON(route: "/api/blueprint", queryItems: items)
+    }
+
+    public func appBlueprintCompile(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/blueprint/compile", payload: payload)
+    }
 }

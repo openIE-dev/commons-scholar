@@ -230,6 +230,18 @@ pub const ScholarClient = struct {
         }
         return list.toOwnedSlice(self.allocator);
     }
+
+    pub fn buildAppBlueprintUrl(self: ScholarClient, camp: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/blueprint");
+        if (camp.len > 0) {
+            try list.appendSlice(self.allocator, "?camp=");
+            try appendPercentEncoded(self.allocator, &list, camp);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
 };
 
 fn isUnreserved(b: u8) bool {

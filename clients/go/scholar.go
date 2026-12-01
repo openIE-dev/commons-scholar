@@ -388,3 +388,19 @@ func (c *Client) OmniCompile(ctx context.Context, payload map[string]any) (map[s
 	return res, err
 }
 
+func (c *Client) AppBlueprint(ctx context.Context, camp string) (map[string]any, error) {
+	var res map[string]any
+	var params map[string]string
+	if camp != "" {
+		params = map[string]string{"camp": camp}
+	}
+	err := c.GetJSON(ctx, "/api/blueprint", params, &res)
+	return res, err
+}
+
+func (c *Client) AppBlueprintCompile(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/blueprint/compile", payload, &res)
+	return res, err
+}
+

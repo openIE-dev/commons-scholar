@@ -249,4 +249,8 @@ export declare class CommonsClient {
     omniCleanroom(family?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Compile & silicon-emulate an N64 kernel across ARM64, x86-64 & RV64IM (`POST /api/omni/compile`). */
     omniCompile(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch 24 software ecosystems & 4 canonical 5-plane certified app blueprints (`GET /api/blueprint`). */
+    appBlueprint(camp?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify all 5 planes & eject zero-lock-in SQL+RLS, Rust, TypeScript & Python (`POST /api/blueprint/compile`). */
+    appBlueprintCompile(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

@@ -415,4 +415,12 @@ export class CommonsClient {
     omniCompile(body, signal) {
         return this.postJson("/api/omni/compile", body, signal);
     }
+    /** Fetch 24 software ecosystems & 4 canonical 5-plane certified app blueprints (`GET /api/blueprint`). */
+    appBlueprint(camp = "", signal) {
+        return this.getJson("/api/blueprint", camp ? { camp } : {}, signal);
+    }
+    /** Verify all 5 planes & eject zero-lock-in SQL+RLS, Rust, TypeScript & Python (`POST /api/blueprint/compile`). */
+    appBlueprintCompile(body, signal) {
+        return this.postJson("/api/blueprint/compile", body, signal);
+    }
 }

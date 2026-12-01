@@ -475,6 +475,17 @@ impl CommonsScholarClient {
     pub fn omni_compile(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/omni/compile", payload)
     }
+
+    pub fn app_blueprint(&self, camp: Option<&str>) -> Result<Value, SdkError> {
+        match camp {
+            Some(c) if !c.is_empty() => self.get_json("/api/blueprint", &[("camp", c)]),
+            _ => self.get_json("/api/blueprint", &[]),
+        }
+    }
+
+    pub fn app_blueprint_compile(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/blueprint/compile", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {

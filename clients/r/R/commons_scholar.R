@@ -144,3 +144,12 @@ scholar_omni_cleanroom <- function(family = "", base_url = scholar_base_url()) {
 scholar_omni_compile <- function(kernel = "k0-fma-dot", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/omni/compile", list(kernel = kernel), base_url = base_url))
 }
+
+scholar_app_blueprint <- function(camp = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(camp)) list(camp = camp) else list()
+  scholar_parse(scholar_get_raw("/api/blueprint", params, base_url = base_url))
+}
+
+scholar_app_blueprint_compile <- function(blueprint = "b0-clinical-trial-ledger", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/blueprint/compile", list(blueprint = blueprint), base_url = base_url))
+}

@@ -645,4 +645,17 @@ export class CommonsClient {
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/omni/compile", body, signal);
   }
+
+  /** Fetch 24 software ecosystems & 4 canonical 5-plane certified app blueprints (`GET /api/blueprint`). */
+  appBlueprint(camp = "", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/blueprint", camp ? { camp } : {}, signal);
+  }
+
+  /** Verify all 5 planes & eject zero-lock-in SQL+RLS, Rust, TypeScript & Python (`POST /api/blueprint/compile`). */
+  appBlueprintCompile(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/blueprint/compile", body, signal);
+  }
 }

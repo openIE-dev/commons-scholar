@@ -3625,6 +3625,101 @@ paths:
       responses:
         "200":
           description: NDJSON stream of 22 calibrated compute fabrics
+  /blueprint:
+    get:
+      tags: [pages]
+      summary: 5-Plane Certified Application Blueprints & 24-Ecosystem Software Factory Audit HTML page
+      operationId: getAppBlueprintPage
+      responses:
+        "200":
+          description: HTML 5-Plane Certified App Blueprints & 24-Ecosystem Software Factory Observatory page
+  /api/blueprint:
+    get:
+      tags: [meta]
+      summary: 24 audited No-Code, Vibe-Coding & Software Factory ecosystems and 4 canonical 5-plane certified blueprints
+      operationId: getAppBlueprintCatalog
+      responses:
+        "200":
+          description: 24-ecosystem audit & 5-plane blueprint scorecard (ucb-blueprint v0.6.0)
+  /api/blueprint/compile:
+    get:
+      tags: [meta]
+      summary: Verify all 5 planes (Ontology, 32-probe RLS, Kahn Reactive DAG, Compensated Statechart, Day-2 Safe Evolution) & emit zero-lock-in code
+      operationId: getAppBlueprintCompile
+      responses:
+        "200":
+          description: Certified blueprint verification report and zero-lock-in SQL+RLS, Rust, TypeScript & Python projections
+    post:
+      tags: [meta]
+      summary: Verify custom or adversarial 5-plane blueprint & eject zero-lock-in PostgreSQL+RLS, Rust, TypeScript & Python
+      operationId: postAppBlueprintCompile
+      responses:
+        "200":
+          description: Certified blueprint verification report and zero-lock-in SQL+RLS, Rust, TypeScript & Python projections
+  /api/blueprint/ecosystems.jsonl:
+    get:
+      tags: [meta]
+      summary: 24-Platform Global No-Code, Vibe-Coding & Software Factory Audit NDJSON shard
+      operationId: getAppBlueprintEcosystemsJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 24 audited software generation ecosystems
+  /api/blueprints:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/blueprint
+      operationId: getAppBlueprintsAlias
+      responses:
+        "200":
+          description: 24-ecosystem audit & 5-plane blueprint scorecard
+  /api/basis:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/nucleus
+      operationId: getCodingBasisAlias
+      responses:
+        "200":
+          description: 64-element Minimum Basis Nucleus catalog
+  /api/basis/decompose:
+    post:
+      tags: [meta]
+      summary: Alias of POST /api/nucleus/decompose
+      operationId: postCodingBasisDecomposeAlias
+      responses:
+        "200":
+          description: Lifted N64 footprint & JouleDB receipt
+  /api/basis/sweep:
+    post:
+      tags: [meta]
+      summary: Alias of POST /api/nucleus/sweep
+      operationId: postCodingBasisSweepAlias
+      responses:
+        "200":
+          description: Unprompted multi-file SWE-sweep report
+  /api/cleanroom:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/omni
+      operationId: getCleanroomCatalogAlias
+      responses:
+        "200":
+          description: Omni-Compiler & Cleanroom SOC2 catalog
+  /api/post-git:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/vcs
+      operationId: getPostGitVcsCatalogAlias
+      responses:
+        "200":
+          description: Post-Git VCS catalog & 22-system audit
+  /api/zero-llm:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/kepler
+      operationId: getZeroLlmKeplerCatalogAlias
+      responses:
+        "200":
+          description: Kepler Zero-LLM synthesis & 4 KB MCU LUT6 catalog
   /api/factory:
     get:
       tags: [meta]
