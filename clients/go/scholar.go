@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.56.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.57.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -433,6 +433,18 @@ func (c *Client) SurfaceSync(ctx context.Context, camp string) (map[string]any, 
 func (c *Client) SurfaceCompile(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/surface/compile", payload, &res)
+	return res, err
+}
+
+func (c *Client) FormCleanroom(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/form", nil, &res)
+	return res, err
+}
+
+func (c *Client) FormVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/form/verify", payload, &res)
 	return res, err
 }
 

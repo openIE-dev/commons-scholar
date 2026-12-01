@@ -1,7 +1,7 @@
-# Commons Scholar — Native R SDK v0.56.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.57.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
-SCHOLAR_SDK_VERSION <- "0.56.0"
+SCHOLAR_SDK_VERSION <- "0.57.0"
 
 scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
@@ -170,4 +170,12 @@ scholar_surface_sync <- function(camp = "", base_url = scholar_base_url()) {
 
 scholar_surface_compile <- function(surface = "s0-evidence-search-desk", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/surface/compile", list(surface = surface), base_url = base_url))
+}
+
+scholar_form_cleanroom <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/form", list(), base_url = base_url))
+}
+
+scholar_form_verify <- function(kernel = "k0-fma-dot", sensor = "INA228-DC-Shunt", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/form/verify", list(kernel = kernel, sensor = sensor), base_url = base_url))
 }

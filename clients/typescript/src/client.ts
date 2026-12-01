@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.56.0";
+export const SDK_VERSION = "0.57.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -683,5 +683,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/surface/compile", body, signal);
+  }
+
+  /** Fetch Coalgebraic Form, 855 Linguist targets, 270 Constellation grammars, 6 predicted fabric dialects & Cleanroom scorecard (`GET /api/form`). */
+  formCleanroom(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/form", {}, signal);
+  }
+
+  /** Verify lossless SHA-256 Form capsule, 4-ISA + Wasm32 RCE-Compile normal form, and cleanroom-receipt/1 + shunt meter gate (`POST /api/form/verify`). */
+  formVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/form/verify", body, signal);
   }
 }

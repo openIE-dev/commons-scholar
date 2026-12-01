@@ -1,5 +1,5 @@
 #!/bin/sh
-# Commons Scholar — Zero-Dependency POSIX Shell SDK & CLI v0.56.0 (`scholar.sh`)
+# Commons Scholar — Zero-Dependency POSIX Shell SDK & CLI v0.57.0 (`scholar.sh`)
 # Usage:
 #   ./scholar.sh ask "Landauer limit"
 #   ./scholar.sh l0 "checked subtraction"
@@ -10,7 +10,7 @@
 #   ./scholar.sh training-commons "thermodynamic"
 
 set -eu
-SCHOLAR_SDK_VERSION="0.56.0"
+SCHOLAR_SDK_VERSION="0.57.0"
 SCHOLAR_URL="${COMMONS_SCHOLAR_URL:-https://scholar.askdavidc.ai}"
 SCHOLAR_URL="${SCHOLAR_URL%/}"
 
@@ -262,6 +262,14 @@ case "$cmd" in
       curl -fsSL --get --data-urlencode "surface=${surf}" "${SCHOLAR_URL}/api/surface/compile"
     else
       curl -fsSL "${SCHOLAR_URL}/api/surface"
+    fi
+    ;;
+  form|form-cleanroom)
+    kern="${1:-}"
+    if [ -n "$kern" ]; then
+      curl -fsSL --get --data-urlencode "kernel=${kern}" "${SCHOLAR_URL}/api/form/verify"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/form"
     fi
     ;;
   ref)

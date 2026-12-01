@@ -84,7 +84,7 @@ impl CommonsScholarClient {
         let url = self.build_url(route, params);
         let mut req = ureq::get(&url)
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.56.0");
+            .header("User-Agent", "commons-scholar-rust/0.57.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -110,7 +110,7 @@ impl CommonsScholarClient {
         let mut req = ureq::post(&url)
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.56.0");
+            .header("User-Agent", "commons-scholar-rust/0.57.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -508,6 +508,14 @@ impl CommonsScholarClient {
     pub fn surface_compile(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/surface/compile", payload)
     }
+
+    pub fn form_cleanroom(&self) -> Result<Value, SdkError> {
+        self.get_json("/api/form", &[])
+    }
+
+    pub fn form_verify(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/form/verify", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {
@@ -558,7 +566,7 @@ mod tests {
         let wl = c.walden_lineage("", None).expect("walden");
         assert!(wl["complete_triad_count"].as_u64().unwrap_or(0) >= 2);
         let reg = c.sdk_registry().expect("sdk_registry");
-        assert_eq!(reg["sdk_version"], "0.56.0");
+        assert_eq!(reg["sdk_version"], "0.57.0");
         let slsa = c.slsa_provenance(None).expect("slsa_provenance");
         assert_eq!(slsa["dsse_ed25519_verified"], true);
         let tr = c.scholar_bench_score_trace(None).expect("score_trace");

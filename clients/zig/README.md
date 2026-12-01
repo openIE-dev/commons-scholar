@@ -1,11 +1,11 @@
-# `commons-scholar` — Zero-Dependency Zig SDK (`v0.56.0`)
+# `commons-scholar` — Zero-Dependency Zig SDK (`v0.57.0`)
 
 Allocator-explicit Zig `0.14–0.17+` client (`std.http.Client`) for **The Commons** (`https://scholar.askdavidc.ai`).
 
 ## Install via `zig fetch`
 
 ```bash
-zig fetch --save https://scholar.askdavidc.ai/sdk-releases/v0.56.0/commons-scholar-zig-0.56.0.tar.gz
+zig fetch --save https://scholar.askdavidc.ai/sdk-releases/v0.57.0/commons-scholar-zig-0.57.0.tar.gz
 ```
 
 Or vendor the single-file module directly:
