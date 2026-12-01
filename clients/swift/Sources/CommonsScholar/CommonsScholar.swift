@@ -225,4 +225,14 @@ public struct CommonsScholarClient: Sendable {
     public func appBlueprintCompile(payload: [String: Any]) async throws -> [String: Any] {
         try await postJSON(route: "/api/blueprint/compile", payload: payload)
     }
+
+    public func flightSre(camp: String = "") async throws -> [String: Any] {
+        var items: [URLQueryItem] = []
+        if !camp.isEmpty { items.append(URLQueryItem(name: "camp", value: camp)) }
+        return try await getJSON(route: "/api/flight", queryItems: items)
+    }
+
+    public func flightSimulate(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/flight/simulate", payload: payload)
+    }
 }

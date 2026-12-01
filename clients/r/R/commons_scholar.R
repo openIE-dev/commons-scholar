@@ -153,3 +153,12 @@ scholar_app_blueprint <- function(camp = "", base_url = scholar_base_url()) {
 scholar_app_blueprint_compile <- function(blueprint = "b0-clinical-trial-ledger", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/blueprint/compile", list(blueprint = blueprint), base_url = base_url))
 }
+
+scholar_flight_sre <- function(camp = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(camp)) list(camp = camp) else list()
+  scholar_parse(scholar_get_raw("/api/flight", params, base_url = base_url))
+}
+
+scholar_flight_simulate <- function(topology = "payment-webhook-saga", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/flight/simulate", list(topology = topology), base_url = base_url))
+}

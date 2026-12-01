@@ -658,4 +658,17 @@ export class CommonsClient {
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/blueprint/compile", body, signal);
   }
+
+  /** Fetch 18 audited DST, formal policy & autonomous SRE platforms (`GET /api/flight`). */
+  flightSre(camp = "", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/flight", camp ? { camp } : {}, signal);
+  }
+
+  /** Run seeded VOPR cluster simulation, ddmin shrinking & Zero-Token SRE self-healing (`POST /api/flight/simulate`). */
+  flightSimulate(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/flight/simulate", body, signal);
+  }
 }

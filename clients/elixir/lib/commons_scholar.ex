@@ -157,4 +157,12 @@ defmodule CommonsScholar do
   def app_blueprint_compile_raw(blueprint \\ "b0-clinical-trial-ledger", base_url \\ @default_base) do
     get_raw("/api/blueprint/compile", [blueprint: blueprint], base_url)
   end
+
+  def flight_sre_raw(camp \\ "", base_url \\ @default_base) do
+    if camp == "", do: get_raw("/api/flight", [], base_url), else: get_raw("/api/flight", [camp: camp], base_url)
+  end
+
+  def flight_simulate_raw(topology \\ "payment-webhook-saga", base_url \\ @default_base) do
+    get_raw("/api/flight/simulate", [topology: topology], base_url)
+  end
 end

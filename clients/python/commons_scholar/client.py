@@ -439,3 +439,10 @@ class CommonsScholarClient:
     def app_blueprint_compile(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/blueprint/compile", payload)  # type: ignore[return-value]
 
+    def flight_sre(self, *, camp: str = "") -> dict[str, Any]:
+        params = {"camp": camp} if camp else None
+        return self.get_json("/api/flight", params)  # type: ignore[return-value]
+
+    def flight_simulate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/flight/simulate", payload)  # type: ignore[return-value]
+

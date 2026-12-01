@@ -187,4 +187,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> AppBlueprintCompileAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/blueprint/compile", payload, ct);
+
+    public Task<JsonDocument> FlightSreAsync(string camp = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/flight", string.IsNullOrEmpty(camp) ? null : new Dictionary<string, string> { ["camp"] = camp }, ct);
+
+    public Task<JsonDocument> FlightSimulateAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/flight/simulate", payload, ct);
 }

@@ -248,6 +248,14 @@ case "$cmd" in
       curl -fsSL "${SCHOLAR_URL}/api/blueprint"
     fi
     ;;
+  flight|flight-sre)
+    topo="${1:-}"
+    if [ -n "$topo" ]; then
+      curl -fsSL --get --data-urlencode "topology=${topo}" "${SCHOLAR_URL}/api/flight/simulate"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/flight"
+    fi
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"

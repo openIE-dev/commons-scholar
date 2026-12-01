@@ -486,6 +486,17 @@ impl CommonsScholarClient {
     pub fn app_blueprint_compile(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/blueprint/compile", payload)
     }
+
+    pub fn flight_sre(&self, camp: Option<&str>) -> Result<Value, SdkError> {
+        match camp {
+            Some(c) if !c.is_empty() => self.get_json("/api/flight", &[("camp", c)]),
+            _ => self.get_json("/api/flight", &[]),
+        }
+    }
+
+    pub fn flight_simulate(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/flight/simulate", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {

@@ -184,4 +184,14 @@ public final class CommonsScholarClient {
         String b = URLEncoder.encode(blueprint == null || blueprint.isEmpty() ? "b0-clinical-trial-ledger" : blueprint, StandardCharsets.UTF_8);
         return getRaw("/api/blueprint/compile?blueprint=" + b);
     }
+
+    public String flightSreRaw(String camp) throws IOException, InterruptedException {
+        String c = URLEncoder.encode(camp == null ? "" : camp, StandardCharsets.UTF_8);
+        return c.isEmpty() ? getRaw("/api/flight") : getRaw("/api/flight?camp=" + c);
+    }
+
+    public String flightSimulateRaw(String topology) throws IOException, InterruptedException {
+        String t = URLEncoder.encode(topology == null || topology.isEmpty() ? "payment-webhook-saga" : topology, StandardCharsets.UTF_8);
+        return getRaw("/api/flight/simulate?topology=" + t);
+    }
 }

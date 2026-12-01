@@ -3672,6 +3672,53 @@ paths:
       responses:
         "200":
           description: 24-ecosystem audit & 5-plane blueprint scorecard
+  /flight:
+    get:
+      tags: [pages]
+      summary: Day-30 Production Flight Simulator (Seeded VOPR + Zeller ddmin), Cedar/FinOps Prover & Zero-Token SRE HTML page
+      operationId: getFlightSrePage
+      responses:
+        "200":
+          description: HTML Day-30 Flight DST, Cedar Policy & Zero-Token SRE Observatory page
+  /api/flight:
+    get:
+      tags: [meta]
+      summary: 18 audited DST, formal policy & autonomous SRE platforms and 4 canonical distributed topologies
+      operationId: getFlightSreCatalog
+      responses:
+        "200":
+          description: 18-platform reliability/SRE audit & VOPR/Cedar/FinOps/Zero-Token SRE scorecard (ucb-flight v0.7.0)
+  /api/flight/simulate:
+    get:
+      tags: [meta]
+      summary: Run seeded VOPR virtual cluster fault sweeps, shrink counterexamples via ddmin & auto-heal via CoW guards
+      operationId: getFlightSreSimulate
+      responses:
+        "200":
+          description: Deterministic VOPR simulation, ddmin minimal reproducer, Cedar/FinOps proof & Zero-Token SRE healing report
+    post:
+      tags: [meta]
+      summary: Simulate custom or adversarial Day-30 distributed topology & synthesize CoW self-healing guards
+      operationId: postFlightSreSimulate
+      responses:
+        "200":
+          description: Deterministic VOPR simulation, ddmin minimal reproducer, Cedar/FinOps proof & Zero-Token SRE healing report
+  /api/flight/systems.jsonl:
+    get:
+      tags: [meta]
+      summary: 18-Platform Global DST, Policy & Autonomous SRE Audit NDJSON shard
+      operationId: getFlightSreSystemsJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 18 audited reliability, policy & SRE platforms
+  /api/flight-dst:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/flight
+      operationId: getFlightDstAlias
+      responses:
+        "200":
+          description: 18-platform reliability/SRE audit & flight scorecard
   /api/basis:
     get:
       tags: [meta]

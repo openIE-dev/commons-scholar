@@ -242,6 +242,10 @@ SCHOLAR_API char *scholar_app_blueprint_get(const char *host, const char *port_s
     return scholar_http_request(host, port_str, "GET", "/api/blueprint", NULL, out_status);
 }
 
+SCHOLAR_API char *scholar_flight_sre_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/flight", NULL, out_status);
+}
+
 #ifdef __cplusplus
 } /* extern "C" */
 
@@ -377,6 +381,14 @@ public:
 
     std::string app_blueprint(int *status = nullptr) const {
         char *raw = scholar_app_blueprint_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string flight_sre(int *status = nullptr) const {
+        char *raw = scholar_flight_sre_get(host.c_str(), port.c_str(), status);
         if (!raw) return {};
         std::string out(raw);
         free(raw);

@@ -253,4 +253,8 @@ export declare class CommonsClient {
     appBlueprint(camp?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Verify all 5 planes & eject zero-lock-in SQL+RLS, Rust, TypeScript & Python (`POST /api/blueprint/compile`). */
     appBlueprintCompile(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch 18 audited DST, formal policy & autonomous SRE platforms (`GET /api/flight`). */
+    flightSre(camp?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Run seeded VOPR cluster simulation, ddmin shrinking & Zero-Token SRE self-healing (`POST /api/flight/simulate`). */
+    flightSimulate(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }
