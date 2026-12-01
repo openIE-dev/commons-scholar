@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.57.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.58.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -445,6 +445,18 @@ func (c *Client) FormCleanroom(ctx context.Context) (map[string]any, error) {
 func (c *Client) FormVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/form/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) HourglassV1(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/hourglass", nil, &res)
+	return res, err
+}
+
+func (c *Client) HourglassVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/hourglass/verify", payload, &res)
 	return res, err
 }
 

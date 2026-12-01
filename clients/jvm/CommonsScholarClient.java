@@ -1,4 +1,4 @@
-// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.57.0
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.58.0
 package ai.openie.scholar;
 
 import java.io.IOException;
@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public final class CommonsScholarClient {
-    public static final String SDK_VERSION = "0.57.0";
+    public static final String SDK_VERSION = "0.58.0";
     private final String baseUrl;
     private final HttpClient http;
 
@@ -26,7 +26,7 @@ public final class CommonsScholarClient {
         String p = routeWithQuery.startsWith("/") ? routeWithQuery : "/" + routeWithQuery;
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.57.0")
+            .header("User-Agent", "commons-scholar-jvm/0.58.0")
             .GET()
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -41,7 +41,7 @@ public final class CommonsScholarClient {
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.57.0")
+            .header("User-Agent", "commons-scholar-jvm/0.58.0")
             .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -212,5 +212,14 @@ public final class CommonsScholarClient {
     public String formVerifyRaw(String kernel) throws IOException, InterruptedException {
         String k = URLEncoder.encode(kernel == null || kernel.isEmpty() ? "k0-fma-dot" : kernel, StandardCharsets.UTF_8);
         return getRaw("/api/form/verify?kernel=" + k);
+    }
+
+    public String hourglassV1Raw() throws IOException, InterruptedException {
+        return getRaw("/api/hourglass");
+    }
+
+    public String hourglassVerifyRaw(String leanKernel) throws IOException, InterruptedException {
+        String k = URLEncoder.encode(leanKernel == null || leanKernel.isEmpty() ? "k1-counter-bounded" : leanKernel, StandardCharsets.UTF_8);
+        return getRaw("/api/hourglass/verify?lean_kernel=" + k);
     }
 }

@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.57.0";
+export const SDK_VERSION = "0.58.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -696,5 +696,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/form/verify", body, signal);
+  }
+
+  /** Fetch Hourglass v1.0.0 scorecard, 6 Wave-9 Lean 4.36 kernels, 5 sovereign targets (+WGSL) & 182-row R-GATE matrix (`GET /api/hourglass`). */
+  hourglassV1(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/hourglass", {}, signal);
+  }
+
+  /** Verify zero-axiom Lean 4.36 extraction, WebGPU WGSL W-GRP-1..3 shader, 4,352-bit Kulisch superaccumulator, Cinder SLS & cleanroom-receipt/1 seal (`POST /api/hourglass/verify`). */
+  hourglassVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/hourglass/verify", body, signal);
   }
 }

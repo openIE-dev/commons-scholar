@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.56.0";
+export const SDK_VERSION = "0.58.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -430,5 +430,29 @@ export class CommonsClient {
     /** Run seeded VOPR cluster simulation, ddmin shrinking & Zero-Token SRE self-healing (`POST /api/flight/simulate`). */
     flightSimulate(body, signal) {
         return this.postJson("/api/flight/simulate", body, signal);
+    }
+    /** Fetch 18 audited Design-to-Code, accessibility, local-first sync & supply-chain platforms (`GET /api/surface`). */
+    surfaceSync(camp = "", signal) {
+        return this.getJson("/api/surface", camp ? { camp } : {}, signal);
+    }
+    /** Verify WCAG 2.2 AA, anti-slop hierarchy, RLS sync shapes & supply chain, and eject 4 UI stacks (`POST /api/surface/compile`). */
+    surfaceCompile(body, signal) {
+        return this.postJson("/api/surface/compile", body, signal);
+    }
+    /** Fetch Coalgebraic Form, 855 Linguist targets, 270 Constellation grammars, 6 predicted fabric dialects & Cleanroom scorecard (`GET /api/form`). */
+    formCleanroom(signal) {
+        return this.getJson("/api/form", {}, signal);
+    }
+    /** Verify lossless SHA-256 Form capsule, 4-ISA + Wasm32 RCE-Compile normal form, and cleanroom-receipt/1 + shunt meter gate (`POST /api/form/verify`). */
+    formVerify(body, signal) {
+        return this.postJson("/api/form/verify", body, signal);
+    }
+    /** Fetch Hourglass v1.0.0 scorecard, 6 Wave-9 Lean 4.36 kernels, 5 sovereign targets (+WGSL) & 182-row R-GATE matrix (`GET /api/hourglass`). */
+    hourglassV1(signal) {
+        return this.getJson("/api/hourglass", {}, signal);
+    }
+    /** Verify zero-axiom Lean 4.36 extraction, WebGPU WGSL W-GRP-1..3 shader, 4,352-bit Kulisch superaccumulator, Cinder SLS & cleanroom-receipt/1 seal (`POST /api/hourglass/verify`). */
+    hourglassVerify(body, signal) {
+        return this.postJson("/api/hourglass/verify", body, signal);
     }
 }

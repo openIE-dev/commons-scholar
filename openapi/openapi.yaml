@@ -11,12 +11,12 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.57.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.58.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.57.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.58.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.57.0
+  version: 0.58.0
   license:
     name: AGPL-3.0
 servers:
@@ -2201,7 +2201,7 @@ paths:
   /api/registries:
     get:
       tags: [meta]
-      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.57.0
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.58.0
       operationId: getHostedPackageRegistries
       responses:
         "200":
@@ -3813,6 +3813,53 @@ paths:
       responses:
         "200":
           description: Form & Cleanroom catalog JSON
+  /hourglass:
+    get:
+      tags: [pages]
+      summary: Hourglass v1.0.0 Lower-Waist Closure (Lean 4.36, 4,352-Bit Kulisch, WebGPU WGSL, Cinder SLS & Cleanroom Spec v1) HTML workbench
+      operationId: getHourglassV1Page
+      responses:
+        "200":
+          description: HTML Hourglass v1.0.0 Observatory page
+  /api/hourglass:
+    get:
+      tags: [meta]
+      summary: Hourglass v1.0.0 scorecard, 6 Wave-9 Lean 4.36 kernels, 5 sovereign targets (+WGSL), and 182-row R-GATE matrix
+      operationId: getHourglassV1Catalog
+      responses:
+        "200":
+          description: Hourglass v1.0.0 & Cleanroom Spec v1 catalog JSON
+  /api/v1-basis:
+    get:
+      tags: [meta]
+      summary: Alias for /api/hourglass (Universal Coding Basis v1.0.0 catalog JSON)
+      operationId: getHourglassV1Alias
+      responses:
+        "200":
+          description: Hourglass v1.0.0 & Cleanroom Spec v1 catalog JSON
+  /api/hourglass/verify:
+    get:
+      tags: [meta]
+      summary: Verify zero-axiom Lean 4.36 extraction, WebGPU WGSL W-GRP-1..3 shader, 4,352-bit Kulisch superaccumulator, Cinder crash atomicity, and 12-member cleanroom-receipt/1 seal
+      operationId: getHourglassV1Verify
+      responses:
+        "200":
+          description: Verified Hourglass v1.0.0 & Cleanroom Spec v1 bundle
+    post:
+      tags: [meta]
+      summary: Verify custom kernel selection and R-GATE language filter across Hourglass v1.0.0 and Cleanroom Spec v1
+      operationId: postHourglassV1Verify
+      responses:
+        "200":
+          description: Verified Hourglass v1.0.0 & Cleanroom Spec v1 bundle
+  /api/hourglass/failure-classes.csv:
+    get:
+      tags: [meta]
+      summary: Exact 182-row Cleanroom/RCE failure-classes.csv replacement matrix (SHA-256 pinned)
+      operationId: getHourglassFailureClassesCsv
+      responses:
+        "200":
+          description: RFC 4180 CSV of 182 language x failure-class rows
   /api/basis:
     get:
       tags: [meta]
