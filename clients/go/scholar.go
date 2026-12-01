@@ -372,3 +372,19 @@ func (c *Client) KeplerSynthesize(ctx context.Context, payload map[string]any) (
 	return res, err
 }
 
+func (c *Client) OmniCleanroom(ctx context.Context, family string) (map[string]any, error) {
+	var res map[string]any
+	var params map[string]string
+	if family != "" {
+		params = map[string]string{"family": family}
+	}
+	err := c.GetJSON(ctx, "/api/omni", params, &res)
+	return res, err
+}
+
+func (c *Client) OmniCompile(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/omni/compile", payload, &res)
+	return res, err
+}
+

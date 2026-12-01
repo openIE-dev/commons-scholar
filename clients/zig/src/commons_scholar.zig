@@ -218,6 +218,18 @@ pub const ScholarClient = struct {
         }
         return list.toOwnedSlice(self.allocator);
     }
+
+    pub fn buildOmniCleanroomUrl(self: ScholarClient, family: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/omni");
+        if (family.len > 0) {
+            try list.appendSlice(self.allocator, "?family=");
+            try appendPercentEncoded(self.allocator, &list, family);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
 };
 
 fn isUnreserved(b: u8) bool {

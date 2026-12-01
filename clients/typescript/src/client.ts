@@ -632,4 +632,17 @@ export class CommonsClient {
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/kepler/synthesize", body, signal);
   }
+
+  /** Fetch 22 compute fabrics, 48 unsiloed languages & Cleanroom SOC2 catalog (`GET /api/omni`). */
+  omniCleanroom(family = "", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/omni", family ? { family } : {}, signal);
+  }
+
+  /** Compile & silicon-emulate an N64 kernel across ARM64, x86-64 & RV64IM (`POST /api/omni/compile`). */
+  omniCompile(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/omni/compile", body, signal);
+  }
 }

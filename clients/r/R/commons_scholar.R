@@ -135,3 +135,12 @@ scholar_kepler_zero_llm <- function(era = "", base_url = scholar_base_url()) {
 scholar_kepler_synthesize <- function(symbol = "rail_pd_500hz", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/kepler/synthesize", list(symbol = symbol), base_url = base_url))
 }
+
+scholar_omni_cleanroom <- function(family = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(family)) list(family = family) else list()
+  scholar_parse(scholar_get_raw("/api/omni", params, base_url = base_url))
+}
+
+scholar_omni_compile <- function(kernel = "k0-fma-dot", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/omni/compile", list(kernel = kernel), base_url = base_url))
+}

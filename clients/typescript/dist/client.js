@@ -407,4 +407,12 @@ export class CommonsClient {
     keplerSynthesize(body, signal) {
         return this.postJson("/api/kepler/synthesize", body, signal);
     }
+    /** Fetch 22 compute fabrics, 48 unsiloed languages & Cleanroom SOC2 catalog (`GET /api/omni`). */
+    omniCleanroom(family = "", signal) {
+        return this.getJson("/api/omni", family ? { family } : {}, signal);
+    }
+    /** Compile & silicon-emulate an N64 kernel across ARM64, x86-64 & RV64IM (`POST /api/omni/compile`). */
+    omniCompile(body, signal) {
+        return this.postJson("/api/omni/compile", body, signal);
+    }
 }

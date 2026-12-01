@@ -425,3 +425,10 @@ class CommonsScholarClient:
     def kepler_synthesize(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/kepler/synthesize", payload)  # type: ignore[return-value]
 
+    def omni_cleanroom(self, *, family: str = "") -> dict[str, Any]:
+        params = {"family": family} if family else None
+        return self.get_json("/api/omni", params)  # type: ignore[return-value]
+
+    def omni_compile(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/omni/compile", payload)  # type: ignore[return-value]
+

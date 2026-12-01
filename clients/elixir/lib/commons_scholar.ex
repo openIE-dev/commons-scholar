@@ -141,4 +141,12 @@ defmodule CommonsScholar do
   def kepler_synthesize_raw(symbol \\ "rail_pd_500hz", base_url \\ @default_base) do
     get_raw("/api/kepler/synthesize", [symbol: symbol], base_url)
   end
+
+  def omni_cleanroom_raw(family \\ "", base_url \\ @default_base) do
+    if family == "", do: get_raw("/api/omni", [], base_url), else: get_raw("/api/omni", [family: family], base_url)
+  end
+
+  def omni_compile_raw(kernel \\ "k0-fma-dot", base_url \\ @default_base) do
+    get_raw("/api/omni/compile", [kernel: kernel], base_url)
+  end
 end

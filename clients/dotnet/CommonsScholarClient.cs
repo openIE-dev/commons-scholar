@@ -175,4 +175,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> KeplerSynthesizeAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/kepler/synthesize", payload, ct);
+
+    public Task<JsonDocument> OmniCleanroomAsync(string family = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/omni", string.IsNullOrEmpty(family) ? null : new Dictionary<string, string> { ["family"] = family }, ct);
+
+    public Task<JsonDocument> OmniCompileAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/omni/compile", payload, ct);
 }

@@ -205,4 +205,14 @@ public struct CommonsScholarClient: Sendable {
     public func keplerSynthesize(payload: [String: Any]) async throws -> [String: Any] {
         try await postJSON(route: "/api/kepler/synthesize", payload: payload)
     }
+
+    public func omniCleanroom(family: String = "") async throws -> [String: Any] {
+        var items: [URLQueryItem] = []
+        if !family.isEmpty { items.append(URLQueryItem(name: "family", value: family)) }
+        return try await getJSON(route: "/api/omni", queryItems: items)
+    }
+
+    public func omniCompile(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/omni/compile", payload: payload)
+    }
 }

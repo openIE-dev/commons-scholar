@@ -164,4 +164,14 @@ public final class CommonsScholarClient {
         String s = URLEncoder.encode(symbol == null || symbol.isEmpty() ? "rail_pd_500hz" : symbol, StandardCharsets.UTF_8);
         return getRaw("/api/kepler/synthesize?symbol=" + s);
     }
+
+    public String omniCleanroomRaw(String family) throws IOException, InterruptedException {
+        String f = URLEncoder.encode(family == null ? "" : family, StandardCharsets.UTF_8);
+        return f.isEmpty() ? getRaw("/api/omni") : getRaw("/api/omni?family=" + f);
+    }
+
+    public String omniCompileRaw(String kernel) throws IOException, InterruptedException {
+        String k = URLEncoder.encode(kernel == null || kernel.isEmpty() ? "k0-fma-dot" : kernel, StandardCharsets.UTF_8);
+        return getRaw("/api/omni/compile?kernel=" + k);
+    }
 }

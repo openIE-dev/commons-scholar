@@ -232,6 +232,14 @@ case "$cmd" in
       curl -fsSL "${SCHOLAR_URL}/api/kepler"
     fi
     ;;
+  omni|cleanroom)
+    kern="${1:-}"
+    if [ -n "$kern" ]; then
+      curl -fsSL --get --data-urlencode "kernel=${kern}" "${SCHOLAR_URL}/api/omni/compile"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/omni"
+    fi
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"

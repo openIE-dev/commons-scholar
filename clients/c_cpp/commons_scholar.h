@@ -234,6 +234,10 @@ SCHOLAR_API char *scholar_kepler_zero_llm_get(const char *host, const char *port
     return scholar_http_request(host, port_str, "GET", "/api/kepler", NULL, out_status);
 }
 
+SCHOLAR_API char *scholar_omni_cleanroom_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/omni", NULL, out_status);
+}
+
 #ifdef __cplusplus
 } /* extern "C" */
 
@@ -353,6 +357,14 @@ public:
 
     std::string kepler_zero_llm(int *status = nullptr) const {
         char *raw = scholar_kepler_zero_llm_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string omni_cleanroom(int *status = nullptr) const {
+        char *raw = scholar_omni_cleanroom_get(host.c_str(), port.c_str(), status);
         if (!raw) return {};
         std::string out(raw);
         free(raw);

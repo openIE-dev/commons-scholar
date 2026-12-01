@@ -464,6 +464,17 @@ impl CommonsScholarClient {
     pub fn kepler_synthesize(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/kepler/synthesize", payload)
     }
+
+    pub fn omni_cleanroom(&self, family: Option<&str>) -> Result<Value, SdkError> {
+        match family {
+            Some(f) if !f.is_empty() => self.get_json("/api/omni", &[("family", f)]),
+            _ => self.get_json("/api/omni", &[]),
+        }
+    }
+
+    pub fn omni_compile(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/omni/compile", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {

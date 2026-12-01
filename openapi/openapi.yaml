@@ -3586,6 +3586,45 @@ paths:
       responses:
         "200":
           description: NDJSON stream of 12 audited non-LLM & verifier-gated synthesis systems
+  /omni:
+    get:
+      tags: [pages]
+      summary: 3-ISA Byte-Exact Omni-Compiler, 48-Language Unsiloer & Cleanroom SOC2 Observatory HTML page
+      operationId: getOmniCleanroomPage
+      responses:
+        "200":
+          description: HTML 3-ISA Omni-Compiler & Cleanroom SOC2 Observatory page
+  /api/omni:
+    get:
+      tags: [meta]
+      summary: 22 compute fabrics, 48 unsiloed languages, 10 omni-compilers survey, DNULLMM1 & Cleanroom SOC2 catalog
+      operationId: getOmniCleanroomCatalog
+      responses:
+        "200":
+          description: Omni-Compiler & Cleanroom SOC2 catalog (ucb-omni + ucb-cleanroom v0.5.0)
+  /api/omni/compile:
+    get:
+      tags: [meta]
+      summary: Compile & silicon-emulate an N64 kernel across ARM64, x86-64, and RISC-V RV64IM with 48-language unsiloing & Cleanroom SOC2 audit
+      operationId: getOmniCleanroomCompile
+      responses:
+        "200":
+          description: 3-ISA machine bytes, emulator outputs, semantic bridge, 22-fabric placement & Cleanroom SOC2 receipt
+    post:
+      tags: [meta]
+      summary: Execute custom 3-ISA native compilation, 48-language semantic preservation & Cleanroom SOC2 replay verification
+      operationId: postOmniCleanroomCompile
+      responses:
+        "200":
+          description: 3-ISA machine bytes, emulator outputs, semantic bridge, 22-fabric placement & Cleanroom SOC2 receipt
+  /api/omni/fabrics.jsonl:
+    get:
+      tags: [meta]
+      summary: 22-Fabric Calibrated Horowitz + uops.info Compute Fabric NDJSON shard
+      operationId: getOmniFabricsJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 22 calibrated compute fabrics
   /api/factory:
     get:
       tags: [meta]

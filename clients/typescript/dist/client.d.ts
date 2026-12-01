@@ -245,4 +245,8 @@ export declare class CommonsClient {
     keplerZeroLlm(era?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Synthesize verified Rust/Python/C99 + 4 KB SECDED `LUT6` circuit with 0 LLM tokens (`POST /api/kepler/synthesize`). */
     keplerSynthesize(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch 22 compute fabrics, 48 unsiloed languages & Cleanroom SOC2 catalog (`GET /api/omni`). */
+    omniCleanroom(family?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Compile & silicon-emulate an N64 kernel across ARM64, x86-64 & RV64IM (`POST /api/omni/compile`). */
+    omniCompile(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

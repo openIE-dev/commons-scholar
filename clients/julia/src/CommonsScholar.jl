@@ -12,7 +12,7 @@ export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask, ask_raw, l
        chat_completions_raw, a2a_send_raw, acp_run_raw, reference_raw,
        scholar_bench_raw, scholar_bench_leaderboard_raw, walden_lineage_raw,
        tufazip_codec_raw, wai1_tufa_archive_raw, multimodal_mdl_scheduler_raw, training_commons_raw,
-       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, software_factory_raw, legacy_lift_raw, post_git_vcs_raw, post_git_vcs_simulate_raw, kepler_zero_llm_raw, kepler_synthesize_raw, prior_art_raw
+       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, software_factory_raw, legacy_lift_raw, post_git_vcs_raw, post_git_vcs_simulate_raw, kepler_zero_llm_raw, kepler_synthesize_raw, omni_cleanroom_raw, omni_compile_raw, prior_art_raw
 
 const SDK_VERSION = "0.56.0"
 
@@ -163,5 +163,11 @@ kepler_zero_llm_raw(c::ScholarClient; era::AbstractString="") =
 
 kepler_synthesize_raw(c::ScholarClient; symbol::AbstractString="rail_pd_500hz") =
     get_raw(c, "/api/kepler/synthesize"; params=["symbol" => String(symbol)])
+
+omni_cleanroom_raw(c::ScholarClient; family::AbstractString="") =
+    isempty(String(family)) ? get_raw(c, "/api/omni") : get_raw(c, "/api/omni"; params=["family" => String(family)])
+
+omni_compile_raw(c::ScholarClient; kernel::AbstractString="k0-fma-dot") =
+    get_raw(c, "/api/omni/compile"; params=["kernel" => String(kernel)])
 
 end # module
