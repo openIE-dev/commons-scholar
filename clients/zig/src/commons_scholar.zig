@@ -194,6 +194,18 @@ pub const ScholarClient = struct {
         }
         return list.toOwnedSlice(self.allocator);
     }
+
+    pub fn buildPostGitVcsUrl(self: ScholarClient, tribe: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/vcs");
+        if (tribe.len > 0) {
+            try list.appendSlice(self.allocator, "?tribe=");
+            try appendPercentEncoded(self.allocator, &list, tribe);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
 };
 
 fn isUnreserved(b: u8) bool {

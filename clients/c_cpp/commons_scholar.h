@@ -226,6 +226,10 @@ SCHOLAR_API char *scholar_legacy_lift_get(const char *host, const char *port_str
     return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
 }
 
+SCHOLAR_API char *scholar_post_git_vcs_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/vcs", NULL, out_status);
+}
+
 #ifdef __cplusplus
 } /* extern "C" */
 
@@ -329,6 +333,14 @@ public:
 
     std::string software_factory(int *status = nullptr) const {
         char *raw = scholar_software_factory_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string post_git_vcs(int *status = nullptr) const {
+        char *raw = scholar_post_git_vcs_get(host.c_str(), port.c_str(), status);
         if (!raw) return {};
         std::string out(raw);
         free(raw);

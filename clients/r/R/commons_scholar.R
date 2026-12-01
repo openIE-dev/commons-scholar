@@ -117,3 +117,12 @@ scholar_software_factory <- function(base_url = scholar_base_url()) {
 scholar_legacy_lift <- function(code, dialect = "", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/nucleus/legacy-lift", list(code = code, dialect = dialect), base_url = base_url))
 }
+
+scholar_post_git_vcs <- function(tribe = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(tribe)) list(tribe = tribe) else list()
+  scholar_parse(scholar_get_raw("/api/vcs", params, base_url = base_url))
+}
+
+scholar_post_git_vcs_simulate <- function(op = "merge", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/vcs/simulate", list(op = op), base_url = base_url))
+}

@@ -11,7 +11,7 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.56.0`): focused 8-tool MCP (`/mcp/core`), full 61-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.56.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
     and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.56.0/index.js`,
@@ -3508,6 +3508,45 @@ paths:
       responses:
         "200":
           description: HTML Software Factory Observatory page
+  /vcs:
+    get:
+      tags: [pages]
+      summary: Post-Git Semantic & Binary Version Control Kernel (ucb-vcs) Observatory HTML page
+      operationId: getPostGitVcsPage
+      responses:
+        "200":
+          description: HTML Post-Git VCS Observatory page
+  /api/vcs:
+    get:
+      tags: [meta]
+      summary: 22-system Game-VCS & Post-Git comparative matrix and ucb-vcs v0.3.0 benchmark scorecard
+      operationId: getPostGitVcsCatalog
+      responses:
+        "200":
+          description: Post-Git VCS catalog and scorecard
+  /api/vcs/simulate:
+    get:
+      tags: [meta]
+      summary: Simulate One-Form-Per-Node (OFPN) Prolly-Merkle merge vs Git diff3, 48 B FastCDC obliteration, and Lore Hook::pre_handler gatekeeper
+      operationId: getPostGitVcsSimulate
+      responses:
+        "200":
+          description: Post-Git VCS simulation report and JouleDB receipt
+    post:
+      tags: [meta]
+      summary: Execute custom Post-Git OFPN merge, 48 B FastCDC obliteration, sparse call-graph view, Git fast-import, and Lore pre_handler check
+      operationId: postPostGitVcsSimulate
+      responses:
+        "200":
+          description: Post-Git VCS simulation report and JouleDB receipt
+  /api/vcs/systems.jsonl:
+    get:
+      tags: [meta]
+      summary: 22-system Game-VCS, Post-Git & Git 3.0 Retrofit audit matrix NDJSON shard
+      operationId: getPostGitVcsSystemsJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 22 audited VCS architectures
   /api/factory:
     get:
       tags: [meta]

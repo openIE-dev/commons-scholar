@@ -163,4 +163,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> SoftwareFactoryRunAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/factory/run", payload, ct);
+
+    public Task<JsonDocument> PostGitVcsAsync(string tribe = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/vcs", string.IsNullOrEmpty(tribe) ? null : new Dictionary<string, string> { ["tribe"] = tribe }, ct);
+
+    public Task<JsonDocument> PostGitVcsSimulateAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/vcs/simulate", payload, ct);
 }

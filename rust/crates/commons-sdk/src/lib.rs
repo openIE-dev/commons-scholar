@@ -442,6 +442,17 @@ impl CommonsScholarClient {
     pub fn software_factory_run(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/factory/run", payload)
     }
+
+    pub fn post_git_vcs(&self, tribe: Option<&str>) -> Result<Value, SdkError> {
+        match tribe {
+            Some(t) if !t.is_empty() => self.get_json("/api/vcs", &[("tribe", t)]),
+            _ => self.get_json("/api/vcs", &[]),
+        }
+    }
+
+    pub fn post_git_vcs_simulate(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/vcs/simulate", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {

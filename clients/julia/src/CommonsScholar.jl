@@ -152,4 +152,10 @@ software_factory_raw(c::ScholarClient) =
 legacy_lift_raw(c::ScholarClient, code::AbstractString; dialect::AbstractString="") =
     get_raw(c, "/api/nucleus/legacy-lift"; params=["code" => String(code), "dialect" => String(dialect)])
 
+post_git_vcs_raw(c::ScholarClient; tribe::AbstractString="") =
+    isempty(String(tribe)) ? get_raw(c, "/api/vcs") : get_raw(c, "/api/vcs"; params=["tribe" => String(tribe)])
+
+post_git_vcs_simulate_raw(c::ScholarClient; op::AbstractString="merge") =
+    get_raw(c, "/api/vcs/simulate"; params=["op" => String(op)])
+
 end # module

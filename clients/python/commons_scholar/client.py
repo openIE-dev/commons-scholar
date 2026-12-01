@@ -411,3 +411,10 @@ class CommonsScholarClient:
     def software_factory_run(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/factory/run", payload)  # type: ignore[return-value]
 
+    def post_git_vcs(self, *, tribe: str = "") -> dict[str, Any]:
+        params = {"tribe": tribe} if tribe else None
+        return self.get_json("/api/vcs", params)  # type: ignore[return-value]
+
+    def post_git_vcs_simulate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/vcs/simulate", payload)  # type: ignore[return-value]
+

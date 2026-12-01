@@ -216,6 +216,14 @@ case "$cmd" in
       curl -fsSL "${SCHOLAR_URL}/api/factory"
     fi
     ;;
+  vcs|post-git-vcs)
+    op="${1:-}"
+    if [ -n "$op" ]; then
+      curl -fsSL --get --data-urlencode "op=${op}" "${SCHOLAR_URL}/api/vcs/simulate"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/vcs"
+    fi
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"

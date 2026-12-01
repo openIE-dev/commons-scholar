@@ -125,4 +125,12 @@ defmodule CommonsScholar do
   def legacy_lift_raw(code, dialect \\ "", base_url \\ @default_base) do
     get_raw("/api/nucleus/legacy-lift", [code: code, dialect: dialect], base_url)
   end
+
+  def post_git_vcs_raw(tribe \\ "", base_url \\ @default_base) do
+    if tribe == "", do: get_raw("/api/vcs", [], base_url), else: get_raw("/api/vcs", [tribe: tribe], base_url)
+  end
+
+  def post_git_vcs_simulate_raw(op \\ "merge", base_url \\ @default_base) do
+    get_raw("/api/vcs/simulate", [op: op], base_url)
+  end
 end

@@ -606,4 +606,17 @@ export class CommonsClient {
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/factory/run", body, signal);
   }
+
+  /** Fetch 22-system Post-Git & Game-VCS audit catalog & `ucb-vcs` scorecard (`GET /api/vcs`). */
+  postGitVcs(tribe = "", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/vcs", tribe ? { tribe } : {}, signal);
+  }
+
+  /** Simulate `OFPN` Prolly-Merkle merge vs. `Git diff3`, `48 B FastCDC` obliteration & `Lore` Gatekeeper (`POST /api/vcs/simulate`). */
+  postGitVcsSimulate(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/vcs/simulate", body, signal);
+  }
 }

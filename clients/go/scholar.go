@@ -340,3 +340,19 @@ func (c *Client) SoftwareFactoryRun(ctx context.Context, payload map[string]any)
 	return res, err
 }
 
+func (c *Client) PostGitVcs(ctx context.Context, tribe string) (map[string]any, error) {
+	var res map[string]any
+	var params map[string]string
+	if tribe != "" {
+		params = map[string]string{"tribe": tribe}
+	}
+	err := c.GetJSON(ctx, "/api/vcs", params, &res)
+	return res, err
+}
+
+func (c *Client) PostGitVcsSimulate(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/vcs/simulate", payload, &res)
+	return res, err
+}
+

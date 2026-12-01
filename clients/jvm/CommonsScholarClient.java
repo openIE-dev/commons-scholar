@@ -144,4 +144,14 @@ public final class CommonsScholarClient {
         String d = URLEncoder.encode(dialect == null ? "" : dialect, StandardCharsets.UTF_8);
         return getRaw("/api/nucleus/legacy-lift?code=" + c + "&dialect=" + d);
     }
+
+    public String postGitVcsRaw(String tribe) throws IOException, InterruptedException {
+        String t = URLEncoder.encode(tribe == null ? "" : tribe, StandardCharsets.UTF_8);
+        return t.isEmpty() ? getRaw("/api/vcs") : getRaw("/api/vcs?tribe=" + t);
+    }
+
+    public String postGitVcsSimulateRaw(String op) throws IOException, InterruptedException {
+        String o = URLEncoder.encode(op == null || op.isEmpty() ? "merge" : op, StandardCharsets.UTF_8);
+        return getRaw("/api/vcs/simulate?op=" + o);
+    }
 }

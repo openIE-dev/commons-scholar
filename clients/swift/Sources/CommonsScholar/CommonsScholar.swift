@@ -185,4 +185,14 @@ public struct CommonsScholarClient: Sendable {
     public func legacyLift(code: String, dialect: String = "") async throws -> [String: Any] {
         try await postJSON(route: "/api/nucleus/legacy-lift", payload: ["code": code, "dialect": dialect])
     }
+
+    public func postGitVcs(tribe: String = "") async throws -> [String: Any] {
+        var items: [URLQueryItem] = []
+        if !tribe.isEmpty { items.append(URLQueryItem(name: "tribe", value: tribe)) }
+        return try await getJSON(route: "/api/vcs", queryItems: items)
+    }
+
+    public func postGitVcsSimulate(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/vcs/simulate", payload: payload)
+    }
 }
