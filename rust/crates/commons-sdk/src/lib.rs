@@ -84,7 +84,7 @@ impl CommonsScholarClient {
         let url = self.build_url(route, params);
         let mut req = ureq::get(&url)
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.55.0");
+            .header("User-Agent", "commons-scholar-rust/0.56.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -110,7 +110,7 @@ impl CommonsScholarClient {
         let mut req = ureq::post(&url)
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.55.0");
+            .header("User-Agent", "commons-scholar-rust/0.56.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -353,8 +353,12 @@ impl CommonsScholarClient {
     }
 
     pub fn distinction_receipt(&self, query: &str, top: usize) -> Result<Value, SdkError> {
-        let top_s = top.to_string();
+        let top_s = (if top == 0 { 8 } else { top }).to_string();
         self.get_json("/api/distinction-receipt", &[("q", query), ("top", &top_s)])
+    }
+
+    pub fn price_per_distinction(&self, query: &str, top: usize) -> Result<Value, SdkError> {
+        self.distinction_receipt(query, top)
     }
 
     pub fn jouledb_amorphic(&self, query: &str) -> Result<Value, SdkError> {
@@ -403,6 +407,25 @@ impl CommonsScholarClient {
     pub fn publish_feed(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/publish/feed", payload)
     }
+
+    pub fn coding_nucleus(&self, stratum: &str, full: bool) -> Result<Value, SdkError> {
+        let mut params = Vec::new();
+        if !stratum.is_empty() {
+            params.push(("stratum", stratum));
+        }
+        if full {
+            params.push(("full", "1"));
+        }
+        self.get_json("/api/nucleus", &params)
+    }
+
+    pub fn nucleus_decompose(&self, code: &str, lang: &str) -> Result<Value, SdkError> {
+        self.post_json("/api/nucleus/decompose", &json!({ "code": code, "lang": lang }))
+    }
+
+    pub fn nucleus_sweep(&self, files: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/nucleus/sweep", &json!({ "files": files }))
+    }
 }
 
 fn url_encode(s: &str) -> String {
@@ -428,6 +451,10 @@ mod tests {
             c.build_url("/api/ask", &[("q", "40 nm RRAM"), ("top", "4")]),
             "https://scholar.askdavidc.ai/api/ask?q=40%20nm%20RRAM&top=4"
         );
+        assert_eq!(
+            c.build_url("/api/distinction-receipt", &[("q", "Landauer limit"), ("top", "8")]),
+            "https://scholar.askdavidc.ai/api/distinction-receipt?q=Landauer%20limit&top=8"
+        );
     }
 
     #[test]
@@ -449,7 +476,7 @@ mod tests {
         let wl = c.walden_lineage("", None).expect("walden");
         assert!(wl["complete_triad_count"].as_u64().unwrap_or(0) >= 2);
         let reg = c.sdk_registry().expect("sdk_registry");
-        assert_eq!(reg["sdk_version"], "0.55.0");
+        assert_eq!(reg["sdk_version"], "0.56.0");
         let slsa = c.slsa_provenance(None).expect("slsa_provenance");
         assert_eq!(slsa["dsse_ed25519_verified"], true);
         let tr = c.scholar_bench_score_trace(None).expect("score_trace");

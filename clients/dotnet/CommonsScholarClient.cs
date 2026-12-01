@@ -1,4 +1,4 @@
-// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.55.0)
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.56.0)
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -7,7 +7,7 @@ namespace CommonsScholar;
 
 public sealed class CommonsScholarClient
 {
-    public const string SdkVersion = "0.55.0";
+    public const string SdkVersion = "0.56.0";
     private readonly HttpClient _http;
     public string BaseUrl { get; }
 
@@ -16,7 +16,7 @@ public sealed class CommonsScholarClient
         BaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? "https://scholar.askdavidc.ai" : baseUrl.TrimEnd('/');
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.55.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.56.0");
         if (!string.IsNullOrWhiteSpace(bearerToken))
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
@@ -126,9 +126,29 @@ public sealed class CommonsScholarClient
     public Task<JsonDocument> JouleDbDistinctionAsync(string query, int top = 6, CancellationToken ct = default) =>
         GetJsonAsync("/api/jouledb/distinction", new Dictionary<string, string> { ["q"] = query, ["top"] = top.ToString() }, ct);
 
+    public Task<JsonDocument> DistinctionReceiptAsync(string query, int top = 8, CancellationToken ct = default) =>
+        GetJsonAsync("/api/distinction-receipt", new Dictionary<string, string> { ["q"] = query, ["top"] = top.ToString() }, ct);
+
+    public Task<JsonDocument> PricePerDistinctionAsync(string query, int top = 8, CancellationToken ct = default) =>
+        DistinctionReceiptAsync(query, top, ct);
+
     public Task<JsonDocument> CapsulesAsync(string ecosystem = "", CancellationToken ct = default) =>
         GetJsonAsync("/api/capsules", new Dictionary<string, string> { ["ecosystem"] = ecosystem }, ct);
 
     public Task<JsonDocument> IdentityAsync(string handle, CancellationToken ct = default) =>
         GetJsonAsync("/api/identity/" + handle.Trim().TrimStart('@'), null, ct);
+
+    public Task<JsonDocument> CodingNucleusAsync(string stratum = "", bool full = false, CancellationToken ct = default)
+    {
+        var q = new Dictionary<string, string>();
+        if (!string.IsNullOrEmpty(stratum)) q["stratum"] = stratum;
+        if (full) q["full"] = "1";
+        return GetJsonAsync("/api/nucleus", q, ct);
+    }
+
+    public Task<JsonDocument> NucleusDecomposeAsync(string code, string lang = "rust", CancellationToken ct = default) =>
+        PostJsonAsync("/api/nucleus/decompose", new { code, lang }, ct);
+
+    public Task<JsonDocument> NucleusSweepAsync(object files, CancellationToken ct = default) =>
+        PostJsonAsync("/api/nucleus/sweep", new { files }, ct);
 }

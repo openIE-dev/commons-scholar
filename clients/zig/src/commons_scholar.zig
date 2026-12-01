@@ -1,10 +1,10 @@
-//! Commons Scholar — Native Zig SDK (`commons_scholar.zig`, v0.55.0, Zig 0.14–0.17+).
+//! Commons Scholar — Native Zig SDK (`commons_scholar.zig`, v0.56.0, Zig 0.14–0.17+).
 //! Zero external dependencies; allocator-explicit URL, JSON-RPC, A2A, ACP, OpenAI /v1,
 //! 8-Ecosystem Channels, JouleDB Distinction Receipts, Sandboxed Capsules, ScholarBench & Walden Lineage builders.
 
 const std = @import("std");
 
-pub const SdkVersion = "0.55.0";
+pub const SdkVersion = "0.56.0";
 pub const DefaultBaseUrl = "https://scholar.askdavidc.ai";
 
 pub const ScholarClient = struct {
@@ -133,6 +133,23 @@ pub const ScholarClient = struct {
         return list.toOwnedSlice(self.allocator);
     }
 
+    pub fn buildDistinctionReceiptUrl(self: ScholarClient, query: []const u8, top: usize) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/distinction-receipt?q=");
+        try appendPercentEncoded(self.allocator, &list, query);
+        const eff_top: usize = if (top == 0) 8 else top;
+        var buf: [32]u8 = undefined;
+        const top_str = try std.fmt.bufPrint(&buf, "&top={d}", .{eff_top});
+        try list.appendSlice(self.allocator, top_str);
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildPricePerDistinctionUrl(self: ScholarClient, query: []const u8, top: usize) ![]u8 {
+        return self.buildDistinctionReceiptUrl(query, top);
+    }
+
     pub fn buildCapsulesUrl(self: ScholarClient, ecosystem: []const u8) ![]u8 {
         var list: std.ArrayListUnmanaged(u8) = .empty;
         errdefer list.deinit(self.allocator);
@@ -141,6 +158,18 @@ pub const ScholarClient = struct {
         if (ecosystem.len > 0) {
             try list.appendSlice(self.allocator, "?ecosystem=");
             try appendPercentEncoded(self.allocator, &list, ecosystem);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildCodingNucleusUrl(self: ScholarClient, stratum: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/nucleus");
+        if (stratum.len > 0) {
+            try list.appendSlice(self.allocator, "?stratum=");
+            try appendPercentEncoded(self.allocator, &list, stratum);
         }
         return list.toOwnedSlice(self.allocator);
     }
@@ -177,7 +206,7 @@ fn appendJsonEscaped(allocator: std.mem.Allocator, list: *std.ArrayListUnmanaged
     }
 }
 
-test "ScholarClient v0.55.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden Lineage URLs" {
+test "ScholarClient v0.56.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden Lineage URLs" {
     const client = ScholarClient.init(std.testing.allocator, "https://scholar.askdavidc.ai/");
 
     const ask_url = try client.buildAskUrl("40 nm RRAM", 6);
@@ -191,4 +220,8 @@ test "ScholarClient v0.55.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden L
     const wl_url = try client.buildWaldenLineageUrl("nature10872");
     defer std.testing.allocator.free(wl_url);
     try std.testing.expectEqualStrings("https://scholar.askdavidc.ai/api/reference/walden-lineage?q=nature10872", wl_url);
+
+    const ppd_url = try client.buildPricePerDistinctionUrl("Landauer limit", 8);
+    defer std.testing.allocator.free(ppd_url);
+    try std.testing.expectEqualStrings("https://scholar.askdavidc.ai/api/distinction-receipt?q=Landauer%20limit&top=8", ppd_url);
 }

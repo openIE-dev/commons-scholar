@@ -1,7 +1,7 @@
-# Commons Scholar — Native R SDK v0.55.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.56.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
-SCHOLAR_SDK_VERSION <- "0.55.0"
+SCHOLAR_SDK_VERSION <- "0.56.0"
 
 scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
@@ -91,6 +91,21 @@ scholar_jouledb_distinction <- function(q, top = 6L, base_url = scholar_base_url
   scholar_parse(scholar_get_raw("/api/jouledb/distinction", list(q = q, top = as.integer(top)), base_url = base_url))
 }
 
+scholar_distinction_receipt <- function(q, top = 8L, base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/distinction-receipt", list(q = q, top = as.integer(top)), base_url = base_url))
+}
+
+scholar_price_per_distinction <- scholar_distinction_receipt
+
 scholar_capsules <- function(ecosystem = "", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/capsules", list(ecosystem = ecosystem), base_url = base_url))
+}
+
+scholar_coding_nucleus <- function(stratum = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(stratum)) list(stratum = stratum) else list()
+  scholar_parse(scholar_get_raw("/api/nucleus", params, base_url = base_url))
+}
+
+scholar_nucleus_decompose <- function(code, lang = "rust", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/nucleus/decompose", list(code = code, lang = lang), base_url = base_url))
 }

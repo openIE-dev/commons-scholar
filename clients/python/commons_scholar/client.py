@@ -34,7 +34,7 @@ class CommonsScholarClient:
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         hdrs = {
             "Accept": "application/json",
-            "User-Agent": "commons-scholar-python/0.55.0",
+            "User-Agent": "commons-scholar-python/0.56.0",
         }
         if self.bearer_token:
             hdrs["Authorization"] = f"Bearer {self.bearer_token}"
@@ -322,7 +322,10 @@ class CommonsScholarClient:
     def jouledb_distinction(self, query: str, *, top: int = 6) -> dict[str, Any]:
         return self.get_json("/api/jouledb/distinction", {"q": query, "top": top})  # type: ignore[return-value]
 
-    def distinction_receipt(self, query: str, *, top: int = 6) -> dict[str, Any]:
+    def distinction_receipt(self, query: str, *, top: int = 8) -> dict[str, Any]:
+        return self.get_json("/api/distinction-receipt", {"q": query, "top": top})  # type: ignore[return-value]
+
+    def price_per_distinction(self, query: str, *, top: int = 8) -> dict[str, Any]:
         return self.get_json("/api/distinction-receipt", {"q": query, "top": top})  # type: ignore[return-value]
 
     def jouledb_amorphic(self, query: str = "reversible computing") -> dict[str, Any]:
@@ -376,3 +379,20 @@ class CommonsScholarClient:
 
     def publish_feed(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/publish/feed", payload)  # type: ignore[return-value]
+
+    # ── Universal Coding Basis Nucleus (N64) & Unprompted SWE-sweep ──────────
+
+    def coding_nucleus(self, *, stratum: str = "", full: bool = False) -> dict[str, Any]:
+        params: dict[str, Any] = {}
+        if stratum:
+            params["stratum"] = stratum
+        if full:
+            params["full"] = "1"
+        return self.get_json("/api/nucleus", params)  # type: ignore[return-value]
+
+    def nucleus_decompose(self, code: str, *, lang: str = "rust") -> dict[str, Any]:
+        return self.post_json("/api/nucleus/decompose", {"code": code, "lang": lang})  # type: ignore[return-value]
+
+    def nucleus_sweep(self, files: list[dict[str, str]]) -> dict[str, Any]:
+        return self.post_json("/api/nucleus/sweep", {"files": files})  # type: ignore[return-value]
+

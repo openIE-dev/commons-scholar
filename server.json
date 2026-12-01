@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.openIE-dev/commons-scholar",
-  "title": "Commons Scholar — Spoken Search, Channels, Capsules, JouleDB & truth.lock",
-  "description": "Spoken search, 8-domain channels, capsules, Ed25519 publish, JouleDB & truth.lock audit.",
-  "version": "0.55.0",
+  "title": "Commons Scholar — Spoken Search, Channels, Capsules, N64 Basis, JouleDB & truth.lock",
+  "description": "Spoken search, 8-domain channels, capsules, N64 coding basis, JouleDB & truth.lock.",
+  "version": "0.56.0",
   "websiteUrl": "https://scholar.askdavidc.ai/docs",
   "repository": {
     "url": "https://github.com/openIE-dev/commons-scholar",

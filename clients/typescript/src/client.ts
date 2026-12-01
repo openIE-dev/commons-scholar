@@ -4,6 +4,8 @@ import type {
   AskResponse,
   BridgesResponse,
   CorroboratedResponse,
+  DistinctionReceiptOptions,
+  DistinctionReceiptResponse,
   EntityResponse,
   IdeaAtom,
   LivingResponse,
@@ -13,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.55.0";
+export const SDK_VERSION = "0.56.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -318,7 +320,7 @@ export class CommonsClient {
     return this.getJson(`/api/tools/${provider}.json`, {}, signal);
   }
 
-  /** Direct REST webhook invocation of any of the 58 Scholar MCP tools (`POST /api/tools/invoke`). */
+  /** Direct REST webhook invocation of any of the 59 Scholar MCP tools (`POST /api/tools/invoke`). */
   invokeTool(
     name: string,
     args: Record<string, unknown> = {},
@@ -457,9 +459,26 @@ export class CommonsClient {
   /** Fetch cross-repo JCR-1 COSE_Sign1 Price-Per-Distinction receipt (`GET /api/distinction-receipt`). */
   distinctionReceipt(
     query: string,
-    opts: { top?: number; signal?: AbortSignal } = {},
-  ): Promise<Record<string, unknown>> {
-    return this.getJson("/api/distinction-receipt", { q: query, top: opts.top }, opts.signal);
+    opts: DistinctionReceiptOptions = {},
+  ): Promise<DistinctionReceiptResponse> {
+    return this.getJson("/api/distinction-receipt", { q: query, top: opts.top ?? 8 }, opts.signal);
+  }
+
+  /** Alias for distinctionReceipt (`scholar_price_per_distinction` -> `GET /api/distinction-receipt`). */
+  pricePerDistinction(
+    query: string,
+    opts: DistinctionReceiptOptions = {},
+  ): Promise<DistinctionReceiptResponse> {
+    return this.distinctionReceipt(query, opts);
+  }
+
+  /** Snake_case alias for pricePerDistinction (`GET /api/distinction-receipt`). */
+  price_per_distinction(
+    query: string,
+    top = 8,
+    signal?: AbortSignal,
+  ): Promise<DistinctionReceiptResponse> {
+    return this.distinctionReceipt(query, { top, signal });
   }
 
   /** Inspect 10,240-bit Amorphic VSA hologram & 37-attractor basin (`GET /api/jouledb/amorphic`). */
@@ -523,5 +542,38 @@ export class CommonsClient {
   /** Deploy a Podcast RSS or lecture media stream (`POST /api/publish/feed`). */
   publishFeed(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>> {
     return this.postJson("/api/publish/feed", body, signal);
+  }
+
+  /** Fetch the 64-element Minimum Basis Nucleus (`N64`) catalog & Crucible summary (`GET /api/nucleus`). */
+  codingNucleus(
+    opts: { stratum?: string; full?: boolean; signal?: AbortSignal } = {},
+  ): Promise<Record<string, unknown>> {
+    return this.getJson(
+      "/api/nucleus",
+      { stratum: opts.stratum, full: opts.full ? "1" : undefined },
+      opts.signal,
+    );
+  }
+
+  /** Snake_case alias for codingNucleus (`GET /api/nucleus`). */
+  coding_nucleus(stratum = "", full = false, signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.codingNucleus({ stratum: stratum || undefined, full, signal });
+  }
+
+  /** Decompose source code into its 64-bit `NucleusFootprint(u64)` & JouleDB receipt (`POST /api/nucleus/decompose`). */
+  nucleusDecompose(
+    code: string,
+    lang = "rust",
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/nucleus/decompose", { code, lang }, signal);
+  }
+
+  /** Run unprompted multi-file `SWE-sweep` defect discovery (`POST /api/nucleus/sweep`). */
+  nucleusSweep(
+    files: Array<{ path: string; content: string }>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/nucleus/sweep", { files }, signal);
   }
 }

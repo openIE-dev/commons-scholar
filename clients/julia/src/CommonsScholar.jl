@@ -1,5 +1,5 @@
 """
-CommonsScholar — Zero-External-Dependency Native Julia SDK (`CommonsScholar.jl`, v0.55.0)
+CommonsScholar — Zero-External-Dependency Native Julia SDK (`CommonsScholar.jl`, v0.56.0)
 Uses only Julia stdlib `Downloads` + `IOBuffer` for grounded 7-Axis `ask`, `l0_context`,
 8-Ecosystem `channels`, `jouledb_distinction`, `capsules`, OpenAI `/v1/chat/completions`,
 `A2A 1.0`, `ACP`, `ScholarBench-2026` Leaderboard, and `OpenAlex Walden` Lineage.
@@ -12,9 +12,9 @@ export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask, ask_raw, l
        chat_completions_raw, a2a_send_raw, acp_run_raw, reference_raw,
        scholar_bench_raw, scholar_bench_leaderboard_raw, walden_lineage_raw,
        tufazip_codec_raw, wai1_tufa_archive_raw, multimodal_mdl_scheduler_raw, training_commons_raw,
-       sdk_registry_raw, channels_raw, jouledb_distinction_raw, capsules_raw, prior_art_raw
+       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, prior_art_raw
 
-const SDK_VERSION = "0.55.0"
+const SDK_VERSION = "0.56.0"
 
 Base.@kwdef struct ScholarClient
     base_url::String = "https://scholar.askdavidc.ai"
@@ -53,7 +53,7 @@ end
 function _headers(client::ScholarClient; json_body::Bool=false)
     h = Pair{String,String}[
         "Accept" => "application/json",
-        "User-Agent" => "commons-scholar-julia/0.55.0",
+        "User-Agent" => "commons-scholar-julia/0.56.0",
     ]
     json_body && push!(h, "Content-Type" => "application/json")
     if client.bearer_token !== nothing && !isempty(client.bearer_token)
@@ -131,7 +131,19 @@ channels_raw(c::ScholarClient; slug::AbstractString="") =
 jouledb_distinction_raw(c::ScholarClient, q::AbstractString; top::Int=6) =
     get_raw(c, "/api/jouledb/distinction"; params=["q" => String(q), "top" => string(top)])
 
+distinction_receipt_raw(c::ScholarClient, q::AbstractString; top::Int=8) =
+    get_raw(c, "/api/distinction-receipt"; params=["q" => String(q), "top" => string(top)])
+
+price_per_distinction(c::ScholarClient, q::AbstractString; top::Int=8) =
+    distinction_receipt_raw(c, q; top=top)
+
 capsules_raw(c::ScholarClient; ecosystem::AbstractString="") =
     get_raw(c, "/api/capsules"; params=["ecosystem" => String(ecosystem)])
+
+coding_nucleus_raw(c::ScholarClient; stratum::AbstractString="") =
+    isempty(String(stratum)) ? get_raw(c, "/api/nucleus") : get_raw(c, "/api/nucleus"; params=["stratum" => String(stratum)])
+
+nucleus_decompose_raw(c::ScholarClient, code::AbstractString; lang::AbstractString="rust") =
+    get_raw(c, "/api/nucleus/decompose"; params=["code" => String(code), "lang" => String(lang)])
 
 end # module

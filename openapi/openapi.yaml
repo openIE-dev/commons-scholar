@@ -7,15 +7,16 @@ info:
     Bilibili-style 32-bin Epistemic Danmaku Watch stage (`/channels`, `/watch`, `/podcasts.xml`, `/podcasts.opml`, `/manifest.webmanifest`),
     zero-bloat `Ed25519` handle lock & two-sided Publish Studio (`/publish`, `/play`, `/u/{handle}`, `/disclosure/{cid}`),
     Scholar × JouleDB `10,240`-bit Amorphic VSA & Price-Per-Distinction receipts (`/jouledb`, `/api/jouledb/distinction`, `/api/distinction-receipt`),
+    Universal Coding Basis Nucleus (`N64`: `64` irreducible coding basis elements, `512/512` `Spec ⊥ Impl` AST mutant kill, `270` grammars & unprompted multi-file `SWE-sweep` at `/nucleus`, `/api/nucleus`, `/api/nucleus/decompose`, `/api/nucleus/sweep`, `/api/nucleus/basis.wai`),
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.55.0`): focused 8-tool MCP (`/mcp/core`), full 59-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.56.0`): focused 8-tool MCP (`/mcp/core`), full 60-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.55.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.56.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.55.0
+  version: 0.56.0
   license:
     name: AGPL-3.0
 servers:
@@ -2200,7 +2201,7 @@ paths:
   /api/registries:
     get:
       tags: [meta]
-      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.55.0
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.56.0
       operationId: getHostedPackageRegistries
       responses:
         "200":
@@ -3160,6 +3161,28 @@ paths:
           content:
             application/json:
               schema: { type: object, additionalProperties: true }
+  /api/wells:
+    get:
+      tags: [search]
+      summary: Alias for /api/channels returning all 8 Scholar Gravity Wells
+      operationId: getWellsOverview
+      responses:
+        "200":
+          description: 8-ecosystem gravity-well overview JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/wells:
+    get:
+      tags: [search]
+      summary: Alias for /api/channels returning all 8 Scholar Ecosystem Gravity Wells
+      operationId: getWellsOverview
+      responses:
+        "200":
+          description: 8-ecosystem gravity-well overview JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
   /api/watch:
     get:
       tags: [search]
@@ -3283,6 +3306,38 @@ paths:
       responses:
         "200":
           description: Ecosystem channel detail JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/wells/{slug}:
+    get:
+      tags: [search]
+      summary: Fetch one Gravity Well channel by slug (alias for /api/channels/{slug})
+      operationId: getWellDetail
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Gravity well detail JSON
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+  /api/wells/{slug}:
+    get:
+      tags: [search]
+      summary: Alias for /api/channels/{slug} returning one ecosystem gravity well
+      operationId: getWellDetail
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Ecosystem gravity well detail JSON
           content:
             application/json:
               schema: { type: object, additionalProperties: true }
@@ -3437,6 +3492,92 @@ paths:
       responses:
         "200":
           description: HTML JouleDB Workbench page
+  /nucleus:
+    get:
+      tags: [pages]
+      summary: Universal Coding Basis Nucleus (N64) 8x8 Periodic Table, Polyglot Decomposer & Unprompted SWE-sweep Observatory HTML page
+      operationId: getNucleusPage
+      responses:
+        "200":
+          description: HTML Nucleus Observatory page
+  /api/nucleus:
+    get:
+      tags: [meta]
+      summary: 64-Element Minimum Basis Nucleus (N64), 24 Canonical Software Molecules, 512/512 Spec ⊥ Impl AST Mutant Crucible, 270 Grammars & 20-Workspace SWE-sweep Benchmark
+      operationId: getCodingNucleus
+      parameters:
+        - name: stratum
+          in: query
+          schema: { type: string }
+        - name: full
+          in: query
+          schema: { type: string, enum: ["0", "1"] }
+      responses:
+        "200":
+          description: Certified N64 Minimum Basis Nucleus catalog and Crucible + SWE-sweep metrics
+  /api/nucleus/decompose:
+    get:
+      tags: [meta]
+      summary: Decompose source code into its 64-bit NucleusFootprint(u64), canonical molecules, and JouleDB distinction receipt
+      operationId: getNucleusDecompose
+      parameters:
+        - name: code
+          in: query
+          schema: { type: string }
+        - name: lang
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: N64 basis footprint decomposition and JouleDB distinction receipt
+    post:
+      tags: [meta]
+      summary: Decompose arbitrary source code into its 64-bit NucleusFootprint(u64) and JouleDB distinction receipt
+      operationId: postNucleusDecompose
+      responses:
+        "200":
+          description: N64 basis footprint decomposition and JouleDB distinction receipt
+  /api/nucleus/sweep:
+    get:
+      tags: [meta]
+      summary: Run unprompted multi-file SWE-sweep benchmark or inspect default multi-file defect sweep
+      operationId: getNucleusSweep
+      responses:
+        "200":
+          description: Zero-token SWE-sweep multi-file defect findings and SAP-F3 decidability tags
+    post:
+      tags: [meta]
+      summary: Run unprompted multi-file SWE-sweep across an array of {path, content} workspace files with zero prompt hints
+      operationId: postNucleusSweep
+      responses:
+        "200":
+          description: Zero-token SWE-sweep multi-file defect findings and JouleDB distinction receipt
+  /api/nucleus/dataset.jsonl:
+    get:
+      tags: [meta]
+      summary: Full 64-atom N64 Minimum Basis Nucleus JSONL dataset shard (6-language realizations + 8 semantic mutants per atom)
+      operationId: getNucleusDatasetJsonl
+      responses:
+        "200":
+          description: NDJSON stream of all 64 certified N64 basis atoms
+  /api/nucleus/croissant.json:
+    get:
+      tags: [meta]
+      summary: MLCommons Croissant 1.1 dataset metadata for universal-coding-basis-n64
+      operationId: getNucleusCroissantJson
+      responses:
+        "200":
+          description: Croissant 1.1 JSON-LD descriptor
+  /api/nucleus/basis.wai:
+    get:
+      tags: [meta]
+      summary: Seekable HTTP-206 WAI1 binary dataset shard containing N64, 24 molecules, 270 grammars, and SWE-sweep benchmark
+      operationId: getNucleusBasisWai
+      responses:
+        "200":
+          description: Full WAI1 binary envelope
+        "206":
+          description: Partial Content byte-range slice of WAI1 binary envelope
   /.well-known/mcp-server.json:
     get:
       tags: [meta]

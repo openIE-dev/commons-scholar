@@ -1,4 +1,4 @@
-# `commons-scholar` — Native Rust SDK (`v0.55.0`)
+# `commons-scholar` — Native Rust SDK (`v0.56.0`)
 
 Idiomatic blocking Rust client for **The Commons** (`https://scholar.askdavidc.ai`) covering timestamped spoken-evidence search (`ask`), spoken prior art (`prior_art`), cross-speaker disagreements (`opportunities`), `truth.lock` retraction verification (`truth_lock_audit`), 8-ecosystem channels & Danmaku watch (`channels`, `watch`), Scholar × JouleDB Price-Per-Distinction receipts (`jouledb_distinction`), Zero-Password Ed25519 identity & capsules (`identity`, `capsules`, `publish_capsule`), OpenAI `/v1`, `A2A 1.0`, `ACP`, `ScholarBench-2026`, and `OpenAlex Walden` lineage.
 

@@ -217,3 +217,39 @@ test("default fetch preserves globalThis receiver for browser Window.fetch WebID
     globalThis.fetch = origFetch;
   }
 });
+
+
+test("distinctionReceipt and pricePerDistinction hit /api/distinction-receipt with top=8 default", async () => {
+  const seen = [];
+  const c = new CommonsClient({
+    baseUrl: "http://localhost:8788",
+    fetch: async (u) => {
+      const url = new URL(String(u));
+      seen.push(url.pathname + "?" + url.searchParams.toString());
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          cose_sign1_hex: "d284",
+          verifying_key_hex: "aa".repeat(32),
+          kid: "ed25519:test",
+          receipt: {
+            jc_receipt: "scholar-jouledb-ppd/1",
+            provenance_label: "Signed Provenance · Self-Checked",
+            query: url.searchParams.get("q"),
+            non_arbiter: true,
+            unmetered: true,
+          },
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    },
+  });
+  const r1 = await c.distinctionReceipt("Landauer limit");
+  const r2 = await c.pricePerDistinction("Landauer limit", { top: 12 });
+  assert.equal(r1.receipt.jc_receipt, "scholar-jouledb-ppd/1");
+  assert.equal(r2.receipt.non_arbiter, true);
+  assert.deepEqual(seen, [
+    "/api/distinction-receipt?q=Landauer+limit&top=8",
+    "/api/distinction-receipt?q=Landauer+limit&top=12",
+  ]);
+});

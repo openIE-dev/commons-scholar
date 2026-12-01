@@ -1,4 +1,4 @@
-// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.55.0
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.56.0
 package ai.openie.scholar;
 
 import java.io.IOException;
@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public final class CommonsScholarClient {
-    public static final String SDK_VERSION = "0.55.0";
+    public static final String SDK_VERSION = "0.56.0";
     private final String baseUrl;
     private final HttpClient http;
 
@@ -26,7 +26,7 @@ public final class CommonsScholarClient {
         String p = routeWithQuery.startsWith("/") ? routeWithQuery : "/" + routeWithQuery;
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.55.0")
+            .header("User-Agent", "commons-scholar-jvm/0.56.0")
             .GET()
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -41,7 +41,7 @@ public final class CommonsScholarClient {
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.55.0")
+            .header("User-Agent", "commons-scholar-jvm/0.56.0")
             .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -109,8 +109,29 @@ public final class CommonsScholarClient {
         return getRaw("/api/jouledb/distinction?q=" + q + "&top=" + top);
     }
 
+    public String distinctionReceiptRaw(String query, int top) throws IOException, InterruptedException {
+        String q = URLEncoder.encode(query == null ? "" : query, StandardCharsets.UTF_8);
+        int effTop = top > 0 ? top : 8;
+        return getRaw("/api/distinction-receipt?q=" + q + "&top=" + effTop);
+    }
+
+    public String pricePerDistinctionRaw(String query, int top) throws IOException, InterruptedException {
+        return distinctionReceiptRaw(query, top);
+    }
+
     public String capsulesRaw(String ecosystem) throws IOException, InterruptedException {
         String e = URLEncoder.encode(ecosystem == null ? "" : ecosystem, StandardCharsets.UTF_8);
         return getRaw("/api/capsules?ecosystem=" + e);
+    }
+
+    public String codingNucleusRaw(String stratum) throws IOException, InterruptedException {
+        String s = URLEncoder.encode(stratum == null ? "" : stratum, StandardCharsets.UTF_8);
+        return s.isEmpty() ? getRaw("/api/nucleus") : getRaw("/api/nucleus?stratum=" + s);
+    }
+
+    public String nucleusDecomposeRaw(String code, String lang) throws IOException, InterruptedException {
+        String c = URLEncoder.encode(code == null ? "" : code, StandardCharsets.UTF_8);
+        String l = URLEncoder.encode(lang == null || lang.isEmpty() ? "rust" : lang, StandardCharsets.UTF_8);
+        return getRaw("/api/nucleus/decompose?code=" + c + "&lang=" + l);
     }
 }

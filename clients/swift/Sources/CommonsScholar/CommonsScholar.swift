@@ -1,4 +1,4 @@
-// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.55.0 (macOS / iOS / visionOS / Linux)
+// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.56.0 (macOS / iOS / visionOS / Linux)
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
@@ -7,7 +7,7 @@ import FoundationNetworking
 public typealias ScholarClient = CommonsScholarClient
 
 public struct CommonsScholarClient: Sendable {
-    public static let sdkVersion = "0.55.0"
+    public static let sdkVersion = "0.56.0"
     public let baseURL: URL
     public let bearerToken: String?
 
@@ -35,7 +35,7 @@ public struct CommonsScholarClient: Sendable {
         var req = URLRequest(url: buildURL(route: route, queryItems: queryItems))
         req.httpMethod = "GET"
         req.setValue("application/json", forHTTPHeaderField: "Accept")
-        req.setValue("commons-scholar-swift/0.55.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("commons-scholar-swift/0.56.0", forHTTPHeaderField: "User-Agent")
         if let tok = bearerToken {
             req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
         }
@@ -48,7 +48,7 @@ public struct CommonsScholarClient: Sendable {
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("commons-scholar-swift/0.55.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("commons-scholar-swift/0.56.0", forHTTPHeaderField: "User-Agent")
         if let tok = bearerToken {
             req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
         }
@@ -150,9 +150,31 @@ public struct CommonsScholarClient: Sendable {
         ])
     }
 
+    public func distinctionReceipt(_ query: String, top: Int = 8) async throws -> [String: Any] {
+        try await getJSON(route: "/api/distinction-receipt", queryItems: [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "top", value: String(top)),
+        ])
+    }
+
+    public func pricePerDistinction(_ query: String, top: Int = 8) async throws -> [String: Any] {
+        try await distinctionReceipt(query, top: top)
+    }
+
     public func capsules(ecosystem: String = "") async throws -> [String: Any] {
         try await getJSON(route: "/api/capsules", queryItems: [
             URLQueryItem(name: "ecosystem", value: ecosystem),
         ])
+    }
+
+    public func codingNucleus(stratum: String = "", full: Bool = false) async throws -> [String: Any] {
+        var items: [URLQueryItem] = []
+        if !stratum.isEmpty { items.append(URLQueryItem(name: "stratum", value: stratum)) }
+        if full { items.append(URLQueryItem(name: "full", value: "1")) }
+        return try await getJSON(route: "/api/nucleus", queryItems: items)
+    }
+
+    public func nucleusDecompose(code: String, lang: String = "rust") async throws -> [String: Any] {
+        try await postJSON(route: "/api/nucleus/decompose", payload: ["code": code, "lang": lang])
     }
 }

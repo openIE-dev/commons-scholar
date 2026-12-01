@@ -1,6 +1,7 @@
 export {
   CommonsClient,
   CommonsError,
+  SDK_VERSION,
   type CommonsClientOptions,
 } from "./client.js";
 export { parseSse } from "./sse.js";
@@ -24,6 +25,11 @@ export type {
   OpportunitiesResponse,
   OpportunityRow,
   PriorArtResponse,
+  DistinctionReceiptOptions,
+  DistinctionReceiptResponse,
+  PricePerDistinctionReceipt,
+  CodingNucleusOptions,
+  SweSweepFileInput,
   Mode,
   ModeSource,
   Stats,

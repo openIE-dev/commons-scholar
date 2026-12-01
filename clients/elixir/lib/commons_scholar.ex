@@ -1,11 +1,11 @@
 defmodule CommonsScholar do
   @moduledoc """
-  Zero-dependency Native Elixir / OTP BEAM client v0.55.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
+  Zero-dependency Native Elixir / OTP BEAM client v0.56.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
   Uses OTP `:httpc` for grounded 7-Axis Ask, 8-Ecosystem Channels, JouleDB Price-Per-Distinction Receipts,
   Sandboxed Capsules, Spoken Prior Art, OpenAI `/v1`, A2A 1.0, ACP, ScholarBench-2026, and Walden Lineage APIs.
   """
 
-  @sdk_version "0.55.0"
+  @sdk_version "0.56.0"
   @default_base "https://scholar.askdavidc.ai"
 
   def sdk_version, do: @sdk_version
@@ -17,7 +17,7 @@ defmodule CommonsScholar do
     path = if String.starts_with?(route, "/"), do: route, else: "/" <> route
     qs = URI.encode_query(query)
     full = if qs == "", do: root <> path, else: root <> path <> "?" <> qs
-    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.55.0"}]
+    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.56.0"}]
 
     case :httpc.request(:get, {String.to_charlist(full), headers}, [], body_format: :binary) do
       {:ok, {{_, code, _}, _, body}} when code in 200..299 -> {:ok, body}
@@ -32,7 +32,7 @@ defmodule CommonsScholar do
     root = String.trim_trailing(base_url, "/")
     path = if String.starts_with?(route, "/"), do: route, else: "/" <> route
     full = root <> path
-    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.55.0"}]
+    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.56.0"}]
     req = {String.to_charlist(full), headers, ~c"application/json", json_body}
 
     case :httpc.request(:post, req, [], body_format: :binary) do
@@ -98,7 +98,23 @@ defmodule CommonsScholar do
     get_raw("/api/jouledb/distinction", [q: query, top: Integer.to_string(top)], base_url)
   end
 
+  def distinction_receipt_raw(query, top \\ 8, base_url \\ @default_base) do
+    get_raw("/api/distinction-receipt", [q: query, top: Integer.to_string(top)], base_url)
+  end
+
+  def price_per_distinction(query, top \\ 8, base_url \\ @default_base) do
+    distinction_receipt_raw(query, top, base_url)
+  end
+
   def capsules_raw(ecosystem \\ "", base_url \\ @default_base) do
     get_raw("/api/capsules", [ecosystem: ecosystem], base_url)
+  end
+
+  def coding_nucleus_raw(stratum \\ "", base_url \\ @default_base) do
+    if stratum == "", do: get_raw("/api/nucleus", [], base_url), else: get_raw("/api/nucleus", [stratum: stratum], base_url)
+  end
+
+  def nucleus_decompose_raw(code, lang \\ "rust", base_url \\ @default_base) do
+    get_raw("/api/nucleus/decompose", [code: code, lang: lang], base_url)
   end
 end

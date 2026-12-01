@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(commons_scholar VERSION 0.55.0 LANGUAGES C CXX)
+project(commons_scholar VERSION 0.56.0 LANGUAGES C CXX)
 
 add_library(commons_scholar INTERFACE)
 add_library(commons_scholar::commons_scholar ALIAS commons_scholar)

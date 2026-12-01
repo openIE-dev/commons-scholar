@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.55.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.56.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -248,9 +248,16 @@ func (c *Client) JouleDbDistinction(ctx context.Context, query string, top int) 
 }
 
 func (c *Client) DistinctionReceipt(ctx context.Context, query string, top int) (map[string]any, error) {
+	if top <= 0 {
+		top = 8
+	}
 	var res map[string]any
 	err := c.GetJSON(ctx, "/api/distinction-receipt", map[string]string{"q": query, "top": fmt.Sprintf("%d", top)}, &res)
 	return res, err
+}
+
+func (c *Client) PricePerDistinction(ctx context.Context, query string, top int) (map[string]any, error) {
+	return c.DistinctionReceipt(ctx, query, top)
 }
 
 func (c *Client) Capsules(ctx context.Context, ecosystem string) (map[string]any, error) {
@@ -283,3 +290,29 @@ func (c *Client) PublishFeed(ctx context.Context, payload map[string]any) (map[s
 	err := c.PostJSON(ctx, "/api/publish/feed", payload, &res)
 	return res, err
 }
+
+func (c *Client) CodingNucleus(ctx context.Context, stratum string, full bool) (map[string]any, error) {
+	var res map[string]any
+	params := map[string]string{}
+	if stratum != "" {
+		params["stratum"] = stratum
+	}
+	if full {
+		params["full"] = "1"
+	}
+	err := c.GetJSON(ctx, "/api/nucleus", params, &res)
+	return res, err
+}
+
+func (c *Client) NucleusDecompose(ctx context.Context, code, lang string) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/nucleus/decompose", map[string]any{"code": code, "lang": lang}, &res)
+	return res, err
+}
+
+func (c *Client) NucleusSweep(ctx context.Context, files []map[string]string) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/nucleus/sweep", map[string]any{"files": files}, &res)
+	return res, err
+}
+

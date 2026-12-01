@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "commons-scholar"
-version = "0.55.0"
+version = "0.56.0"
 description = "Zero-dependency Python SDK for Commons Scholar (7-Axis Ask, L0 Competence, OpenAI /v1, MCP, A2A 1.0, ACP, ScholarBench-2026, OpenAlex Walden Lineage, Tufazip & Croissant 1.1 Training Commons)"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Commons Scholar — Zero-Dependency POSIX Shell SDK & CLI v0.55.0 (`scholar.sh`)
+# Commons Scholar — Zero-Dependency POSIX Shell SDK & CLI v0.56.0 (`scholar.sh`)
 # Usage:
 #   ./scholar.sh ask "Landauer limit"
 #   ./scholar.sh l0 "checked subtraction"
@@ -10,7 +10,7 @@
 #   ./scholar.sh training-commons "thermodynamic"
 
 set -eu
-SCHOLAR_SDK_VERSION="0.55.0"
+SCHOLAR_SDK_VERSION="0.56.0"
 SCHOLAR_URL="${COMMONS_SCHOLAR_URL:-https://scholar.askdavidc.ai}"
 SCHOLAR_URL="${SCHOLAR_URL%/}"
 
@@ -167,6 +167,11 @@ case "$cmd" in
     q="${1:-Landauer limit}"
     curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/jouledb/distinction"
     ;;
+  distinction-receipt|price-per-distinction|ppd)
+    q="${1:-Landauer limit}"
+    top="${2:-8}"
+    curl -fsSL --get --data-urlencode "q=${q}" --data-urlencode "top=${top}" "${SCHOLAR_URL}/api/distinction-receipt"
+    ;;
   capsules)
     eco="${1:-}"
     curl -fsSL --get --data-urlencode "ecosystem=${eco}" "${SCHOLAR_URL}/api/capsules"
@@ -175,13 +180,29 @@ case "$cmd" in
     h="${1:?handle required}"
     curl -fsSL "${SCHOLAR_URL}/api/identity/${h#@}"
     ;;
+  nucleus|coding-nucleus)
+    stratum="${1:-}"
+    if [ -n "$stratum" ]; then
+      curl -fsSL --get --data-urlencode "stratum=${stratum}" "${SCHOLAR_URL}/api/nucleus"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/nucleus"
+    fi
+    ;;
+  nucleus-decompose)
+    code="${1:?code snippet required}"
+    lang="${2:-rust}"
+    curl -fsSL --get --data-urlencode "code=${code}" --data-urlencode "lang=${lang}" "${SCHOLAR_URL}/api/nucleus/decompose"
+    ;;
+  nucleus-sweep)
+    curl -fsSL "${SCHOLAR_URL}/api/nucleus/sweep"
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"
     curl -fsSL --get --data-urlencode "q=${q}" "${SCHOLAR_URL}/api/reference/${slug#/}"
     ;;
   *)
-    printf "Usage: %s {version|stats|ask|prior-art|truth-lock|channels|watch|jouledb|capsules|identity|l0|chat|a2a|acp|scholar-bench|scholar-bench-leaderboard|walden-lineage|tufazip-codec|wai1-tufa-archive|multimodal-mdl-scheduler|training-commons|ref} [args...]\n" "$0" >&2
+    printf "Usage: %s {version|stats|ask|prior-art|truth-lock|channels|watch|jouledb|distinction-receipt|price-per-distinction|nucleus|nucleus-decompose|nucleus-sweep|capsules|identity|l0|chat|a2a|acp|scholar-bench|scholar-bench-leaderboard|walden-lineage|tufazip-codec|wai1-tufa-archive|multimodal-mdl-scheduler|training-commons|ref} [args...]\n" "$0" >&2
     exit 1
     ;;
 esac

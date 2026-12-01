@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <PackageId>CommonsScholar</PackageId>
-    <Version>0.55.0</Version>
+    <Version>0.56.0</Version>
     <Authors>Commons Scholar</Authors>
     <Description>Zero-dependency .NET SDK for Commons Scholar (7-Axis Ask, L0 Competence, OpenAI /v1, MCP, A2A 1.0, ACP, ScholarBench-2026, OpenAlex Walden Lineage, Tufazip &amp; Croissant 1.1).</Description>
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>

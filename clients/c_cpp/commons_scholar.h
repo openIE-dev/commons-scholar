@@ -1,12 +1,17 @@
-/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.55.0)
+/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.56.0)
  * Zero external dependencies (pure POSIX TCP sockets; compiles cleanly as C11 and C++20).
- * Supports /api/ask, /api/channels, /api/jouledb/distinction, /api/capsules, /api/prior-art,
+ * Supports /api/ask, /api/distinction-receipt, /api/channels, /api/jouledb/distinction, /api/capsules, /api/prior-art,
  * /v1/chat/completions, /a2a, /acp/runs, /api/reference/scholar-bench, and /api/reference/walden-lineage.
  */
 #ifndef COMMONS_SCHOLAR_H
 #define COMMONS_SCHOLAR_H
 
-#define COMMONS_SCHOLAR_SDK_VERSION "0.55.0"
+#if !defined(_POSIX_C_SOURCE) || _POSIX_C_SOURCE < 200809L
+#undef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+
+#define COMMONS_SCHOLAR_SDK_VERSION "0.56.0"
 
 #include <ctype.h>
 #include <netdb.h>
@@ -83,7 +88,7 @@ SCHOLAR_API char *scholar_http_request(
     int n = snprintf(
         req,
         req_cap,
-        "%s %s HTTP/1.1\r\nHost: %s\r\nAccept: application/json\r\nUser-Agent: commons-scholar-c/0.55.0\r\n%sContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
+        "%s %s HTTP/1.1\r\nHost: %s\r\nAccept: application/json\r\nUser-Agent: commons-scholar-c/0.56.0\r\n%sContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
         method,
         path_and_query,
         host,
@@ -175,11 +180,35 @@ SCHOLAR_API char *scholar_jouledb_distinction_get(const char *host, const char *
     return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
 }
 
+SCHOLAR_API char *scholar_distinction_receipt_get(const char *host, const char *port_str, const char *query, int top, int *out_status) {
+    char q_enc[512];
+    char path[768];
+    scholar_url_encode(query ? query : "", q_enc, sizeof(q_enc));
+    snprintf(path, sizeof(path), "/api/distinction-receipt?q=%s&top=%d", q_enc, top > 0 ? top : 8);
+    return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_price_per_distinction_get(const char *host, const char *port_str, const char *query, int top, int *out_status) {
+    return scholar_distinction_receipt_get(host, port_str, query, top, out_status);
+}
+
 SCHOLAR_API char *scholar_capsules_get(const char *host, const char *port_str, const char *ecosystem, int *out_status) {
     char e_enc[128];
     char path[256];
     scholar_url_encode(ecosystem ? ecosystem : "", e_enc, sizeof(e_enc));
     snprintf(path, sizeof(path), "/api/capsules?ecosystem=%s", e_enc);
+    return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_coding_nucleus_get(const char *host, const char *port_str, const char *stratum, int *out_status) {
+    char s_enc[128];
+    char path[256];
+    if (stratum && stratum[0] != '\0') {
+        scholar_url_encode(stratum, s_enc, sizeof(s_enc));
+        snprintf(path, sizeof(path), "/api/nucleus?stratum=%s", s_enc);
+    } else {
+        snprintf(path, sizeof(path), "/api/nucleus");
+    }
     return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
 }
 
@@ -256,8 +285,28 @@ public:
         return out;
     }
 
+    std::string distinction_receipt(const std::string &query, int top = 8, int *status = nullptr) const {
+        char *raw = scholar_distinction_receipt_get(host.c_str(), port.c_str(), query.c_str(), top, status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string price_per_distinction(const std::string &query, int top = 8, int *status = nullptr) const {
+        return distinction_receipt(query, top, status);
+    }
+
     std::string capsules(const std::string &ecosystem = "", int *status = nullptr) const {
         char *raw = scholar_capsules_get(host.c_str(), port.c_str(), ecosystem.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string coding_nucleus(const std::string &stratum = "", int *status = nullptr) const {
+        char *raw = scholar_coding_nucleus_get(host.c_str(), port.c_str(), stratum.c_str(), status);
         if (!raw) return {};
         std::string out(raw);
         free(raw);
