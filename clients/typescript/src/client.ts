@@ -671,4 +671,17 @@ export class CommonsClient {
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/flight/simulate", body, signal);
   }
+
+  /** Fetch 18 audited Design-to-Code, accessibility, local-first sync & supply-chain platforms (`GET /api/surface`). */
+  surfaceSync(camp = "", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/surface", camp ? { camp } : {}, signal);
+  }
+
+  /** Verify WCAG 2.2 AA, anti-slop hierarchy, RLS sync shapes & supply chain, and eject 4 UI stacks (`POST /api/surface/compile`). */
+  surfaceCompile(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/surface/compile", body, signal);
+  }
 }

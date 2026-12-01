@@ -420,3 +420,19 @@ func (c *Client) FlightSimulate(ctx context.Context, payload map[string]any) (ma
 	return res, err
 }
 
+func (c *Client) SurfaceSync(ctx context.Context, camp string) (map[string]any, error) {
+	var res map[string]any
+	var params map[string]string
+	if camp != "" {
+		params = map[string]string{"camp": camp}
+	}
+	err := c.GetJSON(ctx, "/api/surface", params, &res)
+	return res, err
+}
+
+func (c *Client) SurfaceCompile(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/surface/compile", payload, &res)
+	return res, err
+}
+

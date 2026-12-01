@@ -446,3 +446,10 @@ class CommonsScholarClient:
     def flight_simulate(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/flight/simulate", payload)  # type: ignore[return-value]
 
+    def surface_sync(self, *, camp: str = "") -> dict[str, Any]:
+        params = {"camp": camp} if camp else None
+        return self.get_json("/api/surface", params)  # type: ignore[return-value]
+
+    def surface_compile(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/surface/compile", payload)  # type: ignore[return-value]
+

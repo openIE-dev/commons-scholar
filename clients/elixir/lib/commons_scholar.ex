@@ -165,4 +165,12 @@ defmodule CommonsScholar do
   def flight_simulate_raw(topology \\ "payment-webhook-saga", base_url \\ @default_base) do
     get_raw("/api/flight/simulate", [topology: topology], base_url)
   end
+
+  def surface_sync_raw(camp \\ "", base_url \\ @default_base) do
+    if camp == "", do: get_raw("/api/surface", [], base_url), else: get_raw("/api/surface", [camp: camp], base_url)
+  end
+
+  def surface_compile_raw(surface \\ "s0-evidence-search-desk", base_url \\ @default_base) do
+    get_raw("/api/surface/compile", [surface: surface], base_url)
+  end
 end

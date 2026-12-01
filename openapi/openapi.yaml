@@ -3719,6 +3719,53 @@ paths:
       responses:
         "200":
           description: 18-platform reliability/SRE audit & flight scorecard
+  /surface:
+    get:
+      tags: [pages]
+      summary: Certified Calm UI, WCAG 2.2 AA / EAA, Local-First Sync & Slopsquatting Gate HTML page
+      operationId: getSurfaceSyncPage
+      responses:
+        "200":
+          description: HTML Calm UI, WCAG 2.2 AA, Local-First Sync & Anti-Slopsquatting Observatory page
+  /api/surface:
+    get:
+      tags: [meta]
+      summary: 18 audited Design-to-Code, accessibility, local-first sync & supply-chain platforms and 4 canonical surfaces
+      operationId: getSurfaceSyncCatalog
+      responses:
+        "200":
+          description: 18-platform UI/A11y/Sync/Supply-Chain audit & WCAG/RLS/Slopsquatting scorecard (ucb-surface v0.8.0)
+  /api/surface/compile:
+    get:
+      tags: [meta]
+      summary: Certify WCAG 2.2 AA contrast, 7-viewport non-overflow, RLS sync shapes & anti-slopsquatting and eject 4 native stacks
+      operationId: getSurfaceSyncCompile
+      responses:
+        "200":
+          description: Certified surface report & HTML/CSS, React/TS, SwiftUI, and Flutter projections
+    post:
+      tags: [meta]
+      summary: Certify custom or adversarial client/sync/supply-chain surface & eject 4 zero-lock-in UI stacks
+      operationId: postSurfaceSyncCompile
+      responses:
+        "200":
+          description: Certified surface report & HTML/CSS, React/TS, SwiftUI, and Flutter projections
+  /api/surface/systems.jsonl:
+    get:
+      tags: [meta]
+      summary: 18-Platform Design-to-Code, Accessibility, Local-First Sync & Supply-Chain Audit NDJSON shard
+      operationId: getSurfaceSyncSystemsJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 18 audited UI, A11y, Local-First Sync & Supply-Chain platforms
+  /api/ui-surface:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/surface
+      operationId: getUiSurfaceAlias
+      responses:
+        "200":
+          description: 18-platform UI/A11y/Sync/Supply-Chain audit & surface scorecard
   /api/basis:
     get:
       tags: [meta]

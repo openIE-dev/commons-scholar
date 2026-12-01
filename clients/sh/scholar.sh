@@ -256,6 +256,14 @@ case "$cmd" in
       curl -fsSL "${SCHOLAR_URL}/api/flight"
     fi
     ;;
+  surface|surface-sync|ui-surface)
+    surf="${1:-}"
+    if [ -n "$surf" ]; then
+      curl -fsSL --get --data-urlencode "surface=${surf}" "${SCHOLAR_URL}/api/surface/compile"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/surface"
+    fi
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"

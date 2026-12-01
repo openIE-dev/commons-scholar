@@ -497,6 +497,17 @@ impl CommonsScholarClient {
     pub fn flight_simulate(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/flight/simulate", payload)
     }
+
+    pub fn surface_sync(&self, camp: Option<&str>) -> Result<Value, SdkError> {
+        match camp {
+            Some(c) if !c.is_empty() => self.get_json("/api/surface", &[("camp", c)]),
+            _ => self.get_json("/api/surface", &[]),
+        }
+    }
+
+    pub fn surface_compile(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/surface/compile", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {

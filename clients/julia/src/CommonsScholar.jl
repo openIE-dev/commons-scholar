@@ -12,7 +12,7 @@ export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask, ask_raw, l
        chat_completions_raw, a2a_send_raw, acp_run_raw, reference_raw,
        scholar_bench_raw, scholar_bench_leaderboard_raw, walden_lineage_raw,
        tufazip_codec_raw, wai1_tufa_archive_raw, multimodal_mdl_scheduler_raw, training_commons_raw,
-       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, software_factory_raw, legacy_lift_raw, post_git_vcs_raw, post_git_vcs_simulate_raw, kepler_zero_llm_raw, kepler_synthesize_raw, omni_cleanroom_raw, omni_compile_raw, app_blueprint_raw, app_blueprint_compile_raw, flight_sre_raw, flight_simulate_raw, prior_art_raw
+       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, software_factory_raw, legacy_lift_raw, post_git_vcs_raw, post_git_vcs_simulate_raw, kepler_zero_llm_raw, kepler_synthesize_raw, omni_cleanroom_raw, omni_compile_raw, app_blueprint_raw, app_blueprint_compile_raw, flight_sre_raw, flight_simulate_raw, surface_sync_raw, surface_compile_raw, prior_art_raw
 
 const SDK_VERSION = "0.56.0"
 
@@ -181,5 +181,11 @@ flight_sre_raw(c::ScholarClient; camp::AbstractString="") =
 
 flight_simulate_raw(c::ScholarClient; topology::AbstractString="payment-webhook-saga") =
     get_raw(c, "/api/flight/simulate"; params=["topology" => String(topology)])
+
+surface_sync_raw(c::ScholarClient; camp::AbstractString="") =
+    isempty(String(camp)) ? get_raw(c, "/api/surface") : get_raw(c, "/api/surface"; params=["camp" => String(camp)])
+
+surface_compile_raw(c::ScholarClient; surface::AbstractString="s0-evidence-search-desk") =
+    get_raw(c, "/api/surface/compile"; params=["surface" => String(surface)])
 
 end # module

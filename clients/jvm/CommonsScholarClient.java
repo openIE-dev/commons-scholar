@@ -194,4 +194,14 @@ public final class CommonsScholarClient {
         String t = URLEncoder.encode(topology == null || topology.isEmpty() ? "payment-webhook-saga" : topology, StandardCharsets.UTF_8);
         return getRaw("/api/flight/simulate?topology=" + t);
     }
+
+    public String surfaceSyncRaw(String camp) throws IOException, InterruptedException {
+        String c = URLEncoder.encode(camp == null ? "" : camp, StandardCharsets.UTF_8);
+        return c.isEmpty() ? getRaw("/api/surface") : getRaw("/api/surface?camp=" + c);
+    }
+
+    public String surfaceCompileRaw(String surface) throws IOException, InterruptedException {
+        String s = URLEncoder.encode(surface == null || surface.isEmpty() ? "s0-evidence-search-desk" : surface, StandardCharsets.UTF_8);
+        return getRaw("/api/surface/compile?surface=" + s);
+    }
 }

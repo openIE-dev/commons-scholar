@@ -162,3 +162,12 @@ scholar_flight_sre <- function(camp = "", base_url = scholar_base_url()) {
 scholar_flight_simulate <- function(topology = "payment-webhook-saga", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/flight/simulate", list(topology = topology), base_url = base_url))
 }
+
+scholar_surface_sync <- function(camp = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(camp)) list(camp = camp) else list()
+  scholar_parse(scholar_get_raw("/api/surface", params, base_url = base_url))
+}
+
+scholar_surface_compile <- function(surface = "s0-evidence-search-desk", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/surface/compile", list(surface = surface), base_url = base_url))
+}
