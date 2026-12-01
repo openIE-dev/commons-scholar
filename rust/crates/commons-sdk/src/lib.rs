@@ -453,6 +453,17 @@ impl CommonsScholarClient {
     pub fn post_git_vcs_simulate(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/vcs/simulate", payload)
     }
+
+    pub fn kepler_zero_llm(&self, era: Option<&str>) -> Result<Value, SdkError> {
+        match era {
+            Some(e) if !e.is_empty() => self.get_json("/api/kepler", &[("era", e)]),
+            _ => self.get_json("/api/kepler", &[]),
+        }
+    }
+
+    pub fn kepler_synthesize(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/kepler/synthesize", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {

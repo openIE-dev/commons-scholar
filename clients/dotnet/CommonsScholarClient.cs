@@ -169,4 +169,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> PostGitVcsSimulateAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/vcs/simulate", payload, ct);
+
+    public Task<JsonDocument> KeplerZeroLlmAsync(string era = "", CancellationToken ct = default) =>
+        GetJsonAsync("/api/kepler", string.IsNullOrEmpty(era) ? null : new Dictionary<string, string> { ["era"] = era }, ct);
+
+    public Task<JsonDocument> KeplerSynthesizeAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/kepler/synthesize", payload, ct);
 }

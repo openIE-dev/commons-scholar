@@ -3547,6 +3547,45 @@ paths:
       responses:
         "200":
           description: NDJSON stream of 22 audited VCS architectures
+  /kepler:
+    get:
+      tags: [pages]
+      summary: Kepler Zero-LLM Program Synthesizer, Show-Your-Work Long-Division Receipts & 4 KB SECDED LUT6 MCU Observatory HTML page
+      operationId: getKeplerZeroLlmPage
+      responses:
+        "200":
+          description: HTML Kepler Zero-LLM & 4 KB MCU Observatory page
+  /api/kepler:
+    get:
+      tags: [meta]
+      summary: 12-system Non-LLM synthesis landscape, 4-node zero-source FedAvg FormJEPA, 500 Hz actuator & 4 KB SECDED LUT6 scorecard
+      operationId: getKeplerZeroLlmCatalog
+      responses:
+        "200":
+          description: Kepler Zero-LLM catalog and ucb-kepler v0.4.0 scorecard
+  /api/kepler/synthesize:
+    get:
+      tags: [meta]
+      summary: Synthesize verified Rust/Python/C99 + 4 KB SECDED LUT6 circuit with 0 LLM tokens and replay Long-Division Proof Receipt
+      operationId: getKeplerZeroLlmSynthesize
+      responses:
+        "200":
+          description: Replay-verified LongDivisionProofReceipt, 4 KB LUT6 SECDED status, WCA latch & JouleDB receipt
+    post:
+      tags: [meta]
+      summary: Execute custom Zero-LLM CEGIS + 8-Regime FormJEPA synthesis over EARS clause and I/O witness probes
+      operationId: postKeplerZeroLlmSynthesize
+      responses:
+        "200":
+          description: Replay-verified LongDivisionProofReceipt, 4 KB LUT6 SECDED status, WCA latch & JouleDB receipt
+  /api/kepler/landscape.jsonl:
+    get:
+      tags: [meta]
+      summary: 12-system Non-LLM & Verifier-Gated Synthesis Landscape NDJSON shard
+      operationId: getKeplerLandscapeJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 12 audited non-LLM & verifier-gated synthesis systems
   /api/factory:
     get:
       tags: [meta]

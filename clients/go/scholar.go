@@ -356,3 +356,19 @@ func (c *Client) PostGitVcsSimulate(ctx context.Context, payload map[string]any)
 	return res, err
 }
 
+func (c *Client) KeplerZeroLlm(ctx context.Context, era string) (map[string]any, error) {
+	var res map[string]any
+	var params map[string]string
+	if era != "" {
+		params = map[string]string{"era": era}
+	}
+	err := c.GetJSON(ctx, "/api/kepler", params, &res)
+	return res, err
+}
+
+func (c *Client) KeplerSynthesize(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/kepler/synthesize", payload, &res)
+	return res, err
+}
+

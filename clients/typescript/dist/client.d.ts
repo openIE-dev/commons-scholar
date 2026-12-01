@@ -1,5 +1,5 @@
-import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.55.0";
+import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
+export declare const SDK_VERSION = "0.56.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -105,7 +105,7 @@ export declare class CommonsClient {
     acpRun(prompt: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Fetch ready-to-pass function-calling tool schemas (`openai` | `anthropic` | `gemini`). */
     toolpack(provider?: "openai" | "anthropic" | "gemini", signal?: AbortSignal): Promise<unknown>;
-    /** Direct REST webhook invocation of any of the 58 Scholar MCP tools (`POST /api/tools/invoke`). */
+    /** Direct REST webhook invocation of any of the 59 Scholar MCP tools (`POST /api/tools/invoke`). */
     invokeTool(name: string, args?: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Query or POST to any `/api/reference/<slug>` solver, forge, ontology, or multimodal video engine. */
     reference<T = Record<string, unknown>>(slug: string, opts?: {
@@ -167,10 +167,11 @@ export declare class CommonsClient {
         signal?: AbortSignal;
     }): Promise<Record<string, unknown>>;
     /** Fetch cross-repo JCR-1 COSE_Sign1 Price-Per-Distinction receipt (`GET /api/distinction-receipt`). */
-    distinctionReceipt(query: string, opts?: {
-        top?: number;
-        signal?: AbortSignal;
-    }): Promise<Record<string, unknown>>;
+    distinctionReceipt(query: string, opts?: DistinctionReceiptOptions): Promise<DistinctionReceiptResponse>;
+    /** Alias for distinctionReceipt (`scholar_price_per_distinction` -> `GET /api/distinction-receipt`). */
+    pricePerDistinction(query: string, opts?: DistinctionReceiptOptions): Promise<DistinctionReceiptResponse>;
+    /** Snake_case alias for pricePerDistinction (`GET /api/distinction-receipt`). */
+    price_per_distinction(query: string, top?: number, signal?: AbortSignal): Promise<DistinctionReceiptResponse>;
     /** Inspect 10,240-bit Amorphic VSA hologram & 37-attractor basin (`GET /api/jouledb/amorphic`). */
     jouledbAmorphic(query?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Map OpenIE Research Radio, TV & Bilibili seams (`GET /api/jouledb/seams`). */
@@ -202,4 +203,46 @@ export declare class CommonsClient {
     publishDisclosure(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Deploy a Podcast RSS or lecture media stream (`POST /api/publish/feed`). */
     publishFeed(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch the 64-element Minimum Basis Nucleus (`N64`) catalog & Crucible summary (`GET /api/nucleus`). */
+    codingNucleus(opts?: {
+        stratum?: string;
+        full?: boolean;
+        signal?: AbortSignal;
+    }): Promise<Record<string, unknown>>;
+    /** Snake_case alias for codingNucleus (`GET /api/nucleus`). */
+    coding_nucleus(stratum?: string, full?: boolean, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Decompose source code into its 64-bit `NucleusFootprint(u64)` & JouleDB receipt (`POST /api/nucleus/decompose`). */
+    nucleusDecompose(code: string, lang?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Run unprompted multi-file `SWE-sweep` defect discovery (`POST /api/nucleus/sweep`). */
+    nucleusSweep(files: Array<{
+        path: string;
+        content: string;
+    }>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Run unprompted `SWE-sweep` + Copy-on-Write (`CoW`) auto-repair (`POST /api/nucleus/repair`). */
+    nucleusRepair(files: Array<{
+        path: string;
+        content: string;
+    }>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Lift legacy `COBOL`, `Fortran`, `C89`, or `PL/SQL` source to `N64` `Form` + safe Rust (`POST /api/nucleus/legacy-lift`). */
+    legacyLift(code: string, dialect?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch 8-Station Gate-First Software Factory catalog & `SAP-F1..SAP-F8` falsifier ledger (`GET /api/factory`). */
+    softwareFactory(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Execute closed-loop Research-Search-Coding Triad (`POST /api/factory/run`). */
+    softwareFactoryRun(body: {
+        spec?: string;
+        code?: string;
+        dialect?: string;
+        files?: Array<{
+            path: string;
+            content: string;
+        }>;
+    }, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch 22-system Post-Git & Game-VCS audit catalog & `ucb-vcs` scorecard (`GET /api/vcs`). */
+    postGitVcs(tribe?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Simulate `OFPN` Prolly-Merkle merge vs. `Git diff3`, `48 B FastCDC` obliteration & `Lore` Gatekeeper (`POST /api/vcs/simulate`). */
+    postGitVcsSimulate(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch 12-system Non-LLM synthesis landscape & `ucb-kepler` scorecard (`GET /api/kepler`). */
+    keplerZeroLlm(era?: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Synthesize verified Rust/Python/C99 + 4 KB SECDED `LUT6` circuit with 0 LLM tokens (`POST /api/kepler/synthesize`). */
+    keplerSynthesize(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

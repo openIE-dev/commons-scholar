@@ -229,3 +229,55 @@ export interface LivingResponse {
     n: number;
     modality?: string | null;
 }
+export interface DistinctionReceiptOptions {
+    /** Max distinguished claim states (1-32, default 8). */
+    top?: number;
+    signal?: AbortSignal;
+}
+/** Cross-repo JCR-1 `scholar-jouledb-ppd/1` COSE_Sign1 receipt payload. */
+export interface PricePerDistinctionReceipt {
+    jc_receipt: string;
+    query: string;
+    tx_time: string;
+    basin_id: string;
+    attractor_kind?: string;
+    claim_root_hex?: string;
+    ledger_root_hex?: string;
+    candidates_probed: number;
+    states_distinguished: number;
+    contradictions_surfaced: number;
+    retracted_count: number;
+    hologram_bytes: number;
+    codebook_bytes: number;
+    non_arbiter: boolean;
+    unmetered: boolean;
+    measured_pj?: number | null;
+    reported_pj?: number | null;
+    est_pj?: number | null;
+    measured_j?: number | null;
+    reported_j?: number | null;
+    est_j?: number | null;
+    reported_uj_per_distinction?: number | null;
+    est_uj_per_distinction?: number | null;
+    sensor?: string | null;
+    provenance_label: string;
+}
+export interface DistinctionReceiptResponse {
+    ok: boolean;
+    receipt: PricePerDistinctionReceipt;
+    cose_sign1_hex: string;
+    verifying_key_hex: string;
+    kid: string;
+    distinctions?: Array<Record<string, unknown>>;
+    contradictions?: Array<Record<string, unknown>>;
+    [key: string]: unknown;
+}
+export interface SweSweepFileInput {
+    path: string;
+    content: string;
+}
+export interface CodingNucleusOptions {
+    stratum?: string;
+    full?: boolean;
+    signal?: AbortSignal;
+}

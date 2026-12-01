@@ -619,4 +619,17 @@ export class CommonsClient {
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/vcs/simulate", body, signal);
   }
+
+  /** Fetch 12-system Non-LLM synthesis landscape & `ucb-kepler` scorecard (`GET /api/kepler`). */
+  keplerZeroLlm(era = "", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/kepler", era ? { era } : {}, signal);
+  }
+
+  /** Synthesize verified Rust/Python/C99 + 4 KB SECDED `LUT6` circuit with 0 LLM tokens (`POST /api/kepler/synthesize`). */
+  keplerSynthesize(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/kepler/synthesize", body, signal);
+  }
 }

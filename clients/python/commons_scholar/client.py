@@ -418,3 +418,10 @@ class CommonsScholarClient:
     def post_git_vcs_simulate(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/vcs/simulate", payload)  # type: ignore[return-value]
 
+    def kepler_zero_llm(self, *, era: str = "") -> dict[str, Any]:
+        params = {"era": era} if era else None
+        return self.get_json("/api/kepler", params)  # type: ignore[return-value]
+
+    def kepler_synthesize(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/kepler/synthesize", payload)  # type: ignore[return-value]
+

@@ -195,4 +195,14 @@ public struct CommonsScholarClient: Sendable {
     public func postGitVcsSimulate(payload: [String: Any]) async throws -> [String: Any] {
         try await postJSON(route: "/api/vcs/simulate", payload: payload)
     }
+
+    public func keplerZeroLlm(era: String = "") async throws -> [String: Any] {
+        var items: [URLQueryItem] = []
+        if !era.isEmpty { items.append(URLQueryItem(name: "era", value: era)) }
+        return try await getJSON(route: "/api/kepler", queryItems: items)
+    }
+
+    public func keplerSynthesize(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/kepler/synthesize", payload: payload)
+    }
 }

@@ -206,6 +206,18 @@ pub const ScholarClient = struct {
         }
         return list.toOwnedSlice(self.allocator);
     }
+
+    pub fn buildKeplerZeroLlmUrl(self: ScholarClient, era: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/kepler");
+        if (era.len > 0) {
+            try list.appendSlice(self.allocator, "?era=");
+            try appendPercentEncoded(self.allocator, &list, era);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
 };
 
 fn isUnreserved(b: u8) bool {

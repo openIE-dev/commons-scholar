@@ -1,3 +1,3 @@
-export { CommonsClient, CommonsError, type CommonsClientOptions, } from "./client.js";
+export { CommonsClient, CommonsError, SDK_VERSION, type CommonsClientOptions, } from "./client.js";
 export { parseSse } from "./sse.js";
-export type { AskOptions, AskResponse, BridgeHit, BridgeRow, BridgesResponse, CommunityHit, CorroboratedEntity, CorroboratedResponse, Disclosure, EntityIdea, EntityResponse, RelatedEntity, Hit, IdeaAtom, IdeaAtomEntity, LivingResponse, OpportunitiesResponse, OpportunityRow, PriorArtResponse, Mode, ModeSource, Stats, StreamEvent, StreamEventName, } from "./types.js";
+export type { AskOptions, AskResponse, BridgeHit, BridgeRow, BridgesResponse, CommunityHit, CorroboratedEntity, CorroboratedResponse, Disclosure, EntityIdea, EntityResponse, RelatedEntity, Hit, IdeaAtom, IdeaAtomEntity, LivingResponse, OpportunitiesResponse, OpportunityRow, PriorArtResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, PricePerDistinctionReceipt, CodingNucleusOptions, SweSweepFileInput, Mode, ModeSource, Stats, StreamEvent, StreamEventName, } from "./types.js";

@@ -133,4 +133,12 @@ defmodule CommonsScholar do
   def post_git_vcs_simulate_raw(op \\ "merge", base_url \\ @default_base) do
     get_raw("/api/vcs/simulate", [op: op], base_url)
   end
+
+  def kepler_zero_llm_raw(era \\ "", base_url \\ @default_base) do
+    if era == "", do: get_raw("/api/kepler", [], base_url), else: get_raw("/api/kepler", [era: era], base_url)
+  end
+
+  def kepler_synthesize_raw(symbol \\ "rail_pd_500hz", base_url \\ @default_base) do
+    get_raw("/api/kepler/synthesize", [symbol: symbol], base_url)
+  end
 end

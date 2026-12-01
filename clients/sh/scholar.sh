@@ -224,6 +224,14 @@ case "$cmd" in
       curl -fsSL "${SCHOLAR_URL}/api/vcs"
     fi
     ;;
+  kepler|zero-llm)
+    sym="${1:-}"
+    if [ -n "$sym" ]; then
+      curl -fsSL --get --data-urlencode "symbol=${sym}" "${SCHOLAR_URL}/api/kepler/synthesize"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/kepler"
+    fi
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"

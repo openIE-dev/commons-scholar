@@ -154,4 +154,14 @@ public final class CommonsScholarClient {
         String o = URLEncoder.encode(op == null || op.isEmpty() ? "merge" : op, StandardCharsets.UTF_8);
         return getRaw("/api/vcs/simulate?op=" + o);
     }
+
+    public String keplerZeroLlmRaw(String era) throws IOException, InterruptedException {
+        String e = URLEncoder.encode(era == null ? "" : era, StandardCharsets.UTF_8);
+        return e.isEmpty() ? getRaw("/api/kepler") : getRaw("/api/kepler?era=" + e);
+    }
+
+    public String keplerSynthesizeRaw(String symbol) throws IOException, InterruptedException {
+        String s = URLEncoder.encode(symbol == null || symbol.isEmpty() ? "rail_pd_500hz" : symbol, StandardCharsets.UTF_8);
+        return getRaw("/api/kepler/synthesize?symbol=" + s);
+    }
 }

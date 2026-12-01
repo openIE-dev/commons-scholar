@@ -126,3 +126,12 @@ scholar_post_git_vcs <- function(tribe = "", base_url = scholar_base_url()) {
 scholar_post_git_vcs_simulate <- function(op = "merge", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/vcs/simulate", list(op = op), base_url = base_url))
 }
+
+scholar_kepler_zero_llm <- function(era = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(era)) list(era = era) else list()
+  scholar_parse(scholar_get_raw("/api/kepler", params, base_url = base_url))
+}
+
+scholar_kepler_synthesize <- function(symbol = "rail_pd_500hz", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/kepler/synthesize", list(symbol = symbol), base_url = base_url))
+}

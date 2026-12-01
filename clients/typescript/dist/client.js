@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.55.0";
+export const SDK_VERSION = "0.56.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -211,7 +211,7 @@ export class CommonsClient {
     toolpack(provider = "openai", signal) {
         return this.getJson(`/api/tools/${provider}.json`, {}, signal);
     }
-    /** Direct REST webhook invocation of any of the 58 Scholar MCP tools (`POST /api/tools/invoke`). */
+    /** Direct REST webhook invocation of any of the 59 Scholar MCP tools (`POST /api/tools/invoke`). */
     invokeTool(name, args = {}, signal) {
         return this.postJson("/api/tools/invoke", { name, arguments: args }, signal);
     }
@@ -302,7 +302,15 @@ export class CommonsClient {
     }
     /** Fetch cross-repo JCR-1 COSE_Sign1 Price-Per-Distinction receipt (`GET /api/distinction-receipt`). */
     distinctionReceipt(query, opts = {}) {
-        return this.getJson("/api/distinction-receipt", { q: query, top: opts.top }, opts.signal);
+        return this.getJson("/api/distinction-receipt", { q: query, top: opts.top ?? 8 }, opts.signal);
+    }
+    /** Alias for distinctionReceipt (`scholar_price_per_distinction` -> `GET /api/distinction-receipt`). */
+    pricePerDistinction(query, opts = {}) {
+        return this.distinctionReceipt(query, opts);
+    }
+    /** Snake_case alias for pricePerDistinction (`GET /api/distinction-receipt`). */
+    price_per_distinction(query, top = 8, signal) {
+        return this.distinctionReceipt(query, { top, signal });
     }
     /** Inspect 10,240-bit Amorphic VSA hologram & 37-attractor basin (`GET /api/jouledb/amorphic`). */
     jouledbAmorphic(query = "reversible computing", signal) {
@@ -350,5 +358,53 @@ export class CommonsClient {
     /** Deploy a Podcast RSS or lecture media stream (`POST /api/publish/feed`). */
     publishFeed(body, signal) {
         return this.postJson("/api/publish/feed", body, signal);
+    }
+    /** Fetch the 64-element Minimum Basis Nucleus (`N64`) catalog & Crucible summary (`GET /api/nucleus`). */
+    codingNucleus(opts = {}) {
+        return this.getJson("/api/nucleus", { stratum: opts.stratum, full: opts.full ? "1" : undefined }, opts.signal);
+    }
+    /** Snake_case alias for codingNucleus (`GET /api/nucleus`). */
+    coding_nucleus(stratum = "", full = false, signal) {
+        return this.codingNucleus({ stratum: stratum || undefined, full, signal });
+    }
+    /** Decompose source code into its 64-bit `NucleusFootprint(u64)` & JouleDB receipt (`POST /api/nucleus/decompose`). */
+    nucleusDecompose(code, lang = "rust", signal) {
+        return this.postJson("/api/nucleus/decompose", { code, lang }, signal);
+    }
+    /** Run unprompted multi-file `SWE-sweep` defect discovery (`POST /api/nucleus/sweep`). */
+    nucleusSweep(files, signal) {
+        return this.postJson("/api/nucleus/sweep", { files }, signal);
+    }
+    /** Run unprompted `SWE-sweep` + Copy-on-Write (`CoW`) auto-repair (`POST /api/nucleus/repair`). */
+    nucleusRepair(files, signal) {
+        return this.postJson("/api/nucleus/repair", { files }, signal);
+    }
+    /** Lift legacy `COBOL`, `Fortran`, `C89`, or `PL/SQL` source to `N64` `Form` + safe Rust (`POST /api/nucleus/legacy-lift`). */
+    legacyLift(code, dialect = "", signal) {
+        return this.postJson("/api/nucleus/legacy-lift", { code, dialect: dialect || undefined }, signal);
+    }
+    /** Fetch 8-Station Gate-First Software Factory catalog & `SAP-F1..SAP-F8` falsifier ledger (`GET /api/factory`). */
+    softwareFactory(signal) {
+        return this.getJson("/api/factory", {}, signal);
+    }
+    /** Execute closed-loop Research-Search-Coding Triad (`POST /api/factory/run`). */
+    softwareFactoryRun(body, signal) {
+        return this.postJson("/api/factory/run", body, signal);
+    }
+    /** Fetch 22-system Post-Git & Game-VCS audit catalog & `ucb-vcs` scorecard (`GET /api/vcs`). */
+    postGitVcs(tribe = "", signal) {
+        return this.getJson("/api/vcs", tribe ? { tribe } : {}, signal);
+    }
+    /** Simulate `OFPN` Prolly-Merkle merge vs. `Git diff3`, `48 B FastCDC` obliteration & `Lore` Gatekeeper (`POST /api/vcs/simulate`). */
+    postGitVcsSimulate(body, signal) {
+        return this.postJson("/api/vcs/simulate", body, signal);
+    }
+    /** Fetch 12-system Non-LLM synthesis landscape & `ucb-kepler` scorecard (`GET /api/kepler`). */
+    keplerZeroLlm(era = "", signal) {
+        return this.getJson("/api/kepler", era ? { era } : {}, signal);
+    }
+    /** Synthesize verified Rust/Python/C99 + 4 KB SECDED `LUT6` circuit with 0 LLM tokens (`POST /api/kepler/synthesize`). */
+    keplerSynthesize(body, signal) {
+        return this.postJson("/api/kepler/synthesize", body, signal);
     }
 }
