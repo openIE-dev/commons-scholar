@@ -117,4 +117,12 @@ defmodule CommonsScholar do
   def nucleus_decompose_raw(code, lang \\ "rust", base_url \\ @default_base) do
     get_raw("/api/nucleus/decompose", [code: code, lang: lang], base_url)
   end
+
+  def software_factory_raw(base_url \\ @default_base) do
+    get_raw("/api/factory", [], base_url)
+  end
+
+  def legacy_lift_raw(code, dialect \\ "", base_url \\ @default_base) do
+    get_raw("/api/nucleus/legacy-lift", [code: code, dialect: dialect], base_url)
+  end
 end

@@ -12,7 +12,7 @@ export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask, ask_raw, l
        chat_completions_raw, a2a_send_raw, acp_run_raw, reference_raw,
        scholar_bench_raw, scholar_bench_leaderboard_raw, walden_lineage_raw,
        tufazip_codec_raw, wai1_tufa_archive_raw, multimodal_mdl_scheduler_raw, training_commons_raw,
-       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, prior_art_raw
+       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, software_factory_raw, legacy_lift_raw, prior_art_raw
 
 const SDK_VERSION = "0.56.0"
 
@@ -145,5 +145,11 @@ coding_nucleus_raw(c::ScholarClient; stratum::AbstractString="") =
 
 nucleus_decompose_raw(c::ScholarClient, code::AbstractString; lang::AbstractString="rust") =
     get_raw(c, "/api/nucleus/decompose"; params=["code" => String(code), "lang" => String(lang)])
+
+software_factory_raw(c::ScholarClient) =
+    get_raw(c, "/api/factory")
+
+legacy_lift_raw(c::ScholarClient, code::AbstractString; dialect::AbstractString="") =
+    get_raw(c, "/api/nucleus/legacy-lift"; params=["code" => String(code), "dialect" => String(dialect)])
 
 end # module

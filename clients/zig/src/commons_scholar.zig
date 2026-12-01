@@ -173,6 +173,27 @@ pub const ScholarClient = struct {
         }
         return list.toOwnedSlice(self.allocator);
     }
+
+    pub fn buildSoftwareFactoryUrl(self: ScholarClient) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/factory");
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildLegacyLiftUrl(self: ScholarClient, code: []const u8, dialect: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        try list.appendSlice(self.allocator, "/api/nucleus/legacy-lift?code=");
+        try appendPercentEncoded(self.allocator, &list, code);
+        if (dialect.len > 0) {
+            try list.appendSlice(self.allocator, "&dialect=");
+            try appendPercentEncoded(self.allocator, &list, dialect);
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
 };
 
 fn isUnreserved(b: u8) bool {

@@ -177,4 +177,12 @@ public struct CommonsScholarClient: Sendable {
     public func nucleusDecompose(code: String, lang: String = "rust") async throws -> [String: Any] {
         try await postJSON(route: "/api/nucleus/decompose", payload: ["code": code, "lang": lang])
     }
+
+    public func softwareFactory() async throws -> [String: Any] {
+        try await getJSON(route: "/api/factory")
+    }
+
+    public func legacyLift(code: String, dialect: String = "") async throws -> [String: Any] {
+        try await postJSON(route: "/api/nucleus/legacy-lift", payload: ["code": code, "dialect": dialect])
+    }
 }

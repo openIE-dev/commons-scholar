@@ -11,7 +11,7 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.56.0`): focused 8-tool MCP (`/mcp/core`), full 60-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.56.0`): focused 8-tool MCP (`/mcp/core`), full 61-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
     and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.56.0/index.js`,
@@ -3500,6 +3500,75 @@ paths:
       responses:
         "200":
           description: HTML Nucleus Observatory page
+  /factory:
+    get:
+      tags: [pages]
+      summary: Lights-Out 8-Station Gate-First Software Factory, Research-Search-Coding Triad & Legacy Lifter Observatory HTML page
+      operationId: getSoftwareFactoryPage
+      responses:
+        "200":
+          description: HTML Software Factory Observatory page
+  /api/factory:
+    get:
+      tags: [meta]
+      summary: 8-Station Software Factory catalog, SAP-F1..SAP-F8 falsifier ledger, 1,000-step dark campaign, 16 legacy modules & 12/12 CoW auto-repairs
+      operationId: getSoftwareFactoryCatalog
+      responses:
+        "200":
+          description: Software Factory scorecard and falsifier status
+  /api/factory/run:
+    get:
+      tags: [meta]
+      summary: Run closed-loop Research (Scholar prior art + truth.lock) -> Search (JouleDB morphic basin) -> Coding (8-station factory + 128 B UCB1 quorum) triad
+      operationId: getSoftwareFactoryRun
+      responses:
+        "200":
+          description: Triad execution report and zero-knowledge-of-source sovereignty receipt
+    post:
+      tags: [meta]
+      summary: Execute closed-loop Research-Search-Coding triad over specification, legacy source, or multi-file workspace
+      operationId: postSoftwareFactoryRun
+      responses:
+        "200":
+          description: Triad execution report and zero-knowledge-of-source sovereignty receipt
+  /api/factory/legacy.jsonl:
+    get:
+      tags: [meta]
+      summary: 16-module Legacy Estate Modernization NDJSON shard (COBOL COMP-3, Fortran 77/90, ANSI C89, PL/SQL)
+      operationId: getFactoryLegacyJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 16 replay-verified legacy modernization modules
+  /api/nucleus/repair:
+    get:
+      tags: [meta]
+      summary: Inspect 20-workspace Copy-on-Write SWE-sweep auto-repair benchmark scorecard
+      operationId: getNucleusRepairBenchmark
+      responses:
+        "200":
+          description: CoW SWE-sweep auto-repair scorecard
+    post:
+      tags: [meta]
+      summary: Discover hidden multi-file defects unprompted and stage CoW-verified minimal delta repairs
+      operationId: postNucleusRepair
+      responses:
+        "200":
+          description: CoW auto-repair report and minimal delta patches
+  /api/nucleus/legacy-lift:
+    get:
+      tags: [meta]
+      summary: Lift COBOL-85 COMP-3, Fortran 77/90, ANSI C89, or PL/SQL source into N64 Form and safe Rust projection
+      operationId: getNucleusLegacyLift
+      responses:
+        "200":
+          description: Legacy modernization scorecard or lifted safe Rust projection
+    post:
+      tags: [meta]
+      summary: Lift legacy COBOL, Fortran, C89, or PL/SQL code into N64 Form + safe Rust projection with SAP-F3 scope
+      operationId: postNucleusLegacyLift
+      responses:
+        "200":
+          description: Lifted legacy artifact and hazard remediation ledger
   /api/nucleus:
     get:
       tags: [meta]

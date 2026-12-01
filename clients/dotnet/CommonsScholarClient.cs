@@ -151,4 +151,16 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> NucleusSweepAsync(object files, CancellationToken ct = default) =>
         PostJsonAsync("/api/nucleus/sweep", new { files }, ct);
+
+    public Task<JsonDocument> NucleusRepairAsync(object files, CancellationToken ct = default) =>
+        PostJsonAsync("/api/nucleus/repair", new { files }, ct);
+
+    public Task<JsonDocument> LegacyLiftAsync(string code, string dialect = "", CancellationToken ct = default) =>
+        PostJsonAsync("/api/nucleus/legacy-lift", new { code, dialect }, ct);
+
+    public Task<JsonDocument> SoftwareFactoryAsync(CancellationToken ct = default) =>
+        GetJsonAsync("/api/factory", null, ct);
+
+    public Task<JsonDocument> SoftwareFactoryRunAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/factory/run", payload, ct);
 }

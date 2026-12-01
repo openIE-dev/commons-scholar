@@ -426,6 +426,22 @@ impl CommonsScholarClient {
     pub fn nucleus_sweep(&self, files: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/nucleus/sweep", &json!({ "files": files }))
     }
+
+    pub fn nucleus_repair(&self, files: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/nucleus/repair", &json!({ "files": files }))
+    }
+
+    pub fn legacy_lift(&self, code: &str, dialect: &str) -> Result<Value, SdkError> {
+        self.post_json("/api/nucleus/legacy-lift", &json!({ "code": code, "dialect": dialect }))
+    }
+
+    pub fn software_factory(&self) -> Result<Value, SdkError> {
+        self.get_json("/api/factory", &[])
+    }
+
+    pub fn software_factory_run(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/factory/run", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {

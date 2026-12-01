@@ -212,6 +212,20 @@ SCHOLAR_API char *scholar_coding_nucleus_get(const char *host, const char *port_
     return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
 }
 
+SCHOLAR_API char *scholar_software_factory_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/factory", NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_legacy_lift_get(const char *host, const char *port_str, const char *code, const char *dialect, int *out_status) {
+    char c_enc[512];
+    char d_enc[64];
+    char path[768];
+    scholar_url_encode(code ? code : "", c_enc, sizeof(c_enc));
+    scholar_url_encode(dialect ? dialect : "", d_enc, sizeof(d_enc));
+    snprintf(path, sizeof(path), "/api/nucleus/legacy-lift?code=%s&dialect=%s", c_enc, d_enc);
+    return scholar_http_request(host, port_str, "GET", path, NULL, out_status);
+}
+
 #ifdef __cplusplus
 } /* extern "C" */
 
@@ -307,6 +321,14 @@ public:
 
     std::string coding_nucleus(const std::string &stratum = "", int *status = nullptr) const {
         char *raw = scholar_coding_nucleus_get(host.c_str(), port.c_str(), stratum.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string software_factory(int *status = nullptr) const {
+        char *raw = scholar_software_factory_get(host.c_str(), port.c_str(), status);
         if (!raw) return {};
         std::string out(raw);
         free(raw);

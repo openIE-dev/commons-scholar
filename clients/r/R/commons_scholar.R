@@ -109,3 +109,11 @@ scholar_coding_nucleus <- function(stratum = "", base_url = scholar_base_url()) 
 scholar_nucleus_decompose <- function(code, lang = "rust", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/nucleus/decompose", list(code = code, lang = lang), base_url = base_url))
 }
+
+scholar_software_factory <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/factory", list(), base_url = base_url))
+}
+
+scholar_legacy_lift <- function(code, dialect = "", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/nucleus/legacy-lift", list(code = code, dialect = dialect), base_url = base_url))
+}

@@ -316,3 +316,27 @@ func (c *Client) NucleusSweep(ctx context.Context, files []map[string]string) (m
 	return res, err
 }
 
+func (c *Client) NucleusRepair(ctx context.Context, files []map[string]string) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/nucleus/repair", map[string]any{"files": files}, &res)
+	return res, err
+}
+
+func (c *Client) LegacyLift(ctx context.Context, code, dialect string) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/nucleus/legacy-lift", map[string]any{"code": code, "dialect": dialect}, &res)
+	return res, err
+}
+
+func (c *Client) SoftwareFactory(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/factory", nil, &res)
+	return res, err
+}
+
+func (c *Client) SoftwareFactoryRun(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/factory/run", payload, &res)
+	return res, err
+}
+

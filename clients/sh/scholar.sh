@@ -196,6 +196,26 @@ case "$cmd" in
   nucleus-sweep)
     curl -fsSL "${SCHOLAR_URL}/api/nucleus/sweep"
     ;;
+  nucleus-repair)
+    curl -fsSL "${SCHOLAR_URL}/api/nucleus/repair"
+    ;;
+  legacy-lift)
+    code="${1:-}"
+    dialect="${2:-}"
+    if [ -n "$code" ]; then
+      curl -fsSL --get --data-urlencode "code=${code}" --data-urlencode "dialect=${dialect}" "${SCHOLAR_URL}/api/nucleus/legacy-lift"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/nucleus/legacy-lift"
+    fi
+    ;;
+  factory|software-factory)
+    spec="${1:-}"
+    if [ -n "$spec" ]; then
+      curl -fsSL --get --data-urlencode "spec=${spec}" "${SCHOLAR_URL}/api/factory/run"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/factory"
+    fi
+    ;;
   ref)
     slug="${1:?reference slug required}"
     q="${2:-}"

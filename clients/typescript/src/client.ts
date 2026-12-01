@@ -576,4 +576,34 @@ export class CommonsClient {
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/nucleus/sweep", { files }, signal);
   }
+
+  /** Run unprompted `SWE-sweep` + Copy-on-Write (`CoW`) auto-repair (`POST /api/nucleus/repair`). */
+  nucleusRepair(
+    files: Array<{ path: string; content: string }>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/nucleus/repair", { files }, signal);
+  }
+
+  /** Lift legacy `COBOL`, `Fortran`, `C89`, or `PL/SQL` source to `N64` `Form` + safe Rust (`POST /api/nucleus/legacy-lift`). */
+  legacyLift(
+    code: string,
+    dialect = "",
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/nucleus/legacy-lift", { code, dialect: dialect || undefined }, signal);
+  }
+
+  /** Fetch 8-Station Gate-First Software Factory catalog & `SAP-F1..SAP-F8` falsifier ledger (`GET /api/factory`). */
+  softwareFactory(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/factory", {}, signal);
+  }
+
+  /** Execute closed-loop Research-Search-Coding Triad (`POST /api/factory/run`). */
+  softwareFactoryRun(
+    body: { spec?: string; code?: string; dialect?: string; files?: Array<{ path: string; content: string }> },
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/factory/run", body, signal);
+  }
 }

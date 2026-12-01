@@ -396,3 +396,18 @@ class CommonsScholarClient:
     def nucleus_sweep(self, files: list[dict[str, str]]) -> dict[str, Any]:
         return self.post_json("/api/nucleus/sweep", {"files": files})  # type: ignore[return-value]
 
+    def nucleus_repair(self, files: list[dict[str, str]]) -> dict[str, Any]:
+        return self.post_json("/api/nucleus/repair", {"files": files})  # type: ignore[return-value]
+
+    def legacy_lift(self, code: str, *, dialect: str = "") -> dict[str, Any]:
+        payload: dict[str, Any] = {"code": code}
+        if dialect:
+            payload["dialect"] = dialect
+        return self.post_json("/api/nucleus/legacy-lift", payload)  # type: ignore[return-value]
+
+    def software_factory(self) -> dict[str, Any]:
+        return self.get_json("/api/factory")  # type: ignore[return-value]
+
+    def software_factory_run(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/factory/run", payload)  # type: ignore[return-value]
+

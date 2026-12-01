@@ -134,4 +134,14 @@ public final class CommonsScholarClient {
         String l = URLEncoder.encode(lang == null || lang.isEmpty() ? "rust" : lang, StandardCharsets.UTF_8);
         return getRaw("/api/nucleus/decompose?code=" + c + "&lang=" + l);
     }
+
+    public String softwareFactoryRaw() throws IOException, InterruptedException {
+        return getRaw("/api/factory");
+    }
+
+    public String legacyLiftRaw(String code, String dialect) throws IOException, InterruptedException {
+        String c = URLEncoder.encode(code == null ? "" : code, StandardCharsets.UTF_8);
+        String d = URLEncoder.encode(dialect == null ? "" : dialect, StandardCharsets.UTF_8);
+        return getRaw("/api/nucleus/legacy-lift?code=" + c + "&dialect=" + d);
+    }
 }
