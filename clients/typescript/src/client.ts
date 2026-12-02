@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.58.0";
+export const SDK_VERSION = "0.59.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -709,5 +709,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/hourglass/verify", body, signal);
+  }
+
+  /** Fetch UCB v1.1.0 Cospan Interfaces scorecard, 7-entry interface economics ledger, N=64 MDL optimality & Lux A2UI catalog (`GET /api/cospan`). */
+  cospanInterfaces(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/cospan", {}, signal);
+  }
+
+  /** Verify SI dimensional cospan port handoffs, Vest non-malleable wire combinators, WIT linear handles, JouleContract v0.8.0, WCA/AP2/x402 & Lux A2UI (`POST /api/cospan/verify`). */
+  cospanVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/cospan/verify", body, signal);
   }
 }

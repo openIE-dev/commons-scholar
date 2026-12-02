@@ -1,4 +1,4 @@
-// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.58.0)
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.59.0)
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -7,7 +7,7 @@ namespace CommonsScholar;
 
 public sealed class CommonsScholarClient
 {
-    public const string SdkVersion = "0.58.0";
+    public const string SdkVersion = "0.59.0";
     private readonly HttpClient _http;
     public string BaseUrl { get; }
 
@@ -16,7 +16,7 @@ public sealed class CommonsScholarClient
         BaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? "https://scholar.askdavidc.ai" : baseUrl.TrimEnd('/');
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.58.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.59.0");
         if (!string.IsNullOrWhiteSpace(bearerToken))
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
@@ -211,4 +211,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> HourglassVerifyAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/hourglass/verify", payload, ct);
+
+    public Task<JsonDocument> CospanInterfacesAsync(CancellationToken ct = default) =>
+        GetJsonAsync("/api/cospan", null, ct);
+
+    public Task<JsonDocument> CospanVerifyAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/cospan/verify", payload, ct);
 }

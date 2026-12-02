@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.58.0";
+export const SDK_VERSION = "0.59.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -454,5 +454,13 @@ export class CommonsClient {
     /** Verify zero-axiom Lean 4.36 extraction, WebGPU WGSL W-GRP-1..3 shader, 4,352-bit Kulisch superaccumulator, Cinder SLS & cleanroom-receipt/1 seal (`POST /api/hourglass/verify`). */
     hourglassVerify(body, signal) {
         return this.postJson("/api/hourglass/verify", body, signal);
+    }
+    /** Fetch UCB v1.1.0 Cospan Interfaces scorecard, 7-entry interface economics ledger, N=64 MDL optimality & Lux A2UI catalog (`GET /api/cospan`). */
+    cospanInterfaces(signal) {
+        return this.getJson("/api/cospan", {}, signal);
+    }
+    /** Verify SI dimensional cospan port handoffs, Vest non-malleable wire combinators, WIT linear handles, JouleContract v0.8.0, WCA/AP2/x402 & Lux A2UI (`POST /api/cospan/verify`). */
+    cospanVerify(body, signal) {
+        return this.postJson("/api/cospan/verify", body, signal);
     }
 }

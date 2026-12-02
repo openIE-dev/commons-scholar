@@ -1,5 +1,5 @@
 """
-CommonsScholar — Zero-External-Dependency Native Julia SDK (`CommonsScholar.jl`, v0.58.0)
+CommonsScholar — Zero-External-Dependency Native Julia SDK (`CommonsScholar.jl`, v0.59.0)
 Uses only Julia stdlib `Downloads` + `IOBuffer` for grounded 7-Axis `ask`, `l0_context`,
 8-Ecosystem `channels`, `jouledb_distinction`, `capsules`, OpenAI `/v1/chat/completions`,
 `A2A 1.0`, `ACP`, `ScholarBench-2026` Leaderboard, `OpenAlex Walden` Lineage, and `Hourglass v1.0.0`.
@@ -12,9 +12,9 @@ export SDK_VERSION, ScholarClient, build_url, get_raw, post_raw, ask, ask_raw, l
        chat_completions_raw, a2a_send_raw, acp_run_raw, reference_raw,
        scholar_bench_raw, scholar_bench_leaderboard_raw, walden_lineage_raw,
        tufazip_codec_raw, wai1_tufa_archive_raw, multimodal_mdl_scheduler_raw, training_commons_raw,
-       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, software_factory_raw, legacy_lift_raw, post_git_vcs_raw, post_git_vcs_simulate_raw, kepler_zero_llm_raw, kepler_synthesize_raw, omni_cleanroom_raw, omni_compile_raw, app_blueprint_raw, app_blueprint_compile_raw, flight_sre_raw, flight_simulate_raw, surface_sync_raw, surface_compile_raw, form_cleanroom_raw, form_verify_raw, hourglass_v1_raw, hourglass_verify_raw, prior_art_raw
+       sdk_registry_raw, channels_raw, jouledb_distinction_raw, distinction_receipt_raw, price_per_distinction, capsules_raw, coding_nucleus_raw, nucleus_decompose_raw, software_factory_raw, legacy_lift_raw, post_git_vcs_raw, post_git_vcs_simulate_raw, kepler_zero_llm_raw, kepler_synthesize_raw, omni_cleanroom_raw, omni_compile_raw, app_blueprint_raw, app_blueprint_compile_raw, flight_sre_raw, flight_simulate_raw, surface_sync_raw, surface_compile_raw, form_cleanroom_raw, form_verify_raw, hourglass_v1_raw, hourglass_verify_raw, cospan_interfaces_raw, cospan_verify_raw, prior_art_raw
 
-const SDK_VERSION = "0.58.0"
+const SDK_VERSION = "0.59.0"
 
 Base.@kwdef struct ScholarClient
     base_url::String = "https://scholar.askdavidc.ai"
@@ -53,7 +53,7 @@ end
 function _headers(client::ScholarClient; json_body::Bool=false)
     h = Pair{String,String}[
         "Accept" => "application/json",
-        "User-Agent" => "commons-scholar-julia/0.58.0",
+        "User-Agent" => "commons-scholar-julia/0.59.0",
     ]
     json_body && push!(h, "Content-Type" => "application/json")
     if client.bearer_token !== nothing && !isempty(client.bearer_token)
@@ -199,5 +199,11 @@ hourglass_v1_raw(c::ScholarClient) =
 
 hourglass_verify_raw(c::ScholarClient; kernel::AbstractString="k0-fma-dot", cut_point::Int=17) =
     get_raw(c, "/api/hourglass/verify"; params=["kernel" => String(kernel), "cut_point" => string(cut_point)])
+
+cospan_interfaces_raw(c::ScholarClient) =
+    get_raw(c, "/api/cospan")
+
+cospan_verify_raw(c::ScholarClient; preset::AbstractString="mars-orbiter-lbfs") =
+    get_raw(c, "/api/cospan/verify"; params=["preset" => String(preset)])
 
 end # module

@@ -1,4 +1,4 @@
-# `scholar.askdavidc.ai/sdk/go` — Zero-Dependency Go SDK (`v0.58.0`)
+# `scholar.askdavidc.ai/sdk/go` — Zero-Dependency Go SDK (`v0.59.0`)
 
 Native Go `1.22+` client (`net/http` stdlib only) for **The Commons** (`https://scholar.askdavidc.ai`).
 
@@ -6,7 +6,7 @@ Native Go `1.22+` client (`net/http` stdlib only) for **The Commons** (`https://
 
 ```bash
 GOPROXY=https://scholar.askdavidc.ai/goproxy,direct GONOSUMDB="scholar.askdavidc.ai/*" \
-  go get scholar.askdavidc.ai/sdk/go@v0.58.0
+  go get scholar.askdavidc.ai/sdk/go@v0.59.0
 ```
 
 ## Quickstart

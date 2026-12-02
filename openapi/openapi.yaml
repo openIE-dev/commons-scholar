@@ -11,12 +11,12 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.58.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.59.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.58.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.59.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.58.0
+  version: 0.59.0
   license:
     name: AGPL-3.0
 servers:
@@ -2201,7 +2201,7 @@ paths:
   /api/registries:
     get:
       tags: [meta]
-      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.58.0
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.59.0
       operationId: getHostedPackageRegistries
       responses:
         "200":
@@ -3860,6 +3860,77 @@ paths:
       responses:
         "200":
           description: RFC 4180 CSV of 182 language x failure-class rows
+  /cospan:
+    get:
+      tags: [pages]
+      summary: Cospan v1.1.0 Compositional Interfaces, JouleContract v0.8.0, Vest, WIT, Lux A2UI 1.0 & Maximal Basis HTML workbench
+      operationId: getCospanV11Page
+      responses:
+        "200":
+          description: HTML Cospan v1.1.0 Observatory page
+  /interfaces:
+    get:
+      tags: [pages]
+      summary: Alias of GET /cospan
+      operationId: getCospanInterfacesAliasPage
+      responses:
+        "200":
+          description: HTML Cospan v1.1.0 Observatory page
+  /api/cospan:
+    get:
+      tags: [meta]
+      summary: Cospan v1.1.0 scorecard, 7 primary interface-economics figures, 22 JouleContract demoted states, Lux A2UI catalog, and N=64 MDL optimality proof
+      operationId: getCospanV11Catalog
+      responses:
+        "200":
+          description: Cospan v1.1.0 catalog JSON
+  /api/interfaces:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/cospan
+      operationId: getCospanInterfacesAlias
+      responses:
+        "200":
+          description: Cospan v1.1.0 catalog JSON
+  /api/cospan/verify:
+    get:
+      tags: [meta]
+      summary: Verify SI dimensional & rational-scale port handoffs, Vest non-malleability, WIT linear handles, JouleContract v0.8.0 zero-netting, Lux A2UI + SPRT, and 5-class residual classification
+      operationId: getCospanV11Verify
+      responses:
+        "200":
+          description: Verified Cospan v1.1.0 bundle JSON
+    post:
+      tags: [meta]
+      summary: Verify custom port preset, adapter synthesis toggle, and source code fragment across Cospan v1.1.0 and Maximal Basis Reflection
+      operationId: postCospanV11Verify
+      responses:
+        "200":
+          description: Verified Cospan v1.1.0 bundle JSON
+  /api/cospan/interface-economics.jsonl:
+    get:
+      tags: [meta]
+      summary: Deterministic 7-entry primary interface-economics JSONL ledger (strictly non-summed across kinds and stock/flow)
+      operationId: getCospanInterfaceEconomicsJsonl
+      responses:
+        "200":
+          description: JSONL ledger of primary interface-economics figures
+  /api/cospan/residual-sweeps.jsonl:
+    get:
+      tags: [meta]
+      summary: External multi-file repository residual sweep reports (openIE-dev/cleanroom, lux-design-control-plane, joulecontract-rs)
+      operationId: getCospanResidualSweepsJsonl
+      responses:
+        "200":
+          description: JSONL residual sweep reports
+  /api/cospan/expansion-ledger.jsonl:
+    get:
+      tags: [meta]
+      summary: Versioned Constellation grammar expansion ledger (OpenQASM 3.0 and RCE zero-residual coverage)
+      operationId: getCospanExpansionLedgerJsonl
+      responses:
+        "200":
+          description: JSONL ledger of Constellation grammar expansions
   /api/basis:
     get:
       tags: [meta]

@@ -1,6 +1,6 @@
 # ai-sdk-commons
 
-A [Vercel AI SDK](https://ai-sdk.dev) chat app that answers **grounded in The Commons** (`https://scholar.askdavidc.ai`) — retrieving timestamped spoken quotes, independent channel-owner corroboration, and contested claims via the unified [`commons-scholar`](../../clients/typescript) (`v0.58.0`) SDK.
+A [Vercel AI SDK](https://ai-sdk.dev) chat app that answers **grounded in The Commons** (`https://scholar.askdavidc.ai`) — retrieving timestamped spoken quotes, independent channel-owner corroboration, and contested claims via the unified [`commons-scholar`](../../clients/typescript) (`v0.59.0`) SDK.
 
 ```
 Browser (useChat)
