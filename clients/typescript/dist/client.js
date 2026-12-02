@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.62.0";
+export const SDK_VERSION = "0.63.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -486,5 +486,13 @@ export class CommonsClient {
     /** Verify JoulePlan v0.1, Pool/Mesh, JouleTable/Sense, Cleanroom Plant2 & Task Satiation (`POST /api/substrate/verify`). */
     substrateVerify(body, signal) {
         return this.postJson("/api/substrate/verify", body, signal);
+    }
+    /** Fetch UCB v1.5.0 20-crate Liquid Silicon, fpos, VAULT16, CAD/MathGround & WAI2 catalog (`GET /api/silicon`). */
+    liquidSilicon(signal) {
+        return this.getJson("/api/silicon", {}, signal);
+    }
+    /** Verify fpos Derive, Phase-6 Liquid Silicon, VAULT16/MLT1, CAD/SKY130 & WAI2 (`POST /api/silicon/verify`). */
+    liquidSiliconVerify(body, signal) {
+        return this.postJson("/api/silicon/verify", body, signal);
     }
 }

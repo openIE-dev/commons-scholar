@@ -1,11 +1,11 @@
 defmodule CommonsScholar do
   @moduledoc """
-  Zero-dependency Native Elixir / OTP BEAM client v0.62.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
+  Zero-dependency Native Elixir / OTP BEAM client v0.63.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
   Uses OTP `:httpc` for grounded 7-Axis Ask, 8-Ecosystem Channels, JouleDB Price-Per-Distinction Receipts,
   Sandboxed Capsules, Spoken Prior Art, OpenAI `/v1`, A2A 1.0, ACP, ScholarBench-2026, Walden Lineage, and Hourglass v1.0.0 APIs.
   """
 
-  @sdk_version "0.62.0"
+  @sdk_version "0.63.0"
   @default_base "https://scholar.askdavidc.ai"
 
   def sdk_version, do: @sdk_version
@@ -17,7 +17,7 @@ defmodule CommonsScholar do
     path = if String.starts_with?(route, "/"), do: route, else: "/" <> route
     qs = URI.encode_query(query)
     full = if qs == "", do: root <> path, else: root <> path <> "?" <> qs
-    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.62.0"}]
+    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.63.0"}]
 
     case :httpc.request(:get, {String.to_charlist(full), headers}, [], body_format: :binary) do
       {:ok, {{_, code, _}, _, body}} when code in 200..299 -> {:ok, body}
@@ -32,7 +32,7 @@ defmodule CommonsScholar do
     root = String.trim_trailing(base_url, "/")
     path = if String.starts_with?(route, "/"), do: route, else: "/" <> route
     full = root <> path
-    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.62.0"}]
+    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.63.0"}]
     req = {String.to_charlist(full), headers, ~c"application/json", json_body}
 
     case :httpc.request(:post, req, [], body_format: :binary) do
@@ -220,5 +220,13 @@ defmodule CommonsScholar do
 
   def substrate_verify_raw(preset \\ "clean-24of24-jouleplan-pool-mesh", base_url \\ @default_base) do
     get_raw("/api/substrate/verify", [preset: preset], base_url)
+  end
+
+  def liquid_silicon_raw(base_url \\ @default_base) do
+    get_raw("/api/silicon", [], base_url)
+  end
+
+  def liquid_silicon_verify_raw(preset \\ "clean-9target-fpos-vault16-wai2", base_url \\ @default_base) do
+    get_raw("/api/silicon/verify", [preset: preset], base_url)
   end
 end

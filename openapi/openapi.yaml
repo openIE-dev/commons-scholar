@@ -11,12 +11,12 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.62.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.63.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.62.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.63.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.62.0
+  version: 0.63.0
   license:
     name: AGPL-3.0
 servers:
@@ -2201,7 +2201,7 @@ paths:
   /api/registries:
     get:
       tags: [meta]
-      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.62.0
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.63.0
       operationId: getHostedPackageRegistries
       responses:
         "200":
@@ -4152,6 +4152,77 @@ paths:
       responses:
         "200":
           description: NDJSON stream of 24 Open-Standards rows
+  /silicon:
+    get:
+      tags: [pages]
+      summary: UCB v1.5.0 Hardware-to-Wafer Silicon Observatory (fpos Zero-Guess Hardware Derivation, Phase-6 Liquid Silicon 9-Target Confluence, VAULT16 64 KB SRAM LUT6 + MLT1 5-Mode Codec, openie-cad/MathGround Safety & Deep WAI1/WAI2 Verifier)
+      operationId: getSiliconV15Page
+      responses:
+        "200":
+          description: HTML Silicon v1.5.0 Observatory page
+  /liquid-silicon:
+    get:
+      tags: [pages]
+      summary: Alias of GET /silicon
+      operationId: getLiquidSiliconAliasPage
+      responses:
+        "200":
+          description: HTML Silicon v1.5.0 Observatory page
+  /fpos:
+    get:
+      tags: [pages]
+      summary: Alias of GET /silicon
+      operationId: getFposAliasPage
+      responses:
+        "200":
+          description: HTML Silicon v1.5.0 Observatory page
+  /api/silicon:
+    get:
+      tags: [meta]
+      summary: UCB v1.5.0 20-crate SiliconV15Scorecard, 9 Liquid Silicon targets, fpos nRF52832 peripheral schemas, VAULT16 64 KB watch-SRAM budget, MathGround SKY130A/UCIe/RaBitQ safety, and WAI reader limits
+      operationId: getSiliconV15Catalog
+      responses:
+        "200":
+          description: Silicon v1.5.0 catalog JSON
+  /api/liquid-silicon:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/silicon
+      operationId: getLiquidSiliconAliasCatalog
+      responses:
+        "200":
+          description: Silicon v1.5.0 catalog JSON
+  /api/fpos:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/silicon
+      operationId: getFposAliasCatalog
+      responses:
+        "200":
+          description: Silicon v1.5.0 catalog JSON
+  /api/silicon/verify:
+    get:
+      tags: [meta]
+      summary: Verify fpos HardwareGraph & peripheral register derivation, Phase-6 Liquid Silicon 9-target confluence + Titans LoRA + K=4 Cinder speculation + WLIQKV01 KV, VAULT16 64 KB SRAM + 0x3C apoptosis + MLT1, openie-cad/MathGround safety, and deep WAI1/WAI2 container rules
+      operationId: getSiliconV15Verify
+      responses:
+        "200":
+          description: Verified Silicon v1.5.0 bundle JSON
+    post:
+      tags: [meta]
+      summary: Verify custom Silicon v1.5.0 preset and fpos peripheral target
+      operationId: postSiliconV15Verify
+      responses:
+        "200":
+          description: Verified Silicon v1.5.0 bundle JSON
+  /api/silicon/targets-9.jsonl:
+    get:
+      tags: [meta]
+      summary: 9-row NDJSON matrix covering all 9 Phase-6 Liquid Silicon bit-exact GPU, seL4, Wasm32, CMOS RTL, FPGA, and SkyWater 130 nm GDSII targets
+      operationId: getLiquidSiliconTargets9Jsonl
+      responses:
+        "200":
+          description: NDJSON stream of 9 Liquid Silicon targets
   /api/basis:
     get:
       tags: [meta]
