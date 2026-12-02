@@ -1,4 +1,4 @@
-// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.65.0)
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.66.0)
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -7,7 +7,7 @@ namespace CommonsScholar;
 
 public sealed class CommonsScholarClient
 {
-    public const string SdkVersion = "0.65.0";
+    public const string SdkVersion = "0.66.0";
     private readonly HttpClient _http;
     public string BaseUrl { get; }
 
@@ -16,7 +16,7 @@ public sealed class CommonsScholarClient
         BaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? "https://scholar.askdavidc.ai" : baseUrl.TrimEnd('/');
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.65.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.66.0");
         if (!string.IsNullOrWhiteSpace(bearerToken))
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
@@ -253,4 +253,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> DreamingVerifyAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/dreaming/verify", payload, ct);
+
+    public Task<JsonDocument> UcbBondingAsync(CancellationToken ct = default) =>
+        GetJsonAsync("/api/bonding", null, ct);
+
+    public Task<JsonDocument> BondingVerifyAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/bonding/verify", payload, ct);
 }

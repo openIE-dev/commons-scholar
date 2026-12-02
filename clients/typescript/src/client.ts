@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.65.0";
+export const SDK_VERSION = "0.66.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -800,5 +800,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/dreaming/verify", body, signal);
+  }
+
+  /** Fetch UCB v1.9.0 / HANDOFF v1.8.0 23-crate BondWord(u32), ucb-arrive, Landauer-40, Landed(m, L) & Quotient QEC catalog (`GET /api/bonding`). */
+  ucbBonding(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/bonding", {}, signal);
+  }
+
+  /** Verify 4-bond molecule DAG, homomorphic Landed(m, L) surface round-trip, non-mixed shunt receipts & bb:144 QEC (`POST /api/bonding/verify`). */
+  bondingVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/bonding/verify", body, signal);
   }
 }

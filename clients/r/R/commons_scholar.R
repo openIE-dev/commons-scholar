@@ -1,7 +1,7 @@
-# Commons Scholar — Native R SDK v0.65.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.66.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
-SCHOLAR_SDK_VERSION <- "0.65.0"
+SCHOLAR_SDK_VERSION <- "0.66.0"
 
 scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
@@ -242,4 +242,12 @@ scholar_formulaic_dreaming <- function(base_url = scholar_base_url()) {
 
 scholar_dreaming_verify <- function(preset = "clean-fdm6tier-pec-pauli-radhard-dma-dbsp", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/dreaming/verify", list(preset = preset), base_url = base_url))
+}
+
+scholar_ucb_bonding <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/bonding", list(), base_url = base_url))
+}
+
+scholar_bonding_verify <- function(preset = "clean-bondword-arrive334-landauer40-accept24-qec", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/bonding/verify", list(preset = preset), base_url = base_url))
 }

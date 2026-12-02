@@ -11,12 +11,12 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.65.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.66.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.65.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.66.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.65.0
+  version: 0.66.0
   license:
     name: AGPL-3.0
 servers:
@@ -2201,7 +2201,7 @@ paths:
   /api/registries:
     get:
       tags: [meta]
-      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.65.0
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.66.0
       operationId: getHostedPackageRegistries
       responses:
         "200":
@@ -4365,6 +4365,93 @@ paths:
       responses:
         "200":
           description: NDJSON stream of 16 Robotics/RadHard/Driver/DBSP grammars
+  /bonding:
+    get:
+      tags: [pages]
+      summary: UCB v1.9.0 / HANDOFF v1.8.0 (23 crates · 334 grammars · 270/270 names) Port-and-Effect BondWord(u32) Calculus, ucb-arrive Ledger, Landauer-40 Re-Score, 24/24 Homomorphic Landed(m, L) & D410-D412 Quotient QEC Observatory
+      operationId: getBondingV19Page
+      responses:
+        "200":
+          description: HTML Bonding & Arrival v1.9.0 Observatory page
+  /arrive:
+    get:
+      tags: [pages]
+      summary: Alias of GET /bonding
+      operationId: getArriveAliasPage
+      responses:
+        "200":
+          description: HTML Bonding & Arrival v1.9.0 Observatory page
+  /handoff:
+    get:
+      tags: [pages]
+      summary: Alias of GET /bonding
+      operationId: getHandoffAliasPage
+      responses:
+        "200":
+          description: HTML Bonding & Arrival v1.9.0 Observatory page
+  /api/bonding:
+    get:
+      tags: [meta]
+      summary: UCB v1.9.0 23-crate BondingArriveV18Scorecard, 64 BondWord(u32) interfaces, 40-language Landauer cohort, 16 arrival/missing-7 grammars (318 -> 334), and zero-axiom lean/UCB/*.lean summary
+      operationId: getBondingV19Catalog
+      responses:
+        "200":
+          description: Bonding & Arrival v1.9.0 catalog JSON
+  /api/arrive:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/bonding
+      operationId: getArriveAliasCatalog
+      responses:
+        "200":
+          description: Bonding & Arrival v1.9.0 catalog JSON
+  /api/handoff:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/bonding
+      operationId: getHandoffAliasCatalog
+      responses:
+        "200":
+          description: Bonding & Arrival v1.9.0 catalog JSON
+  /api/bonding/verify:
+    get:
+      tags: [meta]
+      summary: Verify BondWord(u32) 4-bond terms + 144/144 bond mutants, F-4 retired AST residuals + non-mixed hardware shunt receipts, 144/144 homomorphic Landed(m, L) acceptance, and D410-D412 bb:144 quotient Relay-BP + FIPS 197 S-box
+      operationId: getBondingV19Verify
+      responses:
+        "200":
+          description: Verified Bonding & Arrival v1.9.0 bundle JSON
+    post:
+      tags: [meta]
+      summary: Verify custom 4-bond molecule DAG, target surface language, and Bonding & Arrival v1.9.0 preset
+      operationId: postBondingV19Verify
+      responses:
+        "200":
+          description: Verified Bonding & Arrival v1.9.0 bundle JSON
+  /api/bonding/interfaces-64.jsonl:
+    get:
+      tags: [meta]
+      summary: 64-row NDJSON table of packed 32-bit BondWord(u32) port-and-effect interfaces (256 B total across all 64 UCB atoms)
+      operationId: getBondInterfaces64Jsonl
+      responses:
+        "200":
+          description: NDJSON stream of 64 BondWord(u32) atom interfaces
+  /api/bonding/landauer-40.jsonl:
+    get:
+      tags: [meta]
+      summary: 40-row NDJSON table of Landauer-multiple language efficacy re-scores (selected21, demoted12, lowE7) at T = 300 K
+      operationId: getBondLandauer40Jsonl
+      responses:
+        "200":
+          description: NDJSON stream of 40 Landauer-multiple language rows
+  /api/bonding/grammars-16.jsonl:
+    get:
+      tags: [meta]
+      summary: 16-row NDJSON matrix closing all 7 missing Constellation names (270/270) and expanding UCB from 318 to 334 measured grammars
+      operationId: getBondGrammars16Jsonl
+      responses:
+        "200":
+          description: NDJSON stream of 16 Arrival & Missing-7 Closure grammars
   /api/basis:
     get:
       tags: [meta]

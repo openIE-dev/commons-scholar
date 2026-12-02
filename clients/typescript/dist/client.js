@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.65.0";
+export const SDK_VERSION = "0.66.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -510,5 +510,13 @@ export class CommonsClient {
     /** Verify Study #33 FDM-6TIER-v1, Dynamic PEC/Pauli, 12T DICE/TMR/DMA & DBSP/PLZ22 (`POST /api/dreaming/verify`). */
     dreamingVerify(body, signal) {
         return this.postJson("/api/dreaming/verify", body, signal);
+    }
+    /** Fetch UCB v1.9.0 / HANDOFF v1.8.0 23-crate BondWord(u32), ucb-arrive, Landauer-40, Landed(m, L) & Quotient QEC catalog (`GET /api/bonding`). */
+    ucbBonding(signal) {
+        return this.getJson("/api/bonding", {}, signal);
+    }
+    /** Verify 4-bond molecule DAG, homomorphic Landed(m, L) surface round-trip, non-mixed shunt receipts & bb:144 QEC (`POST /api/bonding/verify`). */
+    bondingVerify(body, signal) {
+        return this.postJson("/api/bonding/verify", body, signal);
     }
 }

@@ -34,7 +34,7 @@ class CommonsScholarClient:
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         hdrs = {
             "Accept": "application/json",
-            "User-Agent": "commons-scholar-python/0.65.0",
+            "User-Agent": "commons-scholar-python/0.66.0",
         }
         if self.bearer_token:
             hdrs["Authorization"] = f"Bearer {self.bearer_token}"
@@ -506,5 +506,11 @@ class CommonsScholarClient:
 
     def dreaming_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/dreaming/verify", payload)  # type: ignore[return-value]
+
+    def ucb_bonding(self) -> dict[str, Any]:
+        return self.get_json("/api/bonding", None)  # type: ignore[return-value]
+
+    def bonding_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/bonding/verify", payload)  # type: ignore[return-value]
 
 

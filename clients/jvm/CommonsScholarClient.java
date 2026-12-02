@@ -1,4 +1,4 @@
-// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.65.0
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.66.0
 package ai.openie.scholar;
 
 import java.io.IOException;
@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public final class CommonsScholarClient {
-    public static final String SDK_VERSION = "0.65.0";
+    public static final String SDK_VERSION = "0.66.0";
     private final String baseUrl;
     private final HttpClient http;
 
@@ -26,7 +26,7 @@ public final class CommonsScholarClient {
         String p = routeWithQuery.startsWith("/") ? routeWithQuery : "/" + routeWithQuery;
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.65.0")
+            .header("User-Agent", "commons-scholar-jvm/0.66.0")
             .GET()
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -41,7 +41,7 @@ public final class CommonsScholarClient {
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.65.0")
+            .header("User-Agent", "commons-scholar-jvm/0.66.0")
             .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -284,5 +284,14 @@ public final class CommonsScholarClient {
     public String dreamingVerifyRaw(String preset) throws IOException, InterruptedException {
         String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "clean-fdm6tier-pec-pauli-radhard-dma-dbsp" : preset, StandardCharsets.UTF_8);
         return getRaw("/api/dreaming/verify?preset=" + p);
+    }
+
+    public String ucbBondingRaw() throws IOException, InterruptedException {
+        return getRaw("/api/bonding");
+    }
+
+    public String bondingVerifyRaw(String preset) throws IOException, InterruptedException {
+        String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "clean-bondword-arrive334-landauer40-accept24-qec" : preset, StandardCharsets.UTF_8);
+        return getRaw("/api/bonding/verify?preset=" + p);
     }
 }
