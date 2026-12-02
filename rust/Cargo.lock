@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "commons-scholar"
-version = "0.66.0"
+version = "0.67.0"
 dependencies = [
  "serde",
  "serde_json",

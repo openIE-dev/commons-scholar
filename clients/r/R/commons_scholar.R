@@ -1,7 +1,7 @@
-# Commons Scholar — Native R SDK v0.66.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.67.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
-SCHOLAR_SDK_VERSION <- "0.66.0"
+SCHOLAR_SDK_VERSION <- "0.67.0"
 
 scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
@@ -250,4 +250,12 @@ scholar_ucb_bonding <- function(base_url = scholar_base_url()) {
 
 scholar_bonding_verify <- function(preset = "clean-bondword-arrive334-landauer40-accept24-qec", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/bonding/verify", list(preset = preset), base_url = base_url))
+}
+
+scholar_ucb_threebody <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/threebody", list(), base_url = base_url))
+}
+
+scholar_threebody_verify <- function(preset = "clean-threebody-landauer-v3-weyl-perm-dct2-surf-350", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/threebody/verify", list(preset = preset), base_url = base_url))
 }

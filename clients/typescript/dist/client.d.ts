@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.66.0";
+export declare const SDK_VERSION = "0.67.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -301,4 +301,8 @@ export declare class CommonsClient {
     ucbBonding(signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Verify 4-bond molecule DAG, homomorphic Landed(m, L) surface round-trip, non-mixed shunt receipts & bb:144 QEC (`POST /api/bonding/verify`). */
     bondingVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch UCB v2.0.0 24-crate Three-Body Solution, Landauer v3 (selected23), Felleisen, Perm-CSS, Weyl/Boson, picture-dct/2 & SuRF catalog (`GET /api/threebody`). */
+    ucbThreebody(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify UCB v2.0.0 Three-Body scorecard, CallTargetSemanticResolver, from_dem parity/L0 gate, picture-dct/2 & SuRF (`POST /api/threebody/verify`). */
+    threebodyVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

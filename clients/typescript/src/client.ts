@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.66.0";
+export const SDK_VERSION = "0.67.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -813,5 +813,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/bonding/verify", body, signal);
+  }
+
+  /** Fetch UCB v2.0.0 24-crate Three-Body Solution, Landauer v3 (selected23), Felleisen, Perm-CSS, Weyl/Boson, picture-dct/2 & SuRF catalog (`GET /api/threebody`). */
+  ucbThreebody(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/threebody", {}, signal);
+  }
+
+  /** Verify UCB v2.0.0 Three-Body scorecard, CallTargetSemanticResolver, from_dem parity/L0 gate, picture-dct/2 & SuRF (`POST /api/threebody/verify`). */
+  threebodyVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/threebody/verify", body, signal);
   }
 }

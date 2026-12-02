@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.66.0";
+export const SDK_VERSION = "0.67.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -518,5 +518,13 @@ export class CommonsClient {
     /** Verify 4-bond molecule DAG, homomorphic Landed(m, L) surface round-trip, non-mixed shunt receipts & bb:144 QEC (`POST /api/bonding/verify`). */
     bondingVerify(body, signal) {
         return this.postJson("/api/bonding/verify", body, signal);
+    }
+    /** Fetch UCB v2.0.0 24-crate Three-Body Solution, Landauer v3 (selected23), Felleisen, Perm-CSS, Weyl/Boson, picture-dct/2 & SuRF catalog (`GET /api/threebody`). */
+    ucbThreebody(signal) {
+        return this.getJson("/api/threebody", {}, signal);
+    }
+    /** Verify UCB v2.0.0 Three-Body scorecard, CallTargetSemanticResolver, from_dem parity/L0 gate, picture-dct/2 & SuRF (`POST /api/threebody/verify`). */
+    threebodyVerify(body, signal) {
+        return this.postJson("/api/threebody/verify", body, signal);
     }
 }

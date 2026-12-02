@@ -1,7 +1,7 @@
 Package: CommonsScholar
 Type: Package
 Title: Native R Client for Commons Scholar Epistemic & Reference Infrastructure
-Version: 0.66.0
+Version: 0.67.0
 Authors@R: person("Commons", "Scholar", role = c("aut", "cre"), email = "david@electrome.bio")
 Description: Zero-dependency base-R client for Commons Scholar (7-Axis Ask, Handbook CSV data.frames, PRISMA/DerSimonian-Laird Meta-Analysis, ScholarBench-2026 Leaderboard, OpenAlex Walden Lineage, Tufazip, and Croissant 1.1 Training Commons).
 URL: https://scholar.askdavidc.ai/docs

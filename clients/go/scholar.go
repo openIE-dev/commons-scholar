@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.66.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.67.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -553,6 +553,18 @@ func (c *Client) UcbBonding(ctx context.Context) (map[string]any, error) {
 func (c *Client) BondingVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/bonding/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) UcbThreebody(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/threebody", nil, &res)
+	return res, err
+}
+
+func (c *Client) ThreebodyVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/threebody/verify", payload, &res)
 	return res, err
 }
 
