@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.64.0";
+export declare const SDK_VERSION = "0.65.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -293,4 +293,8 @@ export declare class CommonsClient {
     quantumSpice(signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Verify wai-quantum DEM/LRAT & QIR PPM, Post-Layout 46,918-MOSFET SPICE, QF_BV/Xylo & MoQ/MIH (`POST /api/quantum/verify`). */
     quantumVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch UCB v1.7.0 22-crate Formulaic Dreaming, Dynamic PEC/Pauli, Space Rad-Hard/DMA, DBSP & 318-grammar catalog (`GET /api/dreaming`). */
+    formulaicDreaming(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify Study #33 FDM-6TIER-v1, Dynamic PEC/Pauli, 12T DICE/TMR/DMA & DBSP/PLZ22 (`POST /api/dreaming/verify`). */
+    dreamingVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

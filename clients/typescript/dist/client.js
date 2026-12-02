@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.64.0";
+export const SDK_VERSION = "0.65.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -502,5 +502,13 @@ export class CommonsClient {
     /** Verify wai-quantum DEM/LRAT & QIR PPM, Post-Layout 46,918-MOSFET SPICE, QF_BV/Xylo & MoQ/MIH (`POST /api/quantum/verify`). */
     quantumVerify(body, signal) {
         return this.postJson("/api/quantum/verify", body, signal);
+    }
+    /** Fetch UCB v1.7.0 22-crate Formulaic Dreaming, Dynamic PEC/Pauli, Space Rad-Hard/DMA, DBSP & 318-grammar catalog (`GET /api/dreaming`). */
+    formulaicDreaming(signal) {
+        return this.getJson("/api/dreaming", {}, signal);
+    }
+    /** Verify Study #33 FDM-6TIER-v1, Dynamic PEC/Pauli, 12T DICE/TMR/DMA & DBSP/PLZ22 (`POST /api/dreaming/verify`). */
+    dreamingVerify(body, signal) {
+        return this.postJson("/api/dreaming/verify", body, signal);
     }
 }

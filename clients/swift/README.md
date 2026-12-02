@@ -1,4 +1,4 @@
-# `CommonsScholar` — Zero-Dependency Swift SDK (`v0.64.0`)
+# `CommonsScholar` — Zero-Dependency Swift SDK (`v0.65.0`)
 
 Native Swift `5.9+ / 6` `Foundation` `async/await` client for **The Commons** (`https://scholar.askdavidc.ai`).
 
