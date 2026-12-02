@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.59.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.60.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -469,6 +469,18 @@ func (c *Client) CospanInterfaces(ctx context.Context) (map[string]any, error) {
 func (c *Client) CospanVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/cospan/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) FabricR1R5(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/fabric", nil, &res)
+	return res, err
+}
+
+func (c *Client) FabricVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/fabric/verify", payload, &res)
 	return res, err
 }
 

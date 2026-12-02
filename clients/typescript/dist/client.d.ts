@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.59.0";
+export declare const SDK_VERSION = "0.60.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -273,4 +273,8 @@ export declare class CommonsClient {
     cospanInterfaces(signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Verify SI dimensional cospan port handoffs, Vest non-malleable wire combinators, WIT linear handles, JouleContract v0.8.0, WCA/AP2/x402 & Lux A2UI (`POST /api/cospan/verify`). */
     cospanVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch UCB v1.2.0 R1-R5 Fabric Utilization scorecard, 22 fabrics, Jetson Thor TI INA3221 shunt receipts & Lean 4.36 N=64 MDL proof summary (`GET /api/fabric`). */
+    fabricR1R5(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify R1-R5 RTOS/SDF/cache/ISO-15066 safety, HierFormJepa R-PROPOSER airlock, edit-time LSP, Cleanroom R-PRICE-1 & Lean 4.36 N=64 MDL proof (`POST /api/fabric/verify`). */
+    fabricVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

@@ -1,7 +1,7 @@
-# Commons Scholar — Native R SDK v0.59.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.60.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
-SCHOLAR_SDK_VERSION <- "0.59.0"
+SCHOLAR_SDK_VERSION <- "0.60.0"
 
 scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
@@ -194,4 +194,12 @@ scholar_cospan_interfaces <- function(base_url = scholar_base_url()) {
 
 scholar_cospan_verify <- function(preset = "mars-orbiter-lbfs", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/cospan/verify", list(preset = preset), base_url = base_url))
+}
+
+scholar_fabric_r1_r5 <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/fabric", list(), base_url = base_url))
+}
+
+scholar_fabric_verify <- function(preset = "rtos-1khz-servo", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/fabric/verify", list(preset = preset), base_url = base_url))
 }

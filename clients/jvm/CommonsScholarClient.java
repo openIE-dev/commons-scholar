@@ -1,4 +1,4 @@
-// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.59.0
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.60.0
 package ai.openie.scholar;
 
 import java.io.IOException;
@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public final class CommonsScholarClient {
-    public static final String SDK_VERSION = "0.59.0";
+    public static final String SDK_VERSION = "0.60.0";
     private final String baseUrl;
     private final HttpClient http;
 
@@ -26,7 +26,7 @@ public final class CommonsScholarClient {
         String p = routeWithQuery.startsWith("/") ? routeWithQuery : "/" + routeWithQuery;
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.59.0")
+            .header("User-Agent", "commons-scholar-jvm/0.60.0")
             .GET()
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -41,7 +41,7 @@ public final class CommonsScholarClient {
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.59.0")
+            .header("User-Agent", "commons-scholar-jvm/0.60.0")
             .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -230,5 +230,14 @@ public final class CommonsScholarClient {
     public String cospanVerifyRaw(String preset) throws IOException, InterruptedException {
         String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "mars-orbiter-lbfs" : preset, StandardCharsets.UTF_8);
         return getRaw("/api/cospan/verify?preset=" + p);
+    }
+
+    public String fabricR1R5Raw() throws IOException, InterruptedException {
+        return getRaw("/api/fabric");
+    }
+
+    public String fabricVerifyRaw(String preset) throws IOException, InterruptedException {
+        String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "rtos-1khz-servo" : preset, StandardCharsets.UTF_8);
+        return getRaw("/api/fabric/verify?preset=" + p);
     }
 }
