@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.61.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.62.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -493,6 +493,18 @@ func (c *Client) OpenStandards(ctx context.Context) (map[string]any, error) {
 func (c *Client) StandardsVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/standards/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) Substrate24(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/substrate", nil, &res)
+	return res, err
+}
+
+func (c *Client) SubstrateVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/substrate/verify", payload, &res)
 	return res, err
 }
 

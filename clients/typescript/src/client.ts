@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.61.0";
+export const SDK_VERSION = "0.62.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -748,5 +748,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/standards/verify", body, signal);
+  }
+
+  /** Fetch UCB v1.4.0 24/24 Open-Standards closure catalog (`GET /api/substrate`). */
+  substrate24(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/substrate", {}, signal);
+  }
+
+  /** Verify JoulePlan v0.1, Pool/Mesh, JouleTable/Sense, Cleanroom Plant2 & Task Satiation (`POST /api/substrate/verify`). */
+  substrateVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/substrate/verify", body, signal);
   }
 }

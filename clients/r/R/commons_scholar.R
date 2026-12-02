@@ -1,7 +1,7 @@
-# Commons Scholar — Native R SDK v0.61.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.62.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
-SCHOLAR_SDK_VERSION <- "0.61.0"
+SCHOLAR_SDK_VERSION <- "0.62.0"
 
 scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
@@ -210,4 +210,12 @@ scholar_open_standards <- function(base_url = scholar_base_url()) {
 
 scholar_standards_verify <- function(preset = "clean-jcr1-s5-arl7", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/standards/verify", list(preset = preset), base_url = base_url))
+}
+
+scholar_substrate_24 <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/substrate", list(), base_url = base_url))
+}
+
+scholar_substrate_verify <- function(preset = "clean-24of24-jouleplan-pool-mesh", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/substrate/verify", list(preset = preset), base_url = base_url))
 }

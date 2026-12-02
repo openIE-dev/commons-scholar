@@ -1,10 +1,10 @@
-//! Commons Scholar — Native Zig SDK (`commons_scholar.zig`, v0.61.0, Zig 0.14–0.17+).
+//! Commons Scholar — Native Zig SDK (`commons_scholar.zig`, v0.62.0, Zig 0.14–0.17+).
 //! Zero external dependencies; allocator-explicit URL, JSON-RPC, A2A, ACP, OpenAI /v1,
 //! 8-Ecosystem Channels, JouleDB Distinction Receipts, Sandboxed Capsules, ScholarBench & Walden Lineage builders.
 
 const std = @import("std");
 
-pub const SdkVersion = "0.61.0";
+pub const SdkVersion = "0.62.0";
 pub const DefaultBaseUrl = "https://scholar.askdavidc.ai";
 
 pub const ScholarClient = struct {
@@ -331,6 +331,19 @@ pub const ScholarClient = struct {
         }
         return list.toOwnedSlice(self.allocator);
     }
+
+    pub fn buildSubstrate24Url(self: ScholarClient, preset: []const u8) ![]u8 {
+        var list: std.ArrayListUnmanaged(u8) = .empty;
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        if (preset.len > 0) {
+            try list.appendSlice(self.allocator, "/api/substrate/verify?preset=");
+            try appendPercentEncoded(self.allocator, &list, preset);
+        } else {
+            try list.appendSlice(self.allocator, "/api/substrate");
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
 };
 
 fn isUnreserved(b: u8) bool {
@@ -364,7 +377,7 @@ fn appendJsonEscaped(allocator: std.mem.Allocator, list: *std.ArrayListUnmanaged
     }
 }
 
-test "ScholarClient v0.61.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden Lineage URLs" {
+test "ScholarClient v0.62.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden Lineage URLs" {
     const client = ScholarClient.init(std.testing.allocator, "https://scholar.askdavidc.ai/");
 
     const ask_url = try client.buildAskUrl("40 nm RRAM", 6);

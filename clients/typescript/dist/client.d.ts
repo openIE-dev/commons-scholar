@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.61.0";
+export declare const SDK_VERSION = "0.62.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -281,4 +281,8 @@ export declare class CommonsClient {
     openStandards(signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Verify JouleSpec v0.3, JCP v0.3, Sandbox v0.1 C16, ARL v1.4 Fisher-Holm, SATB & WebDSA v0.1 (`POST /api/standards/verify`). */
     standardsVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch UCB v1.4.0 24/24 Open-Standards closure catalog (`GET /api/substrate`). */
+    substrate24(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify JoulePlan v0.1, Pool/Mesh, JouleTable/Sense, Cleanroom Plant2 & Task Satiation (`POST /api/substrate/verify`). */
+    substrateVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

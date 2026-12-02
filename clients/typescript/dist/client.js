@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.61.0";
+export const SDK_VERSION = "0.62.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -478,5 +478,13 @@ export class CommonsClient {
     /** Verify JouleSpec v0.3, JCP v0.3, Sandbox v0.1 C16, ARL v1.4 Fisher-Holm, SATB & WebDSA v0.1 (`POST /api/standards/verify`). */
     standardsVerify(body, signal) {
         return this.postJson("/api/standards/verify", body, signal);
+    }
+    /** Fetch UCB v1.4.0 24/24 Open-Standards closure catalog (`GET /api/substrate`). */
+    substrate24(signal) {
+        return this.getJson("/api/substrate", {}, signal);
+    }
+    /** Verify JoulePlan v0.1, Pool/Mesh, JouleTable/Sense, Cleanroom Plant2 & Task Satiation (`POST /api/substrate/verify`). */
+    substrateVerify(body, signal) {
+        return this.postJson("/api/substrate/verify", body, signal);
     }
 }

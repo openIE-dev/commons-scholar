@@ -34,7 +34,7 @@ class CommonsScholarClient:
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         hdrs = {
             "Accept": "application/json",
-            "User-Agent": "commons-scholar-python/0.61.0",
+            "User-Agent": "commons-scholar-python/0.62.0",
         }
         if self.bearer_token:
             hdrs["Authorization"] = f"Bearer {self.bearer_token}"
@@ -482,4 +482,10 @@ class CommonsScholarClient:
 
     def standards_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/standards/verify", payload)  # type: ignore[return-value]
+
+    def substrate_24(self) -> dict[str, Any]:
+        return self.get_json("/api/substrate", None)  # type: ignore[return-value]
+
+    def substrate_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/substrate/verify", payload)  # type: ignore[return-value]
 
