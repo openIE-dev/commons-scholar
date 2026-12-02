@@ -1,4 +1,4 @@
-# `commons-scholar` — Zero-Dependency Python SDK (`v0.60.0`)
+# `commons-scholar` — Zero-Dependency Python SDK (`v0.61.0`)
 
 Native Python `3.10+` client for **The Commons** (`https://scholar.askdavidc.ai`) using only the Python standard library (`urllib`, `json`, `dataclasses`).
 
@@ -8,7 +8,7 @@ Native Python `3.10+` client for **The Commons** (`https://scholar.askdavidc.ai`
 # Install from the hosted PEP 503 / PEP 691 PyPI Simple Index:
 uv pip install --index-url https://scholar.askdavidc.ai/pypi/simple commons-scholar
 # or with pip:
-pip install --extra-index-url https://scholar.askdavidc.ai/pypi/simple commons-scholar==0.60.0
+pip install --extra-index-url https://scholar.askdavidc.ai/pypi/simple commons-scholar==0.61.0
 
 # Or vendor the single-file client directly:
 curl -fsSL https://scholar.askdavidc.ai/sdk/python -o commons_scholar.py

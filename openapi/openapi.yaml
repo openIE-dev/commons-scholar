@@ -11,12 +11,12 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.60.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.61.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.60.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.61.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.60.0
+  version: 0.61.0
   license:
     name: AGPL-3.0
 servers:
@@ -2201,7 +2201,7 @@ paths:
   /api/registries:
     get:
       tags: [meta]
-      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.60.0
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.61.0
       operationId: getHostedPackageRegistries
       responses:
         "200":
@@ -4010,6 +4010,77 @@ paths:
       responses:
         "200":
           description: Plain-text Lean 4.36.0 module source
+  /standards:
+    get:
+      tags: [pages]
+      summary: UCB v1.3.0 Open-Standards Protocol Spine (JCR-1 det-CBOR, JouleSpec v0.3, JCP v0.3, JouleCode v0.2, Proof v0.1, Sandbox v0.1 C16, ARL v1.4 Fisher-Holm, SATB Impedance Tax & WebDSA v0.1) HTML workbench
+      operationId: getOpenStandardsV13Page
+      responses:
+        "200":
+          description: HTML Open Standards v1.3.0 Observatory page
+  /open-standards:
+    get:
+      tags: [pages]
+      summary: Alias of GET /standards
+      operationId: getOpenStandardsAliasPage
+      responses:
+        "200":
+          description: HTML Open Standards v1.3.0 Observatory page
+  /joulespec:
+    get:
+      tags: [pages]
+      summary: Alias of GET /standards
+      operationId: getJouleSpecAliasPage
+      responses:
+        "200":
+          description: HTML Open Standards v1.3.0 Observatory page
+  /api/standards:
+    get:
+      tags: [meta]
+      summary: UCB v1.3.0 Open-Standards scorecard, 7 JCR-1 det-CBOR conformance vectors, 5 Format Impedance Tax measurements, and 16 practical syntax archetypes spanning 855 Linguist languages
+      operationId: getOpenStandardsV13Catalog
+      responses:
+        "200":
+          description: Open Standards v1.3.0 catalog JSON
+  /api/open-standards:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/standards
+      operationId: getOpenStandardsAliasCatalog
+      responses:
+        "200":
+          description: Open Standards v1.3.0 catalog JSON
+  /api/joulespec:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/standards
+      operationId: getJouleSpecAliasCatalog
+      responses:
+        "200":
+          description: Open Standards v1.3.0 catalog JSON
+  /api/standards/verify:
+    get:
+      tags: [meta]
+      summary: Verify JouleSpec v0.3 obligation addressing & E0..E4 falsifiability, JCP v0.3 outside-the-model grants & KeyEvent rotation, Proof v0.1 + Sandbox v0.1 C16 9-channel isolation, ARL v1.4 Fisher-Holm, SATB Impedance Tax, and WebDSA v0.1 program search
+      operationId: getOpenStandardsV13Verify
+      responses:
+        "200":
+          description: Verified Open Standards v1.3.0 bundle JSON
+    post:
+      tags: [meta]
+      summary: Verify custom Open-Standards preset and WebDSA program-queries-program query
+      operationId: postOpenStandardsV13Verify
+      responses:
+        "200":
+          description: Verified Open Standards v1.3.0 bundle JSON
+  /api/standards/jcr1-vectors.jsonl:
+    get:
+      tags: [meta]
+      summary: Seven canonical RFC 8949 §4.2.1 float/bool/null-free JCR-1 det-CBOR conformance vectors
+      operationId: getStandardsJcr1VectorsJsonl
+      responses:
+        "200":
+          description: NDJSON stream of JCR-1 det-CBOR conformance vectors
   /api/basis:
     get:
       tags: [meta]

@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.60.0";
+export const SDK_VERSION = "0.61.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -735,5 +735,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/fabric/verify", body, signal);
+  }
+
+  /** Fetch UCB v1.3.0 Open-Standards catalog (`GET /api/standards`). */
+  openStandards(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/standards", {}, signal);
+  }
+
+  /** Verify JouleSpec v0.3, JCP v0.3, Sandbox v0.1 C16, ARL v1.4 Fisher-Holm, SATB & WebDSA v0.1 (`POST /api/standards/verify`). */
+  standardsVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/standards/verify", body, signal);
   }
 }

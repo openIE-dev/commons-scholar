@@ -1,4 +1,4 @@
-# `CommonsScholar.jl` — Zero-Dependency Julia SDK (`v0.60.0`)
+# `CommonsScholar.jl` — Zero-Dependency Julia SDK (`v0.61.0`)
 
 Native Julia `1.10+` client (`Downloads` stdlib) for **The Commons** (`https://scholar.askdavidc.ai`).
 

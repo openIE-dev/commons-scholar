@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.60.0";
+export const SDK_VERSION = "0.61.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -470,5 +470,13 @@ export class CommonsClient {
     /** Verify R1-R5 RTOS/SDF/cache/ISO-15066 safety, HierFormJepa R-PROPOSER airlock, edit-time LSP, Cleanroom R-PRICE-1 & Lean 4.36 N=64 MDL proof (`POST /api/fabric/verify`). */
     fabricVerify(body, signal) {
         return this.postJson("/api/fabric/verify", body, signal);
+    }
+    /** Fetch UCB v1.3.0 Open-Standards catalog (`GET /api/standards`). */
+    openStandards(signal) {
+        return this.getJson("/api/standards", {}, signal);
+    }
+    /** Verify JouleSpec v0.3, JCP v0.3, Sandbox v0.1 C16, ARL v1.4 Fisher-Holm, SATB & WebDSA v0.1 (`POST /api/standards/verify`). */
+    standardsVerify(body, signal) {
+        return this.postJson("/api/standards/verify", body, signal);
     }
 }

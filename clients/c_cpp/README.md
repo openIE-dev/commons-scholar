@@ -1,4 +1,4 @@
-# `commons_scholar.h` — Single-Header C11 / C++20 SDK (`v0.60.0`)
+# `commons_scholar.h` — Single-Header C11 / C++20 SDK (`v0.61.0`)
 
 Zero-dependency single-header C11 / C++20 client for **The Commons** (`https://scholar.askdavidc.ai`).
 
