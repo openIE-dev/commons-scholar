@@ -1,4 +1,4 @@
-# `CommonsScholar` — Zero-Dependency R SDK (`v0.63.0`)
+# `CommonsScholar` — Zero-Dependency R SDK (`v0.64.0`)
 
 Base-R client for **The Commons** (`https://scholar.askdavidc.ai`) returning native data structures for spoken-source search, prior-art timelines, and quantitative reference queries.
 

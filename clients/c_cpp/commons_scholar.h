@@ -1,4 +1,4 @@
-/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.63.0)
+/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.64.0)
  * Zero external dependencies (pure POSIX TCP sockets; compiles cleanly as C11 and C++20).
  * Supports /api/ask, /api/distinction-receipt, /api/channels, /api/jouledb/distinction, /api/capsules, /api/prior-art,
  * /v1/chat/completions, /a2a, /acp/runs, /api/reference/scholar-bench, /api/reference/walden-lineage, and /api/hourglass.
@@ -11,7 +11,7 @@
 #define _POSIX_C_SOURCE 200809L
 #endif
 
-#define COMMONS_SCHOLAR_SDK_VERSION "0.63.0"
+#define COMMONS_SCHOLAR_SDK_VERSION "0.64.0"
 
 #include <ctype.h>
 #include <netdb.h>
@@ -88,7 +88,7 @@ SCHOLAR_API char *scholar_http_request(
     int n = snprintf(
         req,
         req_cap,
-        "%s %s HTTP/1.1\r\nHost: %s\r\nAccept: application/json\r\nUser-Agent: commons-scholar-c/0.63.0\r\n%sContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
+        "%s %s HTTP/1.1\r\nHost: %s\r\nAccept: application/json\r\nUser-Agent: commons-scholar-c/0.64.0\r\n%sContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
         method,
         path_and_query,
         host,
@@ -276,6 +276,10 @@ SCHOLAR_API char *scholar_substrate_24_get(const char *host, const char *port_st
 
 SCHOLAR_API char *scholar_liquid_silicon_get(const char *host, const char *port_str, int *out_status) {
     return scholar_http_request(host, port_str, "GET", "/api/silicon", NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_quantum_spice_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/quantum", NULL, out_status);
 }
 
 #ifdef __cplusplus
@@ -485,6 +489,14 @@ public:
 
     std::string liquid_silicon(int *status = nullptr) const {
         char *raw = scholar_liquid_silicon_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string quantum_spice(int *status = nullptr) const {
+        char *raw = scholar_quantum_spice_get(host.c_str(), port.c_str(), status);
         if (!raw) return {};
         std::string out(raw);
         free(raw);

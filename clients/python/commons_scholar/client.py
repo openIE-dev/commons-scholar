@@ -34,7 +34,7 @@ class CommonsScholarClient:
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         hdrs = {
             "Accept": "application/json",
-            "User-Agent": "commons-scholar-python/0.63.0",
+            "User-Agent": "commons-scholar-python/0.64.0",
         }
         if self.bearer_token:
             hdrs["Authorization"] = f"Bearer {self.bearer_token}"
@@ -494,4 +494,10 @@ class CommonsScholarClient:
 
     def liquid_silicon_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/silicon/verify", payload)  # type: ignore[return-value]
+
+    def quantum_spice(self) -> dict[str, Any]:
+        return self.get_json("/api/quantum", None)  # type: ignore[return-value]
+
+    def quantum_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/quantum/verify", payload)  # type: ignore[return-value]
 

@@ -1,4 +1,4 @@
-// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.63.0
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.64.0
 package ai.openie.scholar;
 
 import java.io.IOException;
@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public final class CommonsScholarClient {
-    public static final String SDK_VERSION = "0.63.0";
+    public static final String SDK_VERSION = "0.64.0";
     private final String baseUrl;
     private final HttpClient http;
 
@@ -26,7 +26,7 @@ public final class CommonsScholarClient {
         String p = routeWithQuery.startsWith("/") ? routeWithQuery : "/" + routeWithQuery;
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.63.0")
+            .header("User-Agent", "commons-scholar-jvm/0.64.0")
             .GET()
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -41,7 +41,7 @@ public final class CommonsScholarClient {
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.63.0")
+            .header("User-Agent", "commons-scholar-jvm/0.64.0")
             .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -266,5 +266,14 @@ public final class CommonsScholarClient {
     public String liquidSiliconVerifyRaw(String preset) throws IOException, InterruptedException {
         String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "clean-9target-fpos-vault16-wai2" : preset, StandardCharsets.UTF_8);
         return getRaw("/api/silicon/verify?preset=" + p);
+    }
+
+    public String quantumSpiceRaw() throws IOException, InterruptedException {
+        return getRaw("/api/quantum");
+    }
+
+    public String quantumVerifyRaw(String preset) throws IOException, InterruptedException {
+        String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "clean-lrat-qir-spice-trojan-moq" : preset, StandardCharsets.UTF_8);
+        return getRaw("/api/quantum/verify?preset=" + p);
     }
 }

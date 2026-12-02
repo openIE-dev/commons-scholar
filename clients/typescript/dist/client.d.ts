@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.63.0";
+export declare const SDK_VERSION = "0.64.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -289,4 +289,8 @@ export declare class CommonsClient {
     liquidSilicon(signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Verify fpos Derive, Phase-6 Liquid Silicon, VAULT16/MLT1, CAD/SKY130 & WAI2 (`POST /api/silicon/verify`). */
     liquidSiliconVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch UCB v1.6.0 21-crate Quantum LRAT, Post-Layout SPICE, QF_BV/Xylo, MoQ & 302-grammar catalog (`GET /api/quantum`). */
+    quantumSpice(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify wai-quantum DEM/LRAT & QIR PPM, Post-Layout 46,918-MOSFET SPICE, QF_BV/Xylo & MoQ/MIH (`POST /api/quantum/verify`). */
+    quantumVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

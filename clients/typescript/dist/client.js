@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.63.0";
+export const SDK_VERSION = "0.64.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -494,5 +494,13 @@ export class CommonsClient {
     /** Verify fpos Derive, Phase-6 Liquid Silicon, VAULT16/MLT1, CAD/SKY130 & WAI2 (`POST /api/silicon/verify`). */
     liquidSiliconVerify(body, signal) {
         return this.postJson("/api/silicon/verify", body, signal);
+    }
+    /** Fetch UCB v1.6.0 21-crate Quantum LRAT, Post-Layout SPICE, QF_BV/Xylo, MoQ & 302-grammar catalog (`GET /api/quantum`). */
+    quantumSpice(signal) {
+        return this.getJson("/api/quantum", {}, signal);
+    }
+    /** Verify wai-quantum DEM/LRAT & QIR PPM, Post-Layout 46,918-MOSFET SPICE, QF_BV/Xylo & MoQ/MIH (`POST /api/quantum/verify`). */
+    quantumVerify(body, signal) {
+        return this.postJson("/api/quantum/verify", body, signal);
     }
 }
