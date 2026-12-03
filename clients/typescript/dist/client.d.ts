@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.68.0";
+export declare const SDK_VERSION = "0.69.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -305,4 +305,12 @@ export declare class CommonsClient {
     ucbThreebody(signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Verify UCB v2.0.0 Three-Body scorecard, CallTargetSemanticResolver, from_dem parity/L0 gate, picture-dct/2 & SuRF (`POST /api/threebody/verify`). */
     threebodyVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch UCB v2.1.0 25-crate Formulaic Language Ideal (candidate L*_phi across 8 floors), 21-track IDL-F1..F12 & 12,117-language differential ruler catalog (`GET /api/lstar`). */
+    ucbLstar(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify UCB v2.1.0 Formulaic Language Ideal scorecard, floor/primitive inspector, MCP O_NOFOLLOW root-handle confinement & FastLanes-1024 (`POST /api/lstar/verify`). */
+    lstarVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch Global 360° SOTA Coverage (55 languages, 36 OA sweep languages, 4 Diamond-OA connectors, 10 UI locales + RTL) (`GET /api/global-coverage`). */
+    globalCoverage(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Verify multi-script Unicode/CJK/Thai/Indic/Arabic bigram BM25, RTL zero-overflow & 4 Diamond-OA connectors (`POST /api/global-coverage/verify`). */
+    globalCoverageVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }

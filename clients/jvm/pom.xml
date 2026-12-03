@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>ai.openie.scholar</groupId>
   <artifactId>commons-scholar</artifactId>
-  <version>0.68.0</version>
+  <version>0.69.0</version>
   <packaging>jar</packaging>
   <name>Commons Scholar Native JVM SDK</name>
   <description>Zero-dependency Java 11+ / Kotlin / Scala SDK for Commons Scholar (Ask, L0, OpenAI /v1, A2A, ACP, ScholarBench-2026, OpenAlex Walden Lineage, Tufazip &amp; Croissant 1.1).</description>

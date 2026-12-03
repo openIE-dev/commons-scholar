@@ -1,4 +1,4 @@
-// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.68.0
+// CommonsScholarClient.java — Zero-Dependency Native JVM (Java 11+ / Kotlin / Scala) SDK v0.69.0
 package ai.openie.scholar;
 
 import java.io.IOException;
@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public final class CommonsScholarClient {
-    public static final String SDK_VERSION = "0.68.0";
+    public static final String SDK_VERSION = "0.69.0";
     private final String baseUrl;
     private final HttpClient http;
 
@@ -26,7 +26,7 @@ public final class CommonsScholarClient {
         String p = routeWithQuery.startsWith("/") ? routeWithQuery : "/" + routeWithQuery;
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.68.0")
+            .header("User-Agent", "commons-scholar-jvm/0.69.0")
             .GET()
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -41,7 +41,7 @@ public final class CommonsScholarClient {
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + p))
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-jvm/0.68.0")
+            .header("User-Agent", "commons-scholar-jvm/0.69.0")
             .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
             .build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
@@ -311,5 +311,14 @@ public final class CommonsScholarClient {
     public String lstarVerifyRaw(String preset) throws IOException, InterruptedException {
         String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "clean-lstar-8floors-21tracks-ruler12117-reseed-mcp-jouledb040-366" : preset, StandardCharsets.UTF_8);
         return getRaw("/api/lstar/verify?preset=" + p);
+    }
+
+    public String globalCoverageRaw() throws IOException, InterruptedException {
+        return getRaw("/api/global-coverage");
+    }
+
+    public String globalCoverageVerifyRaw(String preset) throws IOException, InterruptedException {
+        String p = URLEncoder.encode(preset == null || preset.isEmpty() ? "clean-global-55lang-36doc-10ui-rtl-wcag22-4diamond-oa" : preset, StandardCharsets.UTF_8);
+        return getRaw("/api/global-coverage/verify?preset_id=" + p);
     }
 }

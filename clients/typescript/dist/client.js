@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.68.0";
+export const SDK_VERSION = "0.69.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -526,5 +526,21 @@ export class CommonsClient {
     /** Verify UCB v2.0.0 Three-Body scorecard, CallTargetSemanticResolver, from_dem parity/L0 gate, picture-dct/2 & SuRF (`POST /api/threebody/verify`). */
     threebodyVerify(body, signal) {
         return this.postJson("/api/threebody/verify", body, signal);
+    }
+    /** Fetch UCB v2.1.0 25-crate Formulaic Language Ideal (candidate L*_phi across 8 floors), 21-track IDL-F1..F12 & 12,117-language differential ruler catalog (`GET /api/lstar`). */
+    ucbLstar(signal) {
+        return this.getJson("/api/lstar", {}, signal);
+    }
+    /** Verify UCB v2.1.0 Formulaic Language Ideal scorecard, floor/primitive inspector, MCP O_NOFOLLOW root-handle confinement & FastLanes-1024 (`POST /api/lstar/verify`). */
+    lstarVerify(body, signal) {
+        return this.postJson("/api/lstar/verify", body, signal);
+    }
+    /** Fetch Global 360° SOTA Coverage (55 languages, 36 OA sweep languages, 4 Diamond-OA connectors, 10 UI locales + RTL) (`GET /api/global-coverage`). */
+    globalCoverage(signal) {
+        return this.getJson("/api/global-coverage", {}, signal);
+    }
+    /** Verify multi-script Unicode/CJK/Thai/Indic/Arabic bigram BM25, RTL zero-overflow & 4 Diamond-OA connectors (`POST /api/global-coverage/verify`). */
+    globalCoverageVerify(body, signal) {
+        return this.postJson("/api/global-coverage/verify", body, signal);
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "commons-scholar",
-  "version": "0.68.0",
+  "version": "0.69.0",
   "description": "Zero-dependency TypeScript/JavaScript SDK for Commons Scholar — 7-Axis Ask, L0 Competence, OpenAI /v1, MCP, A2A 1.0, ACP, ScholarBench-2026, OpenAlex Walden Lineage, Tufazip & Croissant 1.1",
   "type": "module",
   "main": "./dist/index.js",

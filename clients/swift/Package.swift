@@ -1,5 +1,5 @@
 // swift-tools-version: 5.9
-// CommonsScholar SwiftPM Release Manifest — Version 0.68.0
+// CommonsScholar SwiftPM Release Manifest — Version 0.69.0
 import PackageDescription
 
 let package = Package(

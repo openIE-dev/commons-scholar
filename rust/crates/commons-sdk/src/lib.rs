@@ -84,7 +84,7 @@ impl CommonsScholarClient {
         let url = self.build_url(route, params);
         let mut req = ureq::get(&url)
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.68.0");
+            .header("User-Agent", "commons-scholar-rust/0.69.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -110,7 +110,7 @@ impl CommonsScholarClient {
         let mut req = ureq::post(&url)
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.68.0");
+            .header("User-Agent", "commons-scholar-rust/0.69.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -604,6 +604,14 @@ impl CommonsScholarClient {
     pub fn lstar_verify(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/lstar/verify", payload)
     }
+
+    pub fn global_coverage(&self) -> Result<Value, SdkError> {
+        self.get_json("/api/global-coverage", &[])
+    }
+
+    pub fn global_coverage_verify(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/global-coverage/verify", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {
@@ -654,7 +662,7 @@ mod tests {
         let wl = c.walden_lineage("", None).expect("walden");
         assert!(wl["complete_triad_count"].as_u64().unwrap_or(0) >= 2);
         let reg = c.sdk_registry().expect("sdk_registry");
-        assert_eq!(reg["sdk_version"], "0.68.0");
+        assert_eq!(reg["sdk_version"], "0.69.0");
         let slsa = c.slsa_provenance(None).expect("slsa_provenance");
         assert_eq!(slsa["dsse_ed25519_verified"], true);
         let tr = c.scholar_bench_score_trace(None).expect("score_trace");

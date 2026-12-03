@@ -34,7 +34,7 @@ class CommonsScholarClient:
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         hdrs = {
             "Accept": "application/json",
-            "User-Agent": "commons-scholar-python/0.68.0",
+            "User-Agent": "commons-scholar-python/0.69.0",
         }
         if self.bearer_token:
             hdrs["Authorization"] = f"Bearer {self.bearer_token}"
@@ -524,5 +524,11 @@ class CommonsScholarClient:
 
     def lstar_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/lstar/verify", payload)  # type: ignore[return-value]
+
+    def global_coverage(self) -> dict[str, Any]:
+        return self.get_json("/api/global-coverage", None)  # type: ignore[return-value]
+
+    def global_coverage_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/global-coverage/verify", payload)  # type: ignore[return-value]
 
 

@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.68.0";
+export const SDK_VERSION = "0.69.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -839,5 +839,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/lstar/verify", body, signal);
+  }
+
+  /** Fetch Global 360° SOTA Coverage (55 languages, 36 OA sweep languages, 4 Diamond-OA connectors, 10 UI locales + RTL) (`GET /api/global-coverage`). */
+  globalCoverage(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/global-coverage", {}, signal);
+  }
+
+  /** Verify multi-script Unicode/CJK/Thai/Indic/Arabic bigram BM25, RTL zero-overflow & 4 Diamond-OA connectors (`POST /api/global-coverage/verify`). */
+  globalCoverageVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/global-coverage/verify", body, signal);
   }
 }

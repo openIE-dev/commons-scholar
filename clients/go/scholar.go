@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.68.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.69.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -577,6 +577,18 @@ func (c *Client) UcbLstar(ctx context.Context) (map[string]any, error) {
 func (c *Client) LstarVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/lstar/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) GlobalCoverage(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/global-coverage", nil, &res)
+	return res, err
+}
+
+func (c *Client) GlobalCoverageVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/global-coverage/verify", payload, &res)
 	return res, err
 }
 

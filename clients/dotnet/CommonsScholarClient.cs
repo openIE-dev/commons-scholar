@@ -1,4 +1,4 @@
-// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.68.0)
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.69.0)
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -7,7 +7,7 @@ namespace CommonsScholar;
 
 public sealed class CommonsScholarClient
 {
-    public const string SdkVersion = "0.68.0";
+    public const string SdkVersion = "0.69.0";
     private readonly HttpClient _http;
     public string BaseUrl { get; }
 
@@ -16,7 +16,7 @@ public sealed class CommonsScholarClient
         BaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? "https://scholar.askdavidc.ai" : baseUrl.TrimEnd('/');
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.68.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.69.0");
         if (!string.IsNullOrWhiteSpace(bearerToken))
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
@@ -271,4 +271,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> LstarVerifyAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/lstar/verify", payload, ct);
+
+    public Task<JsonDocument> GlobalCoverageAsync(CancellationToken ct = default) =>
+        GetJsonAsync("/api/global-coverage", null, ct);
+
+    public Task<JsonDocument> GlobalCoverageVerifyAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/global-coverage/verify", payload, ct);
 }
