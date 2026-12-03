@@ -1,7 +1,7 @@
 defmodule CommonsScholar.MixProject do
   use Mix.Project
 
-  @version "0.69.0"
+  @version "0.70.0"
 
   def project do
     [

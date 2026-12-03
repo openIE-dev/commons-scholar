@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.69.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.70.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -589,6 +589,18 @@ func (c *Client) GlobalCoverage(ctx context.Context) (map[string]any, error) {
 func (c *Client) GlobalCoverageVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/global-coverage/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) UcbLiquid(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/liquid", nil, &res)
+	return res, err
+}
+
+func (c *Client) LiquidVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/liquid/verify", payload, &res)
 	return res, err
 }
 

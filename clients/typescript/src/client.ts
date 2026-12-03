@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.69.0";
+export const SDK_VERSION = "0.70.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -846,11 +846,24 @@ export class CommonsClient {
     return this.getJson("/api/global-coverage", {}, signal);
   }
 
-  /** Verify multi-script Unicode/CJK/Thai/Indic/Arabic bigram BM25, RTL zero-overflow & 4 Diamond-OA connectors (`POST /api/global-coverage/verify`). */
+  /** Verify multi-script Unicode/CJK/Thai/Indic/Arabic bigram BM25, RTL zero-overflow & 8 global connectors (`POST /api/global-coverage/verify`). */
   globalCoverageVerify(
     body: Record<string, unknown>,
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/global-coverage/verify", body, signal);
+  }
+
+  /** Fetch UCB v2.2.0 Liquid Language (.liq), 64B LIQB1, Executable L*_phi Compiler & Warehouse Clutch catalog (`GET /api/liquid`). */
+  ucbLiquid(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/liquid", {}, signal);
+  }
+
+  /** Compile & verify 5-tier .liq scores -> 64B LIQB1 and affine L*_phi -> C99 (`POST /api/liquid/verify`). */
+  liquidVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/liquid/verify", body, signal);
   }
 }

@@ -3,6 +3,6 @@ includedir=${prefix}/include
 
 Name: commons_scholar
 Description: Single-header zero-dependency C11/C++20 SDK for Commons Scholar
-Version: 0.69.0
+Version: 0.70.0
 URL: https://scholar.askdavidc.ai/docs
 Cflags: -I${includedir}

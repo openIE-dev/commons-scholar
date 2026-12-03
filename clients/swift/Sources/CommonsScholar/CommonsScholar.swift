@@ -1,4 +1,4 @@
-// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.69.0 (macOS / iOS / visionOS / Linux)
+// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.70.0 (macOS / iOS / visionOS / Linux)
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
@@ -7,7 +7,7 @@ import FoundationNetworking
 public typealias ScholarClient = CommonsScholarClient
 
 public struct CommonsScholarClient: Sendable {
-    public static let sdkVersion = "0.69.0"
+    public static let sdkVersion = "0.70.0"
     public let baseURL: URL
     public let bearerToken: String?
 
@@ -35,7 +35,7 @@ public struct CommonsScholarClient: Sendable {
         var req = URLRequest(url: buildURL(route: route, queryItems: queryItems))
         req.httpMethod = "GET"
         req.setValue("application/json", forHTTPHeaderField: "Accept")
-        req.setValue("commons-scholar-swift/0.69.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("commons-scholar-swift/0.70.0", forHTTPHeaderField: "User-Agent")
         if let tok = bearerToken {
             req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
         }
@@ -48,7 +48,7 @@ public struct CommonsScholarClient: Sendable {
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("commons-scholar-swift/0.69.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("commons-scholar-swift/0.70.0", forHTTPHeaderField: "User-Agent")
         if let tok = bearerToken {
             req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
         }
@@ -348,5 +348,13 @@ public struct CommonsScholarClient: Sendable {
 
     public func globalCoverageVerify(payload: [String: Any]) async throws -> [String: Any] {
         try await postJSON(route: "/api/global-coverage/verify", payload: payload)
+    }
+
+    public func ucbLiquid() async throws -> [String: Any] {
+        try await getJSON(route: "/api/liquid", queryItems: [])
+    }
+
+    public func liquidVerify(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/liquid/verify", payload: payload)
     }
 }

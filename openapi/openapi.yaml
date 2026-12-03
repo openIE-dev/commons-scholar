@@ -11,13 +11,14 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.69.0`): focused 8-tool MCP (`/mcp/core`), full 80-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.70.0`): focused 8-tool MCP (`/mcp/core`), full 81-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
     Global 360° SOTA Coverage (`/global`, `/api/global-coverage`, `/api/global-coverage/verify`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.69.0/index.js`,
+    UCB v2.2.0 Liquid Language & Executable L* Compiler (`/liquid`, `/api/liquid`, `/api/liquid/verify`),
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.70.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.69.0
+  version: 0.70.0
   license:
     name: AGPL-3.0
 servers:
@@ -4630,11 +4631,99 @@ paths:
   /api/global-coverage/verify:
     post:
       tags: [meta]
-      summary: Deterministically verify multi-script Unicode/CJK/Thai/Indic/Arabic bigram BM25, RTL zero-overflow, and 4 regional Diamond-OA connectors
+      summary: Deterministically verify multi-script Unicode/CJK/Thai/Indic/Arabic bigram BM25, RTL zero-overflow, and 8 regional/national connectors
       operationId: verifyGlobalSotaCoverage
       responses:
         "200":
-          description: Verified Global SOTA v95 receipt JSON
+          description: Verified Global SOTA v96 receipt JSON
+  /liquid:
+    get:
+      tags: [pages]
+      summary: UCB v2.2.0 Liquid Language (.liq), 64B LIQB1 Fluid Binary, Executable L*_phi Compiler & Scholar Warehouse Clutch Observatory
+      operationId: getUcbLiquidObservatoryPage
+      responses:
+        "200":
+          description: Interactive HTML + offline WASM UCB v2.2.0 Liquid Observatory
+  /api/liquid:
+    get:
+      tags: [meta]
+      summary: UCB v2.2.0 (26th #![no_std] crate ucb-liquid) catalog, LIQL-F1..F8 scorecard, 8 global traditions, 24/24 executable L* molecules & Warehouse Clutch
+      operationId: getUcbLiquidCatalog
+      responses:
+        "200":
+          description: UCB v2.2.0 Liquid & L* compiler catalog JSON
+  /api/ucb-liquid:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/liquid
+      operationId: getUcbLiquidCatalogAlias
+      responses:
+        "200":
+          description: UCB v2.2.0 Liquid & L* compiler catalog JSON
+  /api/warehouse-clutch:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/liquid (Three-Body Scholar Warehouse Clutch catalog)
+      operationId: getScholarWarehouseClutchAlias
+      responses:
+        "200":
+          description: UCB v2.2.0 Liquid & Warehouse Clutch catalog JSON
+  /api/liquid/verify:
+    post:
+      tags: [meta]
+      summary: Parse and lower 5-tier .liq scores to 64B LIQB1 + C(z)=1 crystallization and compile/execute affine L*_phi expressions to ISO C99
+      operationId: verifyUcbLiquidAndLstarCompiler
+      responses:
+        "200":
+          description: Verified UCB v2.2.0 Liquid & L* compiler receipt JSON
+  /api/liquid/traditions-8.jsonl:
+    get:
+      tags: [meta]
+      summary: Alias of /api/liquid/witness-works.jsonl (37-work DOI-verified global witness corpus)
+      operationId: getLiquidTraditions8Jsonl
+      responses:
+        "200":
+          description: NDJSON stream of 37 DOI-verified global witness works
+  /api/liquid/witness-works.jsonl:
+    get:
+      tags: [meta]
+      summary: 37-row NDJSON corpus of DOI-verified global information, linguistic, and silicon witness works spanningCORE5_AXIS_MASK
+      operationId: getLiquidWitnessWorksJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 37 DOI-verified global witness works
+  /api/liquid/warehouse-clutch.jsonl:
+    get:
+      tags: [meta]
+      summary: Alias of /api/liquid/causal-index.jsonl (Non-histogram causal channel index records)
+      operationId: getScholarWarehouseClutchJsonl
+      responses:
+        "200":
+          description: NDJSON stream of causal channel index records
+  /api/liquid/causal-index.jsonl:
+    get:
+      tags: [meta]
+      summary: NDJSON stream of non-histogram causal channel index records anchored to primary DOIs
+      operationId: getLiquidCausalIndexJsonl
+      responses:
+        "200":
+          description: NDJSON stream of causal channel index records
+  /api/liquid/ncl-alu.sv:
+    get:
+      tags: [meta]
+      summary: Synthesizable IEEE 1800 SystemVerilog clockless dual-rail NCL TH22 fluid-binary crystallizer ALU
+      operationId: getLiquidNclAluSystemVerilog
+      responses:
+        "200":
+          description: IEEE 1800 SystemVerilog source
+  /api/lstar/executable-molecules.json:
+    get:
+      tags: [meta]
+      summary: 24/24 canonical UCB molecules parsed, affine-typechecked, CEK-evaluated & lowered to ISO C99
+      operationId: getLstarExecutableMoleculesJson
+      responses:
+        "200":
+          description: Executable L* 24-molecule corpus JSON
   /api/basis:
     get:
       tags: [meta]

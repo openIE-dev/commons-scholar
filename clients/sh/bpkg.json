@@ -1,6 +1,6 @@
 {
   "name": "commons-scholar-sh",
-  "version": "0.69.0",
+  "version": "0.70.0",
   "description": "Zero-dependency POSIX Shell CLI & SDK for Commons Scholar",
   "scripts": [
     "scholar.sh"
