@@ -1,4 +1,4 @@
-# `commons-scholar` — Zero-Dependency TypeScript / JavaScript SDK (`v0.70.0`)
+# `commons-scholar` — Zero-Dependency TypeScript / JavaScript SDK (`v0.71.0`)
 
 Universal TypeScript / ESM client for **The Commons** (`https://scholar.askdavidc.ai`) — runs identically in **Node 18+**, **Browsers**, **Deno**, **Bun**, and **Cloudflare Workers** using standard `globalThis.fetch`.
 
@@ -11,7 +11,7 @@ npm install --registry https://scholar.askdavidc.ai/npm commons-scholar
 
 ```ts
 // Or zero-install HTTPS ES Module (serves X-TypeScript-Types automatically):
-import { CommonsClient } from "https://scholar.askdavidc.ai/esm/commons-scholar@0.70.0/index.js";
+import { CommonsClient } from "https://scholar.askdavidc.ai/esm/commons-scholar@0.71.0/index.js";
 ```
 
 ## Quickstart

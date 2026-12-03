@@ -1,4 +1,4 @@
-// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.70.0)
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.71.0)
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -7,7 +7,7 @@ namespace CommonsScholar;
 
 public sealed class CommonsScholarClient
 {
-    public const string SdkVersion = "0.70.0";
+    public const string SdkVersion = "0.71.0";
     private readonly HttpClient _http;
     public string BaseUrl { get; }
 
@@ -16,7 +16,7 @@ public sealed class CommonsScholarClient
         BaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? "https://scholar.askdavidc.ai" : baseUrl.TrimEnd('/');
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.70.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.71.0");
         if (!string.IsNullOrWhiteSpace(bearerToken))
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
@@ -283,4 +283,10 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> LiquidVerifyAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/liquid/verify", payload, ct);
+
+    public Task<JsonDocument> UcbTreesitterAsync(CancellationToken ct = default) =>
+        GetJsonAsync("/api/treesitter", null, ct);
+
+    public Task<JsonDocument> TreesitterVerifyAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/treesitter/verify", payload, ct);
 }

@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.70.0";
+export const SDK_VERSION = "0.71.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -865,5 +865,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/liquid/verify", body, signal);
+  }
+
+  /** Fetch UCB v2.3.0 C Tree-Sitter CST (6 linked C grammars, 411 census), @sense 7-carrier channels & Computational RAID catalog (`GET /api/treesitter`). */
+  ucbTreesitter(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/treesitter", {}, signal);
+  }
+
+  /** Parse concrete source via C Tree-Sitter CST, lower @sense .liq scores & verify Fp61 + LCC K=4,N=8 RAID (`POST /api/treesitter/verify`). */
+  treesitterVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/treesitter/verify", body, signal);
   }
 }

@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.70.0";
+export const SDK_VERSION = "0.71.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -550,5 +550,13 @@ export class CommonsClient {
     /** Compile & verify 5-tier .liq scores -> 64B LIQB1 and affine L*_phi -> C99 (`POST /api/liquid/verify`). */
     liquidVerify(body, signal) {
         return this.postJson("/api/liquid/verify", body, signal);
+    }
+    /** Fetch UCB v2.3.0 C Tree-Sitter CST (6 linked C grammars, 411 census), @sense 7-carrier channels & Computational RAID catalog (`GET /api/treesitter`). */
+    ucbTreesitter(signal) {
+        return this.getJson("/api/treesitter", {}, signal);
+    }
+    /** Parse concrete source via C Tree-Sitter CST, lower @sense .liq scores & verify Fp61 + LCC K=4,N=8 RAID (`POST /api/treesitter/verify`). */
+    treesitterVerify(body, signal) {
+        return this.postJson("/api/treesitter/verify", body, signal);
     }
 }

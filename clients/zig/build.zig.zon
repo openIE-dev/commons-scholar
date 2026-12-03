@@ -1,6 +1,6 @@
 .{
     .name = .commons_scholar,
-    .version = "0.70.0",
+    .version = "0.71.0",
     .fingerprint = 0xf2169c0a2d2d89f5,
     .minimum_zig_version = "0.14.0",
     .dependencies = .{},

@@ -1,4 +1,4 @@
-# `:commons_scholar` — Zero-Dependency Elixir / OTP SDK (`v0.70.0`)
+# `:commons_scholar` — Zero-Dependency Elixir / OTP SDK (`v0.71.0`)
 
 Native Elixir `1.15+` / OTP (`:httpc`) client for **The Commons** (`https://scholar.askdavidc.ai`).
 

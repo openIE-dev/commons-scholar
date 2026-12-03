@@ -1,11 +1,11 @@
-# `CommonsScholar` — Zero-Dependency C# / .NET 8+ SDK (`v0.70.0`)
+# `CommonsScholar` — Zero-Dependency C# / .NET 8+ SDK (`v0.71.0`)
 
 Native `.NET 8+` (`System.Net.Http`) client for **The Commons** (`https://scholar.askdavidc.ai`).
 
 ## Install via Hosted NuGet v3 Feed
 
 ```bash
-dotnet add package CommonsScholar --version 0.70.0 \
+dotnet add package CommonsScholar --version 0.71.0 \
   --source https://scholar.askdavidc.ai/nuget/v3/index.json
 ```
 

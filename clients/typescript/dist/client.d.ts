@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.70.0";
+export declare const SDK_VERSION = "0.71.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;
@@ -317,4 +317,8 @@ export declare class CommonsClient {
     ucbLiquid(signal?: AbortSignal): Promise<Record<string, unknown>>;
     /** Compile & verify 5-tier .liq scores -> 64B LIQB1 and affine L*_phi -> C99 (`POST /api/liquid/verify`). */
     liquidVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Fetch UCB v2.3.0 C Tree-Sitter CST (6 linked C grammars, 411 census), @sense 7-carrier channels & Computational RAID catalog (`GET /api/treesitter`). */
+    ucbTreesitter(signal?: AbortSignal): Promise<Record<string, unknown>>;
+    /** Parse concrete source via C Tree-Sitter CST, lower @sense .liq scores & verify Fp61 + LCC K=4,N=8 RAID (`POST /api/treesitter/verify`). */
+    treesitterVerify(body: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
 }
