@@ -1,5 +1,5 @@
 import type { AskOptions, AskResponse, BridgesResponse, CorroboratedResponse, DistinctionReceiptOptions, DistinctionReceiptResponse, EntityResponse, IdeaAtom, LivingResponse, OpportunitiesResponse, PriorArtResponse, Stats, StreamEvent } from "./types.js";
-export declare const SDK_VERSION = "0.67.0";
+export declare const SDK_VERSION = "0.68.0";
 export interface CommonsClientOptions {
     /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
     baseUrl: string;

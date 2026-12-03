@@ -92,7 +92,11 @@ func TestLiveEphemeralServerConformance(t *testing.T) {
 		t.Fatalf("live WaldenLineage failed: %v %v", err, wl)
 	}
 	reg, err := c.SdkRegistry(ctx)
-	if err != nil || reg["sdk_version"] != "0.67.0" {
+	if err != nil || reg["sdk_version"] != "0.68.0" {
 		t.Fatalf("live SdkRegistry failed: %v %v", err, reg)
+	}
+	ls, err := c.UcbLstar(ctx)
+	if err != nil || ls["ucb_version"] != "2.1.0" {
+		t.Fatalf("live UcbLstar failed: %v %v", err, ls)
 	}
 }

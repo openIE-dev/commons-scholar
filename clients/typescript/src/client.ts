@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.67.0";
+export const SDK_VERSION = "0.68.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -826,5 +826,18 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/threebody/verify", body, signal);
+  }
+
+  /** Fetch UCB v2.1.0 25-crate Formulaic Language Ideal (candidate L*_phi across 8 floors), 21-track IDL-F1..F12 & 12,117-language differential ruler catalog (`GET /api/lstar`). */
+  ucbLstar(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/lstar", {}, signal);
+  }
+
+  /** Verify UCB v2.1.0 Formulaic Language Ideal scorecard, floor/primitive inspector, MCP O_NOFOLLOW root-handle confinement & FastLanes-1024 (`POST /api/lstar/verify`). */
+  lstarVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/lstar/verify", body, signal);
   }
 }

@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.67.0";
+export const SDK_VERSION = "0.68.0";
 function flag(v) {
     if (v === undefined)
         return undefined;

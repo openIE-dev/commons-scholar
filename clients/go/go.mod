@@ -1,4 +1,4 @@
-// Commons Scholar — Zero-Dependency Go Module (v0.67.0)
+// Commons Scholar — Zero-Dependency Go Module (v0.68.0)
 // Docs & Registry Manifest: https://scholar.askdavidc.ai/docs
 module scholar.askdavidc.ai/sdk/go
 

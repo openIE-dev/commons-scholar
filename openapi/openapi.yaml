@@ -11,12 +11,12 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.67.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.68.0`): focused 8-tool MCP (`/mcp/core`), full 62-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.67.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.68.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.67.0
+  version: 0.68.0
   license:
     name: AGPL-3.0
 servers:
@@ -2201,7 +2201,7 @@ paths:
   /api/registries:
     get:
       tags: [meta]
-      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.67.0
+      summary: Hosted native package registry endpoints (/pypi/simple, /npm, /cargo/index, /goproxy, /nuget/v3/index.json, MCP server.json) and SHA-256/SRI install commands for unified commons-scholar v0.68.0
       operationId: getHostedPackageRegistries
       responses:
         "200":
@@ -4531,6 +4531,85 @@ paths:
       responses:
         "200":
           description: NDJSON stream of 16 Three-Body v2.0.0 grammars
+  /lstar:
+    get:
+      tags: [pages]
+      summary: Universal Coding Basis v2.1.0 Formulaic Language Ideal (candidate L*_phi across 8 Floors), Wave-1 21-Track Convergence, 12,117-Language Differential Ruler, qldpc::reseed / MCP Root Confinement & JouleDB v0.40 FastLanes-1024 Observatory
+      operationId: getLstarPage
+      responses:
+        "200":
+          description: HTML Formulaic Language Ideal v2.1.0 Observatory page
+  /ideal-language:
+    get:
+      tags: [pages]
+      summary: Alias of GET /lstar
+      operationId: getIdealLanguageAliasPage
+      responses:
+        "200":
+          description: HTML Formulaic Language Ideal v2.1.0 Observatory page
+  /ruler-12117:
+    get:
+      tags: [pages]
+      summary: Alias of GET /lstar
+      operationId: getRuler12117AliasPage
+      responses:
+        "200":
+          description: HTML Formulaic Language Ideal v2.1.0 Observatory page
+  /api/lstar:
+    get:
+      tags: [meta]
+      summary: Universal Coding Basis v2.1.0 (25 crates · 366 measured grammars) catalog JSON including Study #35 candidate L*_phi across 8 floors, Wave-1 IDL-F1..F12 & 5-IR convergence, 12,117 differential ruler, and 7 closed reconciliation items
+      operationId: getLstarCatalog
+      responses:
+        "200":
+          description: Formulaic Language Ideal v2.1.0 catalog JSON
+  /api/ideal-language:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/lstar
+      operationId: getIdealLanguageAliasCatalog
+      responses:
+        "200":
+          description: Formulaic Language Ideal v2.1.0 catalog JSON
+  /api/ruler-12117:
+    get:
+      tags: [meta]
+      summary: Alias of GET /api/lstar
+      operationId: getRuler12117AliasCatalog
+      responses:
+        "200":
+          description: Formulaic Language Ideal v2.1.0 catalog JSON
+  /api/lstar/verify:
+    get:
+      tags: [meta]
+      summary: Verify Formulaic Language Ideal v2.1.0 scorecard, floor/primitive inspector, MCP O_NOFOLLOW root-handle confinement, and FastLanes-1024 bit-packing
+      operationId: getLstarVerify
+      responses:
+        "200":
+          description: Verified Formulaic Language Ideal v2.1.0 bundle JSON
+    post:
+      tags: [meta]
+      summary: Verify Formulaic Language Ideal v2.1.0 scorecard and probes from JSON payload
+      operationId: postLstarVerify
+      responses:
+        "200":
+          description: Verified Formulaic Language Ideal v2.1.0 bundle JSON
+  /api/lstar/floors-and-falsifiers.jsonl:
+    get:
+      tags: [meta]
+      summary: 64-row NDJSON ledger of 3 basis objects (retired 131 census v1 vs N64 vs candidate L*_phi), 8 floors, 11 working primitives, 12 IDL falsifiers, 11 5-IR rows, 7 reconciliation items, and 12 differential samples
+      operationId: getLstarFloorsAndFalsifiersJsonl
+      responses:
+        "200":
+          description: NDJSON stream of 64 L*_phi ledger rows
+  /api/lstar/grammars-16.jsonl:
+    get:
+      tags: [meta]
+      summary: 16-row NDJSON matrix expanding UCB from 350 to 366 measured grammars (0 new semantic strata, 0 unmapped residuals)
+      operationId: getLstarGrammars16Jsonl
+      responses:
+        "200":
+          description: NDJSON stream of 16 Ideal L* v2.1.0 grammars
   /api/basis:
     get:
       tags: [meta]

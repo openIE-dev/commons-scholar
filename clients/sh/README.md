@@ -1,4 +1,4 @@
-# `scholar` — Zero-Dependency POSIX Shell CLI & SDK (`v0.67.0`)
+# `scholar` — Zero-Dependency POSIX Shell CLI & SDK (`v0.68.0`)
 
 Portable POSIX `/bin/sh` + `curl` CLI for **The Commons** (`https://scholar.askdavidc.ai`).
 
