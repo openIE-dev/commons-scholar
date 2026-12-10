@@ -74,7 +74,7 @@ func (c *Client) PostJSON(ctx context.Context, route string, body any, out any) 
 
 func (c *Client) doJSON(req *http.Request, out any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "commons-scholar-go/0.71.0")
+	req.Header.Set("User-Agent", "commons-scholar-go/0.73.0")
 	if c.BearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+c.BearerToken)
 	}
@@ -613,6 +613,53 @@ func (c *Client) UcbTreesitter(ctx context.Context) (map[string]any, error) {
 func (c *Client) TreesitterVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
 	var res map[string]any
 	err := c.PostJSON(ctx, "/api/treesitter/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) ScholarPicks(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/picks", nil, &res)
+	return res, err
+}
+
+func (c *Client) PicksVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/picks/verify", payload, &res)
+	return res, err
+}
+
+func (c *Client) ScientificPlates(ctx context.Context, plateID string) (map[string]any, error) {
+	var res map[string]any
+	params := map[string]string{}
+	if plateID != "" {
+		params["plate_id"] = plateID
+	}
+	err := c.GetJSON(ctx, "/api/plates", params, &res)
+	return res, err
+}
+
+func (c *Client) NativeApps(ctx context.Context) (map[string]any, error) {
+	var res map[string]any
+	err := c.GetJSON(ctx, "/api/apps", nil, &res)
+	return res, err
+}
+
+func (c *Client) DialStations(ctx context.Context, region, mood string) (map[string]any, error) {
+	var res map[string]any
+	params := map[string]string{}
+	if region != "" {
+		params["region"] = region
+	}
+	if mood != "" {
+		params["mood"] = mood
+	}
+	err := c.GetJSON(ctx, "/api/dial", params, &res)
+	return res, err
+}
+
+func (c *Client) DialVerify(ctx context.Context, payload map[string]any) (map[string]any, error) {
+	var res map[string]any
+	err := c.PostJSON(ctx, "/api/dial/verify", payload, &res)
 	return res, err
 }
 

@@ -1,4 +1,4 @@
-// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.71.0)
+// CommonsScholarClient.cs — Zero-Dependency Native C# / .NET SDK (v0.73.0)
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -7,7 +7,7 @@ namespace CommonsScholar;
 
 public sealed class CommonsScholarClient
 {
-    public const string SdkVersion = "0.71.0";
+    public const string SdkVersion = "0.73.0";
     private readonly HttpClient _http;
     public string BaseUrl { get; }
 
@@ -16,7 +16,7 @@ public sealed class CommonsScholarClient
         BaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? "https://scholar.askdavidc.ai" : baseUrl.TrimEnd('/');
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.71.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("commons-scholar-dotnet/0.73.0");
         if (!string.IsNullOrWhiteSpace(bearerToken))
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
@@ -289,4 +289,28 @@ public sealed class CommonsScholarClient
 
     public Task<JsonDocument> TreesitterVerifyAsync(object payload, CancellationToken ct = default) =>
         PostJsonAsync("/api/treesitter/verify", payload, ct);
+
+    public Task<JsonDocument> ScholarPicksAsync(CancellationToken ct = default) =>
+        GetJsonAsync("/api/picks", null, ct);
+
+    public Task<JsonDocument> PicksVerifyAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/picks/verify", payload, ct);
+
+    public Task<JsonDocument> ScientificPlatesAsync(string? plateId = null, CancellationToken ct = default) =>
+        GetJsonAsync(string.IsNullOrEmpty(plateId) ? "/api/plates" : $"/api/plates?plate_id={Uri.EscapeDataString(plateId)}", null, ct);
+
+    public Task<JsonDocument> NativeAppsAsync(CancellationToken ct = default) =>
+        GetJsonAsync("/api/apps", null, ct);
+
+    public Task<JsonDocument> DialStationsAsync(string? region = null, string? mood = null, CancellationToken ct = default)
+    {
+        var qs = new List<string>();
+        if (!string.IsNullOrEmpty(region)) qs.Add($"region={Uri.EscapeDataString(region)}");
+        if (!string.IsNullOrEmpty(mood)) qs.Add($"mood={Uri.EscapeDataString(mood)}");
+        var path = qs.Count == 0 ? "/api/dial" : "/api/dial?" + string.Join("&", qs);
+        return GetJsonAsync(path, null, ct);
+    }
+
+    public Task<JsonDocument> DialVerifyAsync(object payload, CancellationToken ct = default) =>
+        PostJsonAsync("/api/dial/verify", payload, ct);
 }

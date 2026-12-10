@@ -15,7 +15,7 @@ import type {
   StreamEvent,
 } from "./types.js";
 
-export const SDK_VERSION = "0.71.0";
+export const SDK_VERSION = "0.73.0";
 
 export interface CommonsClientOptions {
   /** Base URL of `commons serve`, e.g. `http://localhost:8788`. */
@@ -878,5 +878,48 @@ export class CommonsClient {
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
     return this.postJson("/api/treesitter/verify", body, signal);
+  }
+
+  /** Fetch HN Discourse Picks with Sybil-resistant distinct-author ranking & neutral 50% frames (`GET /api/picks`). */
+  scholarPicks(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/picks", {}, signal);
+  }
+
+  /** Verify HN Discourse Picks distinct-author deduplication & truth.lock screening (`POST /api/picks/verify`). */
+  picksVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/picks/verify", body, signal);
+  }
+
+  /** Fetch scholar-plate/1 4-layer scientific scrollytelling catalog (`GET /api/plates`). */
+  scientificPlates(plateId = "", signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/plates", plateId ? { plate_id: plateId } : {}, signal);
+  }
+
+  /** Fetch Dedicated Native App manifest across all 6 device classes (`GET /api/apps`). */
+  nativeApps(signal?: AbortSignal): Promise<Record<string, unknown>> {
+    return this.getJson("/api/apps", {}, signal);
+  }
+
+  /** Tune the 36-station Global Dial. FM radio & ethnomusicology directory (`GET /api/dial`). */
+  dialStations(
+    region = "",
+    mood = "",
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    const params: Record<string, string> = {};
+    if (region) params.region = region;
+    if (mood) params.mood = mood;
+    return this.getJson("/api/dial", params, signal);
+  }
+
+  /** Verify Global Dial. FM coverage & creator-play preservation (`POST /api/dial/verify`). */
+  dialVerify(
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, unknown>> {
+    return this.postJson("/api/dial/verify", body, signal);
   }
 }

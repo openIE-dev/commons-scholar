@@ -1,7 +1,7 @@
-# Commons Scholar — Native R SDK v0.71.0 (`https://scholar.askdavidc.ai`)
+# Commons Scholar — Native R SDK v0.73.0 (`https://scholar.askdavidc.ai`)
 # Zero mandatory CRAN dependencies; uses `jsonlite::fromJSON` automatically when installed.
 
-SCHOLAR_SDK_VERSION <- "0.71.0"
+SCHOLAR_SDK_VERSION <- "0.73.0"
 
 scholar_base_url <- function() {
   Sys.getenv("COMMONS_SCHOLAR_URL", unset = "https://scholar.askdavidc.ai")
@@ -290,4 +290,29 @@ scholar_ucb_treesitter <- function(base_url = scholar_base_url()) {
 
 scholar_treesitter_verify <- function(preset = "clean-treesitter-cst6-census411-sense7-raid-lcc-fp61", base_url = scholar_base_url()) {
   scholar_parse(scholar_get_raw("/api/treesitter/verify", list(preset = preset), base_url = base_url))
+}
+
+scholar_picks <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/picks", list(), base_url = base_url))
+}
+
+scholar_picks_verify <- function(preset = "clean-hn-distinct-author-50pct-frame-truth-lock", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/picks/verify", list(preset_id = preset), base_url = base_url))
+}
+
+scholar_plates <- function(plate_id = "rram-40nm-landauer", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/plates", list(plate_id = plate_id), base_url = base_url))
+}
+
+scholar_native_apps <- function(base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/apps", list(), base_url = base_url))
+}
+
+scholar_dial_stations <- function(region = "", base_url = scholar_base_url()) {
+  params <- if (nzchar(region)) list(region = region) else list()
+  scholar_parse(scholar_get_raw("/api/dial", params, base_url = base_url))
+}
+
+scholar_dial_verify <- function(preset = "clean-dial-36-stations-7-regions-10-moods", base_url = scholar_base_url()) {
+  scholar_parse(scholar_get_raw("/api/dial/verify", list(preset_id = preset), base_url = base_url))
 }

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Commons Scholar — Zero-Dependency POSIX Shell SDK & CLI v0.71.0 (`scholar.sh`)
+# Commons Scholar — Zero-Dependency POSIX Shell SDK & CLI v0.73.0 (`scholar.sh`)
 # Usage:
 #   ./scholar.sh ask "Landauer limit"
 #   ./scholar.sh l0 "checked subtraction"
@@ -10,7 +10,7 @@
 #   ./scholar.sh training-commons "thermodynamic"
 
 set -eu
-SCHOLAR_SDK_VERSION="0.71.0"
+SCHOLAR_SDK_VERSION="0.73.0"
 SCHOLAR_URL="${COMMONS_SCHOLAR_URL:-https://scholar.askdavidc.ai}"
 SCHOLAR_URL="${SCHOLAR_URL%/}"
 
@@ -383,6 +383,32 @@ case "$cmd" in
     else
       curl -fsSL "${SCHOLAR_URL}/api/treesitter"
     fi
+    ;;
+  picks)
+    curl -fsSL "${SCHOLAR_URL}/api/picks"
+    ;;
+  picks-verify)
+    preset="${1:-clean-hn-distinct-author-50pct-frame-truth-lock}"
+    curl -fsSL --get --data-urlencode "preset_id=${preset}" "${SCHOLAR_URL}/api/picks/verify"
+    ;;
+  plates)
+    pid="${1:-rram-40nm-landauer}"
+    curl -fsSL --get --data-urlencode "plate_id=${pid}" "${SCHOLAR_URL}/api/plates"
+    ;;
+  apps)
+    curl -fsSL "${SCHOLAR_URL}/api/apps"
+    ;;
+  dial)
+    region="${1:-}"
+    if [ -n "$region" ]; then
+      curl -fsSL --get --data-urlencode "region=${region}" "${SCHOLAR_URL}/api/dial"
+    else
+      curl -fsSL "${SCHOLAR_URL}/api/dial"
+    fi
+    ;;
+  dial-verify)
+    preset="${1:-clean-dial-36-stations-7-regions-10-moods}"
+    curl -fsSL --get --data-urlencode "preset_id=${preset}" "${SCHOLAR_URL}/api/dial/verify"
     ;;
   ref)
     slug="${1:?reference slug required}"

@@ -3,4 +3,4 @@
 from .client import CommonsScholarClient, CommonsScholarError
 
 __all__ = ["CommonsScholarClient", "CommonsScholarError"]
-__version__ = "0.71.0"
+__version__ = "0.73.0"

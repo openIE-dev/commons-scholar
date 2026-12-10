@@ -1,11 +1,11 @@
 defmodule CommonsScholar do
   @moduledoc """
-  Zero-dependency Native Elixir / OTP BEAM client v0.71.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
+  Zero-dependency Native Elixir / OTP BEAM client v0.73.0 for Commons Scholar (`https://scholar.askdavidc.ai`).
   Uses OTP `:httpc` for grounded 7-Axis Ask, 8-Ecosystem Channels, JouleDB Price-Per-Distinction Receipts,
   Sandboxed Capsules, Spoken Prior Art, OpenAI `/v1`, A2A 1.0, ACP, ScholarBench-2026, Walden Lineage, and Hourglass v1.0.0 APIs.
   """
 
-  @sdk_version "0.71.0"
+  @sdk_version "0.73.0"
   @default_base "https://scholar.askdavidc.ai"
 
   def sdk_version, do: @sdk_version
@@ -17,7 +17,7 @@ defmodule CommonsScholar do
     path = if String.starts_with?(route, "/"), do: route, else: "/" <> route
     qs = URI.encode_query(query)
     full = if qs == "", do: root <> path, else: root <> path <> "?" <> qs
-    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.71.0"}]
+    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.73.0"}]
 
     case :httpc.request(:get, {String.to_charlist(full), headers}, [], body_format: :binary) do
       {:ok, {{_, code, _}, _, body}} when code in 200..299 -> {:ok, body}
@@ -32,7 +32,7 @@ defmodule CommonsScholar do
     root = String.trim_trailing(base_url, "/")
     path = if String.starts_with?(route, "/"), do: route, else: "/" <> route
     full = root <> path
-    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.71.0"}]
+    headers = [{~c"accept", ~c"application/json"}, {~c"user-agent", ~c"commons-scholar-elixir/0.73.0"}]
     req = {String.to_charlist(full), headers, ~c"application/json", json_body}
 
     case :httpc.request(:post, req, [], body_format: :binary) do
@@ -292,5 +292,30 @@ defmodule CommonsScholar do
 
   def treesitter_verify_raw(preset \\ "clean-treesitter-cst6-census411-sense7-raid-lcc-fp61", base_url \\ @default_base) do
     get_raw("/api/treesitter/verify", [preset: preset], base_url)
+  end
+
+  def scholar_picks_raw(base_url \\ @default_base) do
+    get_raw("/api/picks", [], base_url)
+  end
+
+  def picks_verify_raw(preset \\ "clean-hn-distinct-author-50pct-frame-truth-lock", base_url \\ @default_base) do
+    get_raw("/api/picks/verify", [preset_id: preset], base_url)
+  end
+
+  def scientific_plates_raw(plate_id \\ "rram-40nm-landauer", base_url \\ @default_base) do
+    get_raw("/api/plates", [plate_id: plate_id], base_url)
+  end
+
+  def native_apps_raw(base_url \\ @default_base) do
+    get_raw("/api/apps", [], base_url)
+  end
+
+  def dial_stations_raw(region \\ "", base_url \\ @default_base) do
+    params = if region == "", do: [], else: [region: region]
+    get_raw("/api/dial", params, base_url)
+  end
+
+  def dial_verify_raw(preset \\ "clean-dial-36-stations-7-regions-10-moods", base_url \\ @default_base) do
+    get_raw("/api/dial/verify", [preset_id: preset], base_url)
   end
 end

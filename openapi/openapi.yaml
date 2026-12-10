@@ -11,15 +11,15 @@ info:
     spoken prior-art timelines, cross-speaker disagreements, and `truth.lock` reference-list
     retraction screening (73,969 Retraction Watch records + OpenAlex CC0 scholarly context).
 
-    Agent & SDK Ecosystem (`commons-scholar` `v0.71.0`): focused 8-tool MCP (`/mcp/core`), full 82-tool MCP (`/mcp`),
+    Agent & SDK Ecosystem (`commons-scholar` `v0.73.0`): focused 8-tool MCP (`/mcp/core`), full 84-tool MCP (`/mcp`),
     OpenAI `/v1/chat/completions` & `/v1/embeddings`, Google/LF A2A 1.0 (`/a2a`), Dual ACP (`/acp/rpc` & `/acp/runs`),
     portable `/SKILL.md`, `/llms.txt` & `/llms-full.txt`, toolpacks (`/api/tools/*.json`), `crates.io` (`cargo add commons-scholar`),
     Global 360° SOTA Coverage (`/global`, `/api/global-coverage`, `/api/global-coverage/verify`),
     UCB v2.2.0 Liquid Language & Executable L* Compiler (`/liquid`, `/api/liquid`, `/api/liquid/verify`),
     UCB v2.3.0 Real Tree-Sitter C CST Ingestion, @sense 7-Carrier Channels & Computational RAID (`/treesitter`, `/api/treesitter`, `/api/treesitter/verify`),
-    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.71.0/index.js`,
+    and 9 hosted package registries (`/api/registries`: `/pypi/simple`, `/npm`, `/esm/commons-scholar@0.73.0/index.js`,
     `/cargo/index/`, `/goproxy`, `/nuget/v3/index.json`, `/maven`, `/install.sh`, and `/.well-known/mcp-server.json`).
-  version: 0.71.0
+  version: 0.73.0
   license:
     name: AGPL-3.0
 servers:
@@ -5059,6 +5059,85 @@ paths:
           content:
             application/yaml:
               schema: { type: string }
+  /api/picks:
+    get:
+      tags: [ask]
+      summary: HN Discourse Picks with Sybil-resistant distinct-author ranking and neutral 50% frames
+      operationId: getScholarPicks
+      responses:
+        "200":
+          description: Picks payload
+  /api/picks/verify:
+    post:
+      tags: [meta]
+      summary: Verify Sybil collapse and neutral 50% mid-frame invariants
+      operationId: postPicksVerify
+      responses:
+        "200":
+          description: Picks verify receipt
+  /api/dial:
+    get:
+      tags: [ask]
+      summary: Tune the 36-station Global Dial. FM radio and ethnomusicology directory across all 7 UN macro-regions and Spoken Commons
+      operationId: getDialGlobal
+      responses:
+        "200":
+          description: Global Dial FM catalog payload
+  /api/dial/verify:
+    get:
+      tags: [meta]
+      summary: Verify Dial Global FM 36-station / 10-mood / 14th-connector invariants (GET)
+      operationId: getDialVerify
+      responses:
+        "200":
+          description: Dial verify receipt
+    post:
+      tags: [meta]
+      summary: Verify Dial Global FM 36-station / 10-mood / 14th-connector invariants (POST)
+      operationId: postDialVerify
+      responses:
+        "200":
+          description: Dial verify receipt
+  /api/plates:
+    get:
+      tags: [meta]
+      summary: scholar-plate/1 4-layer GPU-composited scrollytelling catalog
+      operationId: getScientificPlates
+      responses:
+        "200":
+          description: Plates catalog
+  /api/plates/verify:
+    post:
+      tags: [meta]
+      summary: Verify scholar-plate/1 layer registration and reduced-motion invariants
+      operationId: postPlatesVerify
+      responses:
+        "200":
+          description: Plates verify receipt
+  /api/learn:
+    get:
+      tags: [meta]
+      summary: Guided 15-minute build quests with step verification
+      operationId: getLearnQuests
+      responses:
+        "200":
+          description: Quests JSON
+  /api/apps:
+    get:
+      tags: [meta]
+      summary: Dedicated Native Commons Scholar Apps manifest across Desktop, Laptop, Android, iOS, visionOS & Meta Quest 3
+      operationId: getNativeApps
+      responses:
+        "200":
+          description: Native apps manifest
+  /api/apps/verify:
+    post:
+      tags: [meta]
+      summary: Verify 6-device native build receipts and Quest 3 ARM64 / Apple spatial invariants
+      operationId: postAppsVerify
+      responses:
+        "200":
+          description: Native apps verification receipt
 components:
   parameters:
     q:

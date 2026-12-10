@@ -49,7 +49,7 @@ echo "[1/10] Python 3 stdlib SDK live conformance..."
 PYTHONPATH="${ROOT_DIR}/clients/python" python3 - "${BASE_URL}" <<'PY'
 import sys
 from commons_scholar import CommonsScholarClient, __version__
-assert __version__ == "0.71.0"
+assert __version__ == "0.73.0"
 c = CommonsScholarClient(sys.argv[1])
 assert "hits" in c.ask("Landauer", top=3)
 assert "recommended_cascade_tier" in c.l0_context("checked_sub")
@@ -58,7 +58,7 @@ assert "result" in c.a2a_send("Audit C2PA")
 assert "run_id" in c.acp_run("Compose cospan")
 assert c.scholar_bench_leaderboard("")["winner_model_id"] == "commons-scholar-v48-firewall"
 assert c.walden_lineage("")["complete_triad_count"] >= 2
-assert c.sdk_registry()["sdk_version"] == "0.71.0"
+assert c.sdk_registry()["sdk_version"] == "0.73.0"
 assert c.ucb_lstar()["ucb_version"] == "2.1.0"
 assert c.lstar_verify({})["lstar_scorecard"]["all_lstar_v2_1_gates_admitted"] is True
 assert c.price_per_distinction("Landauer", top=4)["receipt"]["jc_receipt"] == "scholar-jouledb-ppd/1"
@@ -85,7 +85,7 @@ if (lb.winner_model_id !== 'commons-scholar-v48-firewall') throw new Error('TS l
 const wl = await c.waldenLineage('');
 if (!(wl.complete_triad_count >= 2)) throw new Error('TS walden failed');
 const reg = await c.sdkRegistry();
-if (reg.sdk_version !== '0.71.0') throw new Error('TS sdkRegistry failed');
+if (reg.sdk_version !== '0.73.0') throw new Error('TS sdkRegistry failed');
 const ls = await c.ucbLstar();
 if (ls.ucb_version !== '2.1.0') throw new Error('TS ucbLstar failed');
 const lsv = await c.lstarVerify({});
@@ -117,7 +117,7 @@ int main(int argc, char **argv) {
     assert(wl != NULL && st2 == 200 && strstr(wl, "datacite_4_5_related_identifiers") != NULL);
     free(wl);
     char *reg = scholar_reference_get("127.0.0.1", argv[1], "sdk-registry", "", &st3);
-    assert(reg != NULL && st3 == 200 && strstr(reg, "0.71.0") != NULL);
+    assert(reg != NULL && st3 == 200 && strstr(reg, "0.73.0") != NULL);
     free(reg);
     return 0;
 }
@@ -161,7 +161,7 @@ struct Runner {
     static func main() async throws {
         let url = CommandLine.arguments[1]
         let c = CommonsScholarClient(baseURLString: url)
-        assert(CommonsScholarClient.sdkVersion == "0.71.0")
+        assert(CommonsScholarClient.sdkVersion == "0.73.0")
         let ask = try await c.ask("Landauer", top: 2)
         assert(ask["hits"] != nil)
         let lb = try await c.scholarBench(leaderboard: true)
@@ -169,7 +169,7 @@ struct Runner {
         let wl = try await c.waldenLineage()
         assert(wl["complete_triad_count"] != nil)
         let reg = try await c.sdkRegistry()
-        assert((reg["sdk_version"] as? String) == "0.71.0")
+        assert((reg["sdk_version"] as? String) == "0.73.0")
     }
 }
 SWIFT_EOF
@@ -199,7 +199,7 @@ CSPROJ_EOF
 cat <<'CS_EOF' > "${WORK_TMP}/dotnet_run/Program.cs"
 using CommonsScholar;
 var c = new CommonsScholarClient(args[0]);
-if (CommonsScholarClient.SdkVersion != "0.71.0") throw new Exception("version mismatch");
+if (CommonsScholarClient.SdkVersion != "0.73.0") throw new Exception("version mismatch");
 using var ask = await c.AskAsync("Landauer", 2);
 using var chat = await c.ChatCompletionsAsync("Verify Landauer");
 using var a2a = await c.A2ASendAsync("Audit C2PA");
@@ -207,18 +207,18 @@ using var lb = await c.ScholarBenchLeaderboardAsync();
 if (lb.RootElement.GetProperty("winner_model_id").GetString() != "commons-scholar-v48-firewall") throw new Exception("lb mismatch");
 using var wl = await c.WaldenLineageAsync();
 using var reg = await c.SdkRegistryAsync();
-if (reg.RootElement.GetProperty("sdk_version").GetString() != "0.71.0") throw new Exception("reg mismatch");
+if (reg.RootElement.GetProperty("sdk_version").GetString() != "0.73.0") throw new Exception("reg mismatch");
 CS_EOF
 dotnet run --project "${WORK_TMP}/dotnet_run/Runner.csproj" -- "${BASE_URL}" >/dev/null
 
 # 9. Zig SDK + POSIX Shell CLI live conformance
 echo "[9/10] Zig 0.17 SDK + POSIX Shell CLI live conformance..."
 (cd "${ROOT_DIR}/clients/zig" && zig build test && rm -rf .zig-cache zig-out)
-test "$(COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" version)" = "0.71.0"
+test "$(COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" version)" = "0.73.0"
 COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" scholar-bench-leaderboard | grep -q "commons-scholar-v48-firewall"
 COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" walden-lineage | grep -q "datacite_4_5_related_identifiers"
-COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" sdk-registry | grep -Eq '"sdk_version":[[:space:]]*"0\.71\.0"'
-COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" global-coverage | grep -Eq '"version":[[:space:]]*"v9[567]"'
+COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" sdk-registry | grep -Eq '"sdk_version":[[:space:]]*"0\.73\.0"'
+COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" global-coverage | grep -Eq '"version":[[:space:]]*"v9[56789]"'
 COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" cospan | grep -Eq '"ucb_version":[[:space:]]*"1\.1\.0"'
 COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" fabric | grep -Eq '"ucb_version":[[:space:]]*"1\.2\.0"'
 COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" standards | grep -Eq '"ucb_version":[[:space:]]*"1\.3\.0"'
@@ -239,7 +239,7 @@ COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" slsa-pr
 COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" tufa-delta-sync | grep -Eq '"state_transition_verified":[[:space:]]*true'
 COMMONS_SCHOLAR_URL="${BASE_URL}" sh "${ROOT_DIR}/clients/sh/scholar.sh" distinction-receipt "Landauer" 4 | grep -q "scholar-jouledb-ppd/1"
 
-# 10. All 13/13 `/sdk/<lang>` + `/sdk/<lang>/manifest` + `/sdk-releases/v0.71.0/release.wai` HTTP 206 verification
+# 10. All 13/13 `/sdk/<lang>` + `/sdk/<lang>/manifest` + `/sdk-releases/v0.73.0/release.wai` HTTP 206 verification
 echo "[10/10] All 13/13 SDKs + Registry Manifests + WAI1 HTTP 206 Conformance..."
 python3 - "${BASE_URL}" "${ROOT_DIR}" <<'PY'
 import json
@@ -254,23 +254,23 @@ langs = ["python", "typescript", "rust", "go", "zig", "julia", "c_cpp", "swift",
 for lang in langs:
     src = urllib.request.urlopen(f"{base}/sdk/{lang}").read().decode("utf-8")
     man = urllib.request.urlopen(f"{base}/sdk/{lang}/manifest").read().decode("utf-8")
-    assert "0.71.0" in src, f"{lang} source missing 0.71.0"
-    assert "0.71.0" in man, f"{lang} manifest missing 0.71.0"
+    assert "0.73.0" in src, f"{lang} source missing 0.73.0"
+    assert "0.73.0" in man, f"{lang} manifest missing 0.73.0"
     assert "scholar-bench" in src and "walden-lineage" in src, f"{lang} missing core routes"
 
 conf = json.loads(urllib.request.urlopen(f"{base}/api/reference/sdk-conformance").read().decode("utf-8"))
 assert conf["passed_contract_cells"] == 104 and conf["total_contract_cells"] == 104
 
-req = urllib.request.Request(f"{base}/sdk-releases/v0.71.0/release.wai", headers={"Range": "bytes=0-3"})
+req = urllib.request.Request(f"{base}/sdk-releases/v0.73.0/release.wai", headers={"Range": "bytes=0-3"})
 with urllib.request.urlopen(req) as resp:
     assert resp.status == 206
     assert resp.read() == b"WAI1"
 
 pk = json.loads(urllib.request.urlopen(f"{base}/sdk-releases/public-key.json").read().decode("utf-8"))
 assert len(pk["public_key_ed25519_hex"]) == 64
-intoto = json.loads(urllib.request.urlopen(f"{base}/sdk-releases/v0.71.0/provenance.intoto.jsonl").read().decode("utf-8").splitlines()[0])
+intoto = json.loads(urllib.request.urlopen(f"{base}/sdk-releases/v0.73.0/provenance.intoto.jsonl").read().decode("utf-8").splitlines()[0])
 assert intoto["payloadType"] == "application/vnd.in-toto+json"
-pq_intoto = json.loads(urllib.request.urlopen(f"{base}/sdk-releases/v0.71.0/provenance.pq.intoto.jsonl").read().decode("utf-8").splitlines()[0])
+pq_intoto = json.loads(urllib.request.urlopen(f"{base}/sdk-releases/v0.73.0/provenance.pq.intoto.jsonl").read().decode("utf-8").splitlines()[0])
 assert pq_intoto["composite_dual_verified"] is True
 
 delta_req = urllib.request.Request(f"{base}/tufa-shards/deltas/latest-delta.wai", headers={"Range": "bytes=0-3"})
@@ -287,16 +287,16 @@ assert cross["distinct_regimes_converged"] == 4 and cross["all_13_publish_prefli
 
 # Verify PEP 427 wheel archive integrity (`zipfile.testzip()` + `RECORD` presence)
 import zipfile
-whl_file = root / "rust" / "target" / "sdk-releases" / "v0.71.0" / "commons_scholar-0.71.0-py3-none-any.whl"
+whl_file = root / "rust" / "target" / "sdk-releases" / "v0.73.0" / "commons_scholar-0.73.0-py3-none-any.whl"
 with zipfile.ZipFile(whl_file, "r") as zf:
     assert zf.testzip() is None
     assert any(n.endswith("/RECORD") for n in zf.namelist())
 
-out_dir = root / "rust" / "target" / "sdk-releases" / "v0.71.0"
+out_dir = root / "rust" / "target" / "sdk-releases" / "v0.73.0"
 out_dir.mkdir(parents=True, exist_ok=True)
 receipt = {
     "suite": "commons-scholar-live-ephemeral-conformance-v53",
-    "version": "0.71.0",
+    "version": "0.73.0",
     "sdks_verified": 13,
     "contract_cells_passed": 104,
     "live_runtimes_executed": ["python3", "node_esm", "rust_cargo", "go_net_http", "c11_posix_tcp", "cpp20_client", "swift_async", "dotnet_csharp", "zig_0_17", "posix_sh"],

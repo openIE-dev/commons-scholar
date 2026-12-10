@@ -1,4 +1,4 @@
-/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.71.0)
+/* commons_scholar.h — Single-Header C11 / C++20 Native SDK for Commons Scholar (v0.73.0)
  * Zero external dependencies (pure POSIX TCP sockets; compiles cleanly as C11 and C++20).
  * Supports /api/ask, /api/distinction-receipt, /api/channels, /api/jouledb/distinction, /api/capsules, /api/prior-art,
  * /v1/chat/completions, /a2a, /acp/runs, /api/reference/scholar-bench, /api/reference/walden-lineage, and /api/hourglass.
@@ -11,7 +11,7 @@
 #define _POSIX_C_SOURCE 200809L
 #endif
 
-#define COMMONS_SCHOLAR_SDK_VERSION "0.71.0"
+#define COMMONS_SCHOLAR_SDK_VERSION "0.73.0"
 
 #include <ctype.h>
 #include <netdb.h>
@@ -88,7 +88,7 @@ SCHOLAR_API char *scholar_http_request(
     int n = snprintf(
         req,
         req_cap,
-        "%s %s HTTP/1.1\r\nHost: %s\r\nAccept: application/json\r\nUser-Agent: commons-scholar-c/0.71.0\r\n%sContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
+        "%s %s HTTP/1.1\r\nHost: %s\r\nAccept: application/json\r\nUser-Agent: commons-scholar-c/0.73.0\r\n%sContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
         method,
         path_and_query,
         host,
@@ -308,6 +308,26 @@ SCHOLAR_API char *scholar_ucb_liquid_get(const char *host, const char *port_str,
 
 SCHOLAR_API char *scholar_ucb_treesitter_get(const char *host, const char *port_str, int *out_status) {
     return scholar_http_request(host, port_str, "GET", "/api/treesitter", NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_picks_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/picks", NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_plates_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/plates", NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_native_apps_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/apps", NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_dial_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/dial", NULL, out_status);
+}
+
+SCHOLAR_API char *scholar_dial_verify_get(const char *host, const char *port_str, int *out_status) {
+    return scholar_http_request(host, port_str, "GET", "/api/dial/verify", NULL, out_status);
 }
 
 #ifdef __cplusplus
@@ -581,6 +601,46 @@ public:
 
     std::string ucb_treesitter(int *status = nullptr) const {
         char *raw = scholar_ucb_treesitter_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string scholar_picks(int *status = nullptr) const {
+        char *raw = scholar_picks_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string scientific_plates(int *status = nullptr) const {
+        char *raw = scholar_plates_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string native_apps(int *status = nullptr) const {
+        char *raw = scholar_native_apps_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string dial_stations(int *status = nullptr) const {
+        char *raw = scholar_dial_get(host.c_str(), port.c_str(), status);
+        if (!raw) return {};
+        std::string out(raw);
+        free(raw);
+        return out;
+    }
+
+    std::string dial_verify(int *status = nullptr) const {
+        char *raw = scholar_dial_verify_get(host.c_str(), port.c_str(), status);
         if (!raw) return {};
         std::string out(raw);
         free(raw);

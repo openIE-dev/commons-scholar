@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Deterministic Release Packager for all 13 Commons Scholar Native SDKs & Hosted Registries (v0.71.0)
+# Deterministic Release Packager for all 13 Commons Scholar Native SDKs & Hosted Registries (v0.73.0)
 # Produces:
 #   - 13 clean root-relative `.tar.gz` archives (`COPYFILE_DISABLE=1`, zero `./` prefix, zero build-cache bloat)
-#   - PEP 427 pure-Python wheel (`commons_scholar-0.71.0-py3-none-any.whl`)
-#   - Unified npm package tarball (`commons-scholar-0.71.0.tgz` + legacy alias `media-scholar-commons-0.71.0.tgz`)
-#   - Cargo `.crate` archive (`commons-scholar-0.71.0.crate`)
-#   - Go Module Proxy `.zip` (`scholar-go-v0.71.0.zip` -> `scholar.askdavidc.ai/sdk/go@v0.71.0/{go.mod,scholar.go}`)
-#   - NuGet `.nupkg` & `.nuspec` (`CommonsScholar.0.71.0.nupkg`, `CommonsScholar.nuspec`)
+#   - PEP 427 pure-Python wheel (`commons_scholar-0.73.0-py3-none-any.whl`)
+#   - Unified npm package tarball (`commons-scholar-0.73.0.tgz` + legacy alias `media-scholar-commons-0.73.0.tgz`)
+#   - Cargo `.crate` archive (`commons-scholar-0.73.0.crate`)
+#   - Go Module Proxy `.zip` (`scholar-go-v0.73.0.zip` -> `scholar.askdavidc.ai/sdk/go@v0.73.0/{go.mod,scholar.go}`)
+#   - NuGet `.nupkg` & `.nuspec` (`CommonsScholar.0.73.0.nupkg`, `CommonsScholar.nuspec`)
 #   - Synced embedded registry bundle (`rust/crates/commons-cli/sdk_dist/*`) for Cloud Run + GCE parity
 #   - `SHA256SUMS.txt`, `manifest.json`, `release.wai` (`WAI1` binary envelope), and `../latest.json`
 set -euo pipefail
 
 export COPYFILE_DISABLE=1
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="0.71.0"
+VERSION="0.73.0"
 REL_ROOT="${ROOT_DIR}/rust/target/sdk-releases"
 OUT_DIR="${REL_ROOT}/v${VERSION}"
 EMBED_DIR="${ROOT_DIR}/rust/crates/commons-cli/sdk_dist"
@@ -23,16 +23,16 @@ mkdir -p "${OUT_DIR}" "${EMBED_DIR}"
 # 1. Refresh TypeScript dist/ before packaging
 (cd "${ROOT_DIR}/clients/typescript" && npm run build >/dev/null)
 
-# 2. Native unified npm tarball (`commons-scholar-0.71.0.tgz` + legacy compatibility copy)
+# 2. Native unified npm tarball (`commons-scholar-0.73.0.tgz` + legacy compatibility copy)
 (cd "${ROOT_DIR}/clients/typescript" && npm pack --pack-destination "${OUT_DIR}" >/dev/null 2>&1)
 cp -f "${OUT_DIR}/commons-scholar-${VERSION}.tgz" "${OUT_DIR}/media-scholar-commons-${VERSION}.tgz"
 
-# 3. Native Cargo `.crate` (`commons-scholar-0.71.0.crate`)
+# 3. Native Cargo `.crate` (`commons-scholar-0.73.0.crate`)
 TARGET_ROOT="${CARGO_TARGET_DIR:-${ROOT_DIR}/rust/target}"
 cargo package --offline --manifest-path "${ROOT_DIR}/rust/Cargo.toml" -p commons-scholar --allow-dirty --no-verify >/dev/null 2>&1
 cp -f "${TARGET_ROOT}/package/commons-scholar-${VERSION}.crate" "${OUT_DIR}/commons-scholar-${VERSION}.crate"
 
-# 4. Native NuGet `.nupkg` (`CommonsScholar.0.71.0.nupkg`)
+# 4. Native NuGet `.nupkg` (`CommonsScholar.0.73.0.nupkg`)
 if command -v dotnet >/dev/null 2>&1; then
   (cd "${ROOT_DIR}/clients/dotnet" && dotnet pack -c Release -o "${OUT_DIR}" >/dev/null && rm -rf bin obj)
 fi
@@ -142,7 +142,7 @@ with zipfile.ZipFile(whl_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zi.external_attr = 0o644 << 16
         zf.writestr(zi, data)
 
-# Build spec-compliant Go Module Proxy `.zip` (`scholar.askdavidc.ai/sdk/go@v0.71.0/...`)
+# Build spec-compliant Go Module Proxy `.zip` (`scholar.askdavidc.ai/sdk/go@v0.73.0/...`)
 go_zip_path = out_dir / f"scholar-go-v{version}.zip"
 go_prefix = f"scholar.askdavidc.ai/sdk/go@v{version}"
 with zipfile.ZipFile(go_zip_path, "w", compression=zipfile.ZIP_DEFLATED) as gzf:
@@ -224,12 +224,12 @@ manifest_obj = {
         "mcp_server_json": "https://scholar.askdavidc.ai/.well-known/mcp-server.json",
     },
     "direct_install_commands": {
-        "python_pip": "pip install --extra-index-url https://scholar.askdavidc.ai/pypi/simple commons-scholar==0.71.0 (or https://scholar.askdavidc.ai/sdk-releases/v0.71.0/commons_scholar-0.71.0-py3-none-any.whl)",
-        "typescript_npm": "npm install --registry https://scholar.askdavidc.ai/npm commons-scholar (or https://scholar.askdavidc.ai/sdk-releases/v0.71.0/commons-scholar-0.71.0.tgz)",
+        "python_pip": "pip install --extra-index-url https://scholar.askdavidc.ai/pypi/simple commons-scholar==0.73.0 (or https://scholar.askdavidc.ai/sdk-releases/v0.73.0/commons_scholar-0.73.0-py3-none-any.whl)",
+        "typescript_npm": "npm install --registry https://scholar.askdavidc.ai/npm commons-scholar (or https://scholar.askdavidc.ai/sdk-releases/v0.73.0/commons-scholar-0.73.0.tgz)",
         "rust_cargo": "CARGO_REGISTRIES_SCHOLAR_INDEX=sparse+https://scholar.askdavidc.ai/cargo/index/ cargo add --registry scholar commons-scholar",
-        "go_get": "GOPROXY=https://scholar.askdavidc.ai/goproxy,direct GONOSUMDB=scholar.askdavidc.ai/* go get scholar.askdavidc.ai/sdk/go@v0.71.0",
+        "go_get": "GOPROXY=https://scholar.askdavidc.ai/goproxy,direct GONOSUMDB=scholar.askdavidc.ai/* go get scholar.askdavidc.ai/sdk/go@v0.73.0",
         "zig_fetch": f"zig fetch --save https://scholar.askdavidc.ai/sdk-releases/v{version}/commons-scholar-zig-{version}.tar.gz",
-        "dotnet_nupkg": "dotnet add package CommonsScholar --version 0.71.0 --source https://scholar.askdavidc.ai/nuget/v3/index.json",
+        "dotnet_nupkg": "dotnet add package CommonsScholar --version 0.73.0 --source https://scholar.askdavidc.ai/nuget/v3/index.json",
     },
     "artifacts": artifacts,
 }

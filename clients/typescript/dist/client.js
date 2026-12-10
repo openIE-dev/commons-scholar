@@ -1,5 +1,5 @@
 import { parseSse } from "./sse.js";
-export const SDK_VERSION = "0.71.0";
+export const SDK_VERSION = "0.73.0";
 function flag(v) {
     if (v === undefined)
         return undefined;
@@ -558,5 +558,34 @@ export class CommonsClient {
     /** Parse concrete source via C Tree-Sitter CST, lower @sense .liq scores & verify Fp61 + LCC K=4,N=8 RAID (`POST /api/treesitter/verify`). */
     treesitterVerify(body, signal) {
         return this.postJson("/api/treesitter/verify", body, signal);
+    }
+    /** Fetch HN Discourse Picks with Sybil-resistant distinct-author ranking & neutral 50% frames (`GET /api/picks`). */
+    scholarPicks(signal) {
+        return this.getJson("/api/picks", {}, signal);
+    }
+    /** Verify HN Discourse Picks distinct-author deduplication & truth.lock screening (`POST /api/picks/verify`). */
+    picksVerify(body, signal) {
+        return this.postJson("/api/picks/verify", body, signal);
+    }
+    /** Fetch scholar-plate/1 4-layer scientific scrollytelling catalog (`GET /api/plates`). */
+    scientificPlates(plateId = "", signal) {
+        return this.getJson("/api/plates", plateId ? { plate_id: plateId } : {}, signal);
+    }
+    /** Fetch Dedicated Native App manifest across all 6 device classes (`GET /api/apps`). */
+    nativeApps(signal) {
+        return this.getJson("/api/apps", {}, signal);
+    }
+    /** Tune the 36-station Global Dial. FM radio & ethnomusicology directory (`GET /api/dial`). */
+    dialStations(region = "", mood = "", signal) {
+        const params = {};
+        if (region)
+            params.region = region;
+        if (mood)
+            params.mood = mood;
+        return this.getJson("/api/dial", params, signal);
+    }
+    /** Verify Global Dial. FM coverage & creator-play preservation (`POST /api/dial/verify`). */
+    dialVerify(body, signal) {
+        return this.postJson("/api/dial/verify", body, signal);
     }
 }

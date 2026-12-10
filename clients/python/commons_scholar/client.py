@@ -34,7 +34,7 @@ class CommonsScholarClient:
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         hdrs = {
             "Accept": "application/json",
-            "User-Agent": "commons-scholar-python/0.71.0",
+            "User-Agent": "commons-scholar-python/0.73.0",
         }
         if self.bearer_token:
             hdrs["Authorization"] = f"Bearer {self.bearer_token}"
@@ -542,5 +542,29 @@ class CommonsScholarClient:
 
     def treesitter_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self.post_json("/api/treesitter/verify", payload)  # type: ignore[return-value]
+
+    def scholar_picks(self) -> dict[str, Any]:
+        return self.get_json("/api/picks", None)  # type: ignore[return-value]
+
+    def picks_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/picks/verify", payload)  # type: ignore[return-value]
+
+    def scientific_plates(self, plate_id: str = "") -> dict[str, Any]:
+        params = {"plate_id": plate_id} if plate_id else None
+        return self.get_json("/api/plates", params)  # type: ignore[return-value]
+
+    def native_apps(self) -> dict[str, Any]:
+        return self.get_json("/api/apps", None)  # type: ignore[return-value]
+
+    def dial_stations(self, region: str = "", mood: str = "") -> dict[str, Any]:
+        params = {}
+        if region:
+            params["region"] = region
+        if mood:
+            params["mood"] = mood
+        return self.get_json("/api/dial", params or None)  # type: ignore[return-value]
+
+    def dial_verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self.post_json("/api/dial/verify", payload)  # type: ignore[return-value]
 
 

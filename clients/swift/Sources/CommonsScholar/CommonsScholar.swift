@@ -1,4 +1,4 @@
-// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.71.0 (macOS / iOS / visionOS / Linux)
+// CommonsScholar.swift — Zero-Dependency Native Swift SDK v0.73.0 (macOS / iOS / visionOS / Linux)
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
@@ -7,7 +7,7 @@ import FoundationNetworking
 public typealias ScholarClient = CommonsScholarClient
 
 public struct CommonsScholarClient: Sendable {
-    public static let sdkVersion = "0.71.0"
+    public static let sdkVersion = "0.73.0"
     public let baseURL: URL
     public let bearerToken: String?
 
@@ -35,7 +35,7 @@ public struct CommonsScholarClient: Sendable {
         var req = URLRequest(url: buildURL(route: route, queryItems: queryItems))
         req.httpMethod = "GET"
         req.setValue("application/json", forHTTPHeaderField: "Accept")
-        req.setValue("commons-scholar-swift/0.71.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("commons-scholar-swift/0.73.0", forHTTPHeaderField: "User-Agent")
         if let tok = bearerToken {
             req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
         }
@@ -48,7 +48,7 @@ public struct CommonsScholarClient: Sendable {
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("commons-scholar-swift/0.71.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("commons-scholar-swift/0.73.0", forHTTPHeaderField: "User-Agent")
         if let tok = bearerToken {
             req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization")
         }
@@ -364,5 +364,33 @@ public struct CommonsScholarClient: Sendable {
 
     public func treesitterVerify(payload: [String: Any]) async throws -> [String: Any] {
         try await postJSON(route: "/api/treesitter/verify", payload: payload)
+    }
+
+    public func scholarPicks() async throws -> [String: Any] {
+        try await getJSON(route: "/api/picks", queryItems: [])
+    }
+
+    public func picksVerify(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/picks/verify", payload: payload)
+    }
+
+    public func scientificPlates(plateId: String = "") async throws -> [String: Any] {
+        let items = plateId.isEmpty ? [] : [URLQueryItem(name: "plate_id", value: plateId)]
+        return try await getJSON(route: "/api/plates", queryItems: items)
+    }
+
+    public func nativeApps() async throws -> [String: Any] {
+        try await getJSON(route: "/api/apps", queryItems: [])
+    }
+
+    public func dialStations(region: String = "", mood: String = "") async throws -> [String: Any] {
+        var items: [URLQueryItem] = []
+        if !region.isEmpty { items.append(URLQueryItem(name: "region", value: region)) }
+        if !mood.isEmpty { items.append(URLQueryItem(name: "mood", value: mood)) }
+        return try await getJSON(route: "/api/dial", queryItems: items)
+    }
+
+    public func dialVerify(payload: [String: Any]) async throws -> [String: Any] {
+        try await postJSON(route: "/api/dial/verify", payload: payload)
     }
 }

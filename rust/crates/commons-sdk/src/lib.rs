@@ -84,7 +84,7 @@ impl CommonsScholarClient {
         let url = self.build_url(route, params);
         let mut req = ureq::get(&url)
             .header("Accept", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.71.0");
+            .header("User-Agent", "commons-scholar-rust/0.73.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -110,7 +110,7 @@ impl CommonsScholarClient {
         let mut req = ureq::post(&url)
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "commons-scholar-rust/0.71.0");
+            .header("User-Agent", "commons-scholar-rust/0.73.0");
         if let Some(ref tok) = self.bearer_token {
             req = req.header("Authorization", &format!("Bearer {tok}"));
         }
@@ -628,6 +628,41 @@ impl CommonsScholarClient {
     pub fn treesitter_verify(&self, payload: &Value) -> Result<Value, SdkError> {
         self.post_json("/api/treesitter/verify", payload)
     }
+
+    pub fn scholar_picks(&self) -> Result<Value, SdkError> {
+        self.get_json("/api/picks", &[])
+    }
+
+    pub fn picks_verify(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/picks/verify", payload)
+    }
+
+    pub fn scientific_plates(&self, plate_id: &str) -> Result<Value, SdkError> {
+        if plate_id.is_empty() {
+            self.get_json("/api/plates", &[])
+        } else {
+            self.get_json("/api/plates", &[("plate_id", plate_id)])
+        }
+    }
+
+    pub fn native_apps(&self) -> Result<Value, SdkError> {
+        self.get_json("/api/apps", &[])
+    }
+
+    pub fn dial_stations(&self, region: &str, mood: &str) -> Result<Value, SdkError> {
+        let mut params: Vec<(&str, &str)> = Vec::new();
+        if !region.is_empty() {
+            params.push(("region", region));
+        }
+        if !mood.is_empty() {
+            params.push(("mood", mood));
+        }
+        self.get_json("/api/dial", &params)
+    }
+
+    pub fn dial_verify(&self, payload: &Value) -> Result<Value, SdkError> {
+        self.post_json("/api/dial/verify", payload)
+    }
 }
 
 fn url_encode(s: &str) -> String {
@@ -678,7 +713,7 @@ mod tests {
         let wl = c.walden_lineage("", None).expect("walden");
         assert!(wl["complete_triad_count"].as_u64().unwrap_or(0) >= 2);
         let reg = c.sdk_registry().expect("sdk_registry");
-        assert_eq!(reg["sdk_version"], "0.71.0");
+        assert_eq!(reg["sdk_version"], "0.73.0");
         let slsa = c.slsa_provenance(None).expect("slsa_provenance");
         assert_eq!(slsa["dsse_ed25519_verified"], true);
         let tr = c.scholar_bench_score_trace(None).expect("score_trace");

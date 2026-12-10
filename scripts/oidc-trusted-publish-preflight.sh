@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Zero-Secret OIDC Trusted Publishing Preflight Validator (Phase 54 / v0.71.0)
+# Zero-Secret OIDC Trusted Publishing Preflight Validator (Phase 54 / v0.73.0)
 # Verifies:
 #   1. `.github/workflows/oidc-publish-sdks.yml` uses `id-token: write`, `contents: read`,
 #      forbids `pull_request_target`, and references zero static registry API secrets.
-#   2. Packaged `v0.71.0` artifacts + `manifest.json` + `provenance.pq.intoto.jsonl` exist and match SHA-256.
+#   2. Packaged `v0.73.0` artifacts + `manifest.json` + `provenance.pq.intoto.jsonl` exist and match SHA-256.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="0.71.0"
+VERSION="0.73.0"
 WF="${ROOT_DIR}/.github/workflows/oidc-publish-sdks.yml"
 REL_DIR="${ROOT_DIR}/rust/target/sdk-releases/v${VERSION}"
 

@@ -1,10 +1,10 @@
-//! Commons Scholar — Native Zig SDK (`commons_scholar.zig`, v0.71.0, Zig 0.14–0.17+).
+//! Commons Scholar — Native Zig SDK (`commons_scholar.zig`, v0.73.0, Zig 0.14–0.17+).
 //! Zero external dependencies; allocator-explicit URL, JSON-RPC, A2A, ACP, OpenAI /v1,
 //! 8-Ecosystem Channels, JouleDB Distinction Receipts, Sandboxed Capsules, ScholarBench & Walden Lineage builders.
 
 const std = @import("std");
 
-pub const SdkVersion = "0.71.0";
+pub const SdkVersion = "0.73.0";
 pub const DefaultBaseUrl = "https://scholar.askdavidc.ai";
 
 pub const ScholarClient = struct {
@@ -461,6 +461,44 @@ pub const ScholarClient = struct {
         }
         return list.toOwnedSlice(self.allocator);
     }
+
+    pub fn buildScholarPicksUrl(self: *const ScholarClient) ![]u8 {
+        return std.fmt.allocPrint(self.allocator, "{s}/api/picks", .{self.base_url});
+    }
+
+    pub fn buildScientificPlatesUrl(self: *const ScholarClient, plate_id: []const u8) ![]u8 {
+        var list = std.ArrayListUnmanaged(u8){};
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        if (plate_id.len > 0) {
+            try list.appendSlice(self.allocator, "/api/plates?plate_id=");
+            try appendPercentEncoded(self.allocator, &list, plate_id);
+        } else {
+            try list.appendSlice(self.allocator, "/api/plates");
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildNativeAppsUrl(self: *const ScholarClient) ![]u8 {
+        return std.fmt.allocPrint(self.allocator, "{s}/api/apps", .{self.base_url});
+    }
+
+    pub fn buildDialStationsUrl(self: *const ScholarClient, region: []const u8) ![]u8 {
+        var list = std.ArrayListUnmanaged(u8){};
+        errdefer list.deinit(self.allocator);
+        try list.appendSlice(self.allocator, self.base_url);
+        if (region.len > 0) {
+            try list.appendSlice(self.allocator, "/api/dial?region=");
+            try appendPercentEncoded(self.allocator, &list, region);
+        } else {
+            try list.appendSlice(self.allocator, "/api/dial");
+        }
+        return list.toOwnedSlice(self.allocator);
+    }
+
+    pub fn buildDialVerifyUrl(self: *const ScholarClient) ![]u8 {
+        return std.fmt.allocPrint(self.allocator, "{s}/api/dial/verify", .{self.base_url});
+    }
 };
 
 fn isUnreserved(b: u8) bool {
@@ -494,7 +532,7 @@ fn appendJsonEscaped(allocator: std.mem.Allocator, list: *std.ArrayListUnmanaged
     }
 }
 
-test "ScholarClient v0.71.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden Lineage URLs" {
+test "ScholarClient v0.73.0 builds Ask, OpenAI /v1, A2A, ScholarBench & Walden Lineage URLs" {
     const client = ScholarClient.init(std.testing.allocator, "https://scholar.askdavidc.ai/");
 
     const ask_url = try client.buildAskUrl("40 nm RRAM", 6);
